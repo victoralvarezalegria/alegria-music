@@ -11,7 +11,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [studyOpen, setStudyOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const studyRef = useRef<HTMLDivElement>(null);
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
@@ -25,12 +27,22 @@ export default function Header() {
       if (langRef.current && !langRef.current.contains(e.target as Node)) {
         setLangOpen(false);
       }
+      if (studyRef.current && !studyRef.current.contains(e.target as Node)) {
+        setStudyOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const currentLang = languages.find((l) => l.code === lang)!;
+
+  // "Study With Me" opens a choice: the English free on-demand masterclass
+  // (/watch) or the Spanish live masterclass Músicos del 1% (/musicos-del-1).
+  const studyLinks = [
+    { href: "/watch", flag: "🇬🇧", label: "English", note: "Free masterclass" },
+    { href: "/musicos-del-1", flag: "🇪🇸", label: "Español", note: "Masterclass en directo · Miér 9 dic" },
+  ];
 
   const navLinks = [
     { href: "/", label: t("nav.home") },
@@ -77,12 +89,43 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/watch"
-            className="text-xs tracking-widest uppercase font-medium text-primary hover:text-primary/80 transition-colors border-b border-primary pb-0.5"
+          <div
+            ref={studyRef}
+            className="relative"
+            onMouseEnter={() => setStudyOpen(true)}
+            onMouseLeave={() => setStudyOpen(false)}
           >
-            {t("nav.studyWithMe")}
-          </Link>
+            <button
+              onClick={() => setStudyOpen(!studyOpen)}
+              aria-expanded={studyOpen}
+              aria-haspopup="true"
+              className="flex items-center gap-1 text-xs tracking-widest uppercase font-medium text-primary hover:text-primary/80 transition-colors border-b border-primary pb-0.5"
+            >
+              {t("nav.studyWithMe")}
+              <ChevronDown size={12} className={`transition-transform ${studyOpen ? "rotate-180" : ""}`} />
+            </button>
+            {studyOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50">
+                <div className="bg-background border border-border rounded-sm shadow-lg py-1 min-w-[240px]">
+                  {studyLinks.map((s) => (
+                    <Link
+                      key={s.href}
+                      href={s.href}
+                      onClick={() => setStudyOpen(false)}
+                      className="flex items-start gap-2.5 px-4 py-2.5 hover:bg-card transition-colors"
+                      style={{ fontFamily: "var(--font-body)" }}
+                    >
+                      <span className="text-base leading-none mt-0.5">{s.flag}</span>
+                      <span className="flex flex-col">
+                        <span className="text-xs tracking-widest uppercase text-foreground">{s.label}</span>
+                        <span className="text-[11px] text-muted-foreground normal-case tracking-normal">{s.note}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
           <Link
             href="/bookings"
             className="px-5 py-2 text-xs tracking-widest uppercase font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors rounded-sm"
@@ -144,13 +187,23 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/watch"
-            onClick={() => setMenuOpen(false)}
-            className="text-sm tracking-widest uppercase font-medium text-primary"
-          >
-            {t("nav.studyWithMe")}
-          </Link>
+          <div className="flex flex-col gap-3">
+            <span className="text-sm tracking-widest uppercase font-medium text-primary">
+              {t("nav.studyWithMe")}
+            </span>
+            {studyLinks.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2.5 pl-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <span>{s.flag}</span>
+                <span className="tracking-widest uppercase">{s.label}</span>
+                <span className="text-xs normal-case tracking-normal opacity-70">· {s.note}</span>
+              </Link>
+            ))}
+          </div>
           <Link
             href="/bookings"
             onClick={() => setMenuOpen(false)}

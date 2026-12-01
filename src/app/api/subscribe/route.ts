@@ -11,6 +11,12 @@
 //         Leads" + its tag. Deliberately NOT the live list: those contacts
 //         already have the replay and must never get "we start in 30 minutes".
 //
+// source: "es" -> /musicos-del-1, the Spanish LIVE masterclass (Wed 9 Dec 2026).
+//         Never on the English lists: their automations send English emails and
+//         the English join link. The contact goes on AC_ES_LIST_ID when that env
+//         var is set, and is always tagged ES_TAG_NAME (found or created by name),
+//         so the leads are captured and filterable even before a list exists.
+//
 // The API key lives ONLY in Vercel env vars. It must never be inlined into a
 // page: anything in the page source is readable by every visitor, and an AC key
 // grants full account access (contacts, campaigns, exports).
@@ -31,6 +37,8 @@ const AC_LIST_ID = process.env.AC_LIST_ID; // numeric id: "Registered for Webina
 const AC_TAG_ID = process.env.AC_TAG_ID; // numeric id: "Masterclass Registrant" (optional)
 const AC_ONDEMAND_LIST_ID = process.env.AC_ONDEMAND_LIST_ID; // "Automated Masterclass Leads"
 const AC_ONDEMAND_TAG_ID = process.env.AC_ONDEMAND_TAG_ID; // "Automated Masterclass Lead" (optional)
+const AC_ES_LIST_ID = process.env.AC_ES_LIST_ID; // Spanish live masterclass list (optional)
+const ES_TAG_NAME = "Músicos del 1% · Masterclass ES";
 
 // Talks to a third-party API on every call, so it must never be prerendered.
 export const dynamic = "force-dynamic";
@@ -48,8 +56,9 @@ export async function POST(request: Request) {
   const phone = String(body.phone == null ? "" : body.phone).trim().slice(0, 40);
   const source = (body.source || "").trim().toLowerCase();
   const onDemand = source === "ondemand";
-  const listId = onDemand ? AC_ONDEMAND_LIST_ID : AC_LIST_ID;
-  const tagId = onDemand ? AC_ONDEMAND_TAG_ID : AC_TAG_ID;
+  const spanish = source === "es";
+  const listId = spanish ? AC_ES_LIST_ID : onDemand ? AC_ONDEMAND_LIST_ID : AC_LIST_ID;
+  const tagId = spanish ? undefined : onDemand ? AC_ONDEMAND_TAG_ID : AC_TAG_ID;
   // Attribution fields. Both optional: a visitor with JS disabled or a blocked
   // /api/t/init still gets their sign-up saved, they just arrive as 'direct'.
   // String() before trim: a crafted body can send a number, an array or an
@@ -68,7 +77,7 @@ export async function POST(request: Request) {
   if (!isValidPhone(phone)) {
     return Response.json({ ok: false, error: "invalid_phone" }, { status: 400 });
   }
-  if (!AC_URL || !AC_KEY || !listId) {
+  if (!AC_URL || !AC_KEY || (!listId && !spanish)) {
     // An on-demand sign-up with no AC_ONDEMAND_LIST_ID fails here on purpose:
     // falling back to the live list would fire the countdown at a replay viewer.
     console.error("subscribe: missing AC env vars", { onDemand });
@@ -86,7 +95,7 @@ export async function POST(request: Request) {
     type: "lead",
     source: "form",
     eventUuid: eventId,
-    meta: { list: onDemand ? "ondemand" : "live" },
+    meta: { list: spanish ? "es" : onDemand ? "ondemand" : "live" },
     req: request,
   });
   const attributionStatus = async () => {
@@ -114,6 +123,37 @@ export async function POST(request: Request) {
       console.error("subscribe: contact/sync failed", JSON.stringify(syncJson).slice(0, 500));
       await attributionStatus();
       return Response.json({ ok: false, error: "contact_sync_failed" }, { status: 502 });
+    }
+
+    // Spanish leads: tag by name (always) and list (when configured), then done.
+    if (spanish) {
+      const esTagId = await findOrCreateTag(headers, ES_TAG_NAME);
+      let tagged = false;
+      if (esTagId) {
+        const tagRes = await fetch(`${AC_URL}/api/3/contactTags`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ contactTag: { contact: Number(contactId), tag: Number(esTagId) } }),
+        });
+        tagged = tagRes.ok;
+        if (!tagRes.ok) console.error("subscribe(es): contactTags failed", tagRes.status);
+      }
+      let listed = false;
+      if (listId) {
+        const listRes = await fetch(`${AC_URL}/api/3/contactLists`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ contactList: { list: Number(listId), contact: Number(contactId), status: 1 } }),
+        });
+        listed = listRes.ok;
+        if (!listRes.ok) console.error("subscribe(es): contactLists failed", listRes.status);
+      }
+      const attributionResult = await attributionStatus();
+      if (!tagged && !listed) {
+        // The contact exists in AC, but nothing marks it as a Spanish registrant.
+        return Response.json({ ok: false, error: "es_tag_failed", contactId }, { status: 502 });
+      }
+      return Response.json({ ok: true, contactId, tagged, list: listId ? Number(listId) : null, attribution: attributionResult });
     }
 
     // 2) Subscribe to the list. status 1 = subscribed.
@@ -169,6 +209,25 @@ export async function GET() {
     { ok: false, error: "method_not_allowed" },
     { status: 405, headers: { Allow: "POST" } },
   );
+}
+
+async function findOrCreateTag(headers: Record<string, string>, name: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${AC_URL}/api/3/tags?search=${encodeURIComponent(name)}`, { headers });
+    const json = await res.json();
+    const hit = (json?.tags || []).find((t: { tag?: string; id?: string }) => t.tag === name);
+    if (hit?.id) return String(hit.id);
+    const created = await fetch(`${AC_URL}/api/3/tags`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ tag: { tag: name, tagType: "contact", description: "Registered for the Spanish live masterclass (/musicos-del-1)" } }),
+    });
+    const cj = await created.json();
+    return cj?.tag?.id ? String(cj.tag.id) : null;
+  } catch (e) {
+    console.error("subscribe(es): tag lookup failed", e instanceof Error ? e.message : e);
+    return null;
+  }
 }
 
 function isValidPhone(v: string): boolean {

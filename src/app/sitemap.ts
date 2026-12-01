@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE}/watch`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/musicos-del-1`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/apply`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
