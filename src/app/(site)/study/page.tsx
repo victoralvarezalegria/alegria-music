@@ -3,91 +3,93 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 
-// "Study With Me" landing (2026-12-01): his photo full-bleed behind, two choices
-// side by side. Left: English, the free on-demand masterclass (/watch).
-// Right: Spanish, the live masterclass Músicos del 1% (/musicos-del-1).
+// "Study With Me" (2026-12-01): minimal language choice. His photo behind, a
+// 1.5 s fade-in, one line on top, the UK flag on the left (/watch) and the
+// Spanish flag on the right (/musicos-del-1). The detail lives on those pages.
+// Flags are inline SVG, not emoji: Windows shows emoji flags as letters.
 
 export const metadata: Metadata = {
   title: "Study With Me | Víctor Álvarez Alegría",
-  description:
-    "Choose your language: the free 1% Method masterclass in English, or Músicos del 1%, the live masterclass in Spanish.",
+  description: "Choose your language · Elige tu idioma",
   alternates: { canonical: "/study" },
 };
 
+const css = `
+@keyframes studyFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes studyBg { from { opacity: 0; } to { opacity: 1; } }
+.study-bg { animation: studyBg 1.5s ease both; }
+.study-in { animation: studyFade 1.5s ease both; }
+.study-in.d2 { animation-delay: 0.25s; }
+@media (prefers-reduced-motion: reduce) { .study-bg, .study-in { animation: none; } }
+`;
+
+function UkFlag() {
+  return (
+    <svg viewBox="0 0 60 30" className="w-full h-full" aria-hidden="true">
+      <clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z" /></clipPath>
+      <clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+      <g clipPath="url(#uk-s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+        <path d="M0,0 L60,30 M60,0 L0,30" clipPath="url(#uk-t)" stroke="#C8102E" strokeWidth="4" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+      </g>
+    </svg>
+  );
+}
+
+function EsFlag() {
+  return (
+    <svg viewBox="0 0 60 30" preserveAspectRatio="none" className="w-full h-full" aria-hidden="true">
+      <rect width="60" height="30" fill="#AA151B" />
+      <rect y="7.5" width="60" height="15" fill="#F1BF00" />
+    </svg>
+  );
+}
+
 const choices = [
-  {
-    href: "/watch",
-    lang: "English",
-    flag: "🇬🇧",
-    title: "The 1% Method",
-    line: "Free masterclass. Watch it now, whenever you want.",
-    cta: "Watch the masterclass",
-  },
-  {
-    href: "/musicos-del-1",
-    lang: "Español",
-    flag: "🇪🇸",
-    title: "Músicos del 1%",
-    line: "Masterclass gratuita en directo. Reserva tu plaza.",
-    cta: "Reservar mi plaza",
-  },
+  { href: "/watch", label: "English", Flag: UkFlag },
+  { href: "/musicos-del-1", label: "Español", Flag: EsFlag },
 ];
 
 export default function StudyPage() {
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
       <Header />
-      <main className="relative min-h-screen flex items-center overflow-hidden">
-        <Image
-          src="/images/victor-hero.jpg"
-          alt="Víctor Álvarez Alegría playing the trombone on stage"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-background/70" />
-        <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-background to-transparent" />
+      <main className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="study-bg absolute inset-0">
+          <Image
+            src="/images/victor-hero.jpg"
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-background/70" />
+        </div>
 
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10 pt-28 pb-16">
-          <p
-            className="text-center text-xs tracking-[0.3em] uppercase text-primary mb-4"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            Study With Me · Estudia Conmigo
-          </p>
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-6 pt-24 pb-16 text-center">
           <h1
-            className="text-center text-4xl md:text-6xl font-light text-foreground mb-12 md:mb-16"
+            className="study-in text-3xl md:text-5xl font-light text-foreground mb-14 md:mb-20"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Choose your language <span className="italic text-foreground/70">· Elige tu idioma</span>
+            Choose your language <span className="italic text-foreground/60">· Elige tu idioma</span>
           </h1>
 
-          <div className="grid md:grid-cols-2 gap-5 md:gap-8">
-            {choices.map((c) => (
-              <Link
-                key={c.href}
-                href={c.href}
-                className="group flex flex-col items-center text-center gap-4 px-8 py-12 md:py-16 rounded-sm border border-foreground/15 bg-background/55 backdrop-blur-sm hover:border-primary hover:bg-background/75 transition-colors"
-              >
-                <span className="text-4xl leading-none">{c.flag}</span>
+          <div className="study-in d2 flex justify-center gap-10 sm:gap-20 md:gap-32">
+            {choices.map(({ href, label, Flag }) => (
+              <Link key={href} href={href} className="group flex flex-col items-center gap-5" aria-label={label}>
+                <span className="block w-32 h-[64px] sm:w-44 sm:h-[88px] md:w-56 md:h-[112px] rounded-sm overflow-hidden ring-1 ring-foreground/20 shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:ring-primary">
+                  <Flag />
+                </span>
                 <span
-                  className="text-xs tracking-[0.3em] uppercase text-muted-foreground"
+                  className="text-xs md:text-sm tracking-[0.3em] uppercase text-foreground/80 group-hover:text-primary transition-colors"
                   style={{ fontFamily: "var(--font-body)" }}
                 >
-                  {c.lang}
-                </span>
-                <span
-                  className="text-3xl md:text-5xl font-light text-foreground"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
-                  {c.title}
-                </span>
-                <span className="text-sm text-muted-foreground max-w-xs" style={{ fontFamily: "var(--font-body)" }}>
-                  {c.line}
-                </span>
-                <span className="mt-3 inline-block px-7 py-3 bg-primary text-primary-foreground text-xs tracking-widest uppercase font-medium rounded-sm group-hover:bg-primary/90 transition-colors">
-                  {c.cta}
+                  {label}
                 </span>
               </Link>
             ))}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 // Thank-you page for the Spanish live masterclass (Músicos del 1%, Wed 9 Dec 2026,
-// 18:00 UTC). Shows the date in every main time zone plus the visitor's own,
+// 16:00 UTC). Shows the date in every main time zone plus the visitor's own,
 // calendar buttons, and fires the same server-side registration conversion as
 // /masterclass (va_lead parked by the form on /musicos-del-1).
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const GCAL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=" + encodeURIComponent("Músicos del 1% · Masterclass gratuita con Víctor Alegría") +
-  "&dates=20261209T180000Z/20261209T193000Z" +
+  "&dates=20261209T160000Z/20261209T173000Z" +
   "&details=" + encodeURIComponent("Masterclass gratuita en directo por Zoom. El enlace llega por email desde Victor Alegria Music.") +
   "&location=Zoom";
 
@@ -62,11 +62,11 @@ const bodyHtml = `<header class="bar">
     <div class="day">Miércoles <b>9 de diciembre</b></div>
     <div class="local" data-local-time></div>
     <div class="zones">
-      <span>España <b>19:00</b></span>
-      <span>México <b>12:00</b></span>
-      <span>Colombia · Perú <b>13:00</b></span>
-      <span>Venezuela <b>14:00</b></span>
-      <span>Argentina · Chile <b>15:00</b></span>
+      <span>España <b>17:00</b></span>
+      <span>México <b>10:00</b></span>
+      <span>Colombia · Perú <b>11:00</b></span>
+      <span>Venezuela <b>12:00</b></span>
+      <span>Argentina · Chile <b>13:00</b></span>
     </div>
   </div>
   <a class="cta" href="${GCAL}" target="_blank" rel="noopener">Añadir a Google Calendar</a>
@@ -83,7 +83,7 @@ const bodyScript0 = `
     var el = document.querySelector('[data-local-time]');
     if (!el || !window.Intl) return;
     try {
-        var d = new Date(Date.UTC(2026, 11, 9, 18, 0));
+        var d = new Date(Date.UTC(2026, 11, 9, 16, 0));
         el.textContent = 'En tu hora local: ' + new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
     } catch (_) {}
 })();
