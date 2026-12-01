@@ -73,7 +73,7 @@ const bodyHtml = `<header class="bar">
   <div class="steps">
     <div class="step"><span>1</span><div>Estate atento a tu email.<small>El enlace de Zoom te llega de Victor Alegria Music. Si no lo ves, mira en Spam o Promociones.</small></div></div>
     <div class="step"><span>2</span><div>Guarda la fecha en tu calendario.<small>La masterclass es en directo: quien está en directo saca mucho más.</small></div></div>
-    <div class="step"><span>3</span><div>Ten tu instrumento cerca.<small>Así podrás probar las ideas en el momento.</small></div></div>
+    <div class="step"><span>3</span><div>Estate muy atento y trae libreta y boli.<small>Apunta todo lo importante: lo que te voy a contar me ha permitido tocar con las mejores orquestas del mundo y viajar por el mundo como solista, y te lo voy a dar gratis. No te pierdas ni un segundo y quédate hasta el final, porque literalmente te puede cambiar la vida.</small></div></div>
   </div>
 </main>
 <div class="foot">&copy;2026 Victor Alegria Music · <a href="/privacy">Política de privacidad</a></div>`;
