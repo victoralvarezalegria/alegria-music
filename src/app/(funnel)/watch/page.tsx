@@ -360,8 +360,8 @@ const bodyHtml = `<header class="bar">
     </figure>
 </div>
 
-<section class="partners" aria-label="HAS WORKED WITH">
-    <div class="lead">HAS WORKED WITH</div>
+<section class="partners" aria-label="HAS COLLABORATED WITH">
+    <div class="lead">HAS COLLABORATED WITH</div>
     <div class="rule"></div>
     <ul class="logo-grid">
         <li class="logo"><img src="/images/partners/berlin-phil.png" alt="Berliner Philharmoniker" loading="lazy"></li>
@@ -386,6 +386,8 @@ const bodyHtml = `<header class="bar">
         <li class="logo"><img src="/images/partners/trombonanza.png" alt="Trombonanza" loading="lazy"></li>
         <li class="logo"><img src="/images/partners/zywieckie.png" alt="Żywieckie Suwakowanie" loading="lazy"></li>
         <li class="logo txt"><span>Orquesta Sinfónica de Santa Fe</span></li>
+        <li class="logo txt"><span>Conservatorio Jesús de Monasterio</span></li>
+        <li class="logo"><img src="/images/partners/palacio-festivales.png" alt="Palacio de Festivales de Cantabria" loading="lazy"></li>
     </ul>
 </section>
 

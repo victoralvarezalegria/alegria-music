@@ -406,6 +406,8 @@ const bodyHtml = `<header class="bar">
         <li class="logo"><img src="/images/partners/trombonanza.png" alt="Trombonanza" loading="lazy"></li>
         <li class="logo"><img src="/images/partners/zywieckie.png" alt="Żywieckie Suwakowanie" loading="lazy"></li>
         <li class="logo txt"><span>Orquesta Sinfónica de Santa Fe</span></li>
+        <li class="logo txt"><span>Conservatorio Jesús de Monasterio</span></li>
+        <li class="logo"><img src="/images/partners/palacio-festivales.png" alt="Palacio de Festivales de Cantabria" loading="lazy"></li>
     </ul>
 </section>
 
