@@ -11,12 +11,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const ZOOM = "https://us06web.zoom.us/j/81685792851?pwd=0iOLzdrmlukAKPcv90klY0dpzyAwF5.1";
+
 const GCAL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=" + encodeURIComponent("Músicos del 1% · Masterclass gratuita con Víctor Alegría") +
   "&dates=20261209T150000Z/20261209T163000Z" +
-  "&details=" + encodeURIComponent("Masterclass gratuita en directo por Zoom. El enlace llega por email desde Victor Alegria Music.") +
-  "&location=Zoom";
+  "&details=" + encodeURIComponent("Masterclass gratuita en directo por Zoom.\n\nEntrar: " + ZOOM + "\nID de reunión: 816 8579 2851\n\nTrae libreta y boli.") +
+  "&location=" + encodeURIComponent(ZOOM);
 
 const css = `
 :root { --bg:#1a1d24; --card:#22262f; --line:#2e3340; --ink:#e8e8e8; --muted:#8a8f9a; --accent:#FF6B35; --accent-dark:#E85A26;
@@ -30,6 +32,9 @@ main { max-width:640px; margin:0 auto; padding:48px 24px 80px; text-align:center
 .eyebrow { font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
 h1 { font-family:var(--serif); font-weight:300; font-size:clamp(40px,7vw,60px); line-height:1.05; margin-bottom:18px; }
 h1 em { color:var(--accent); }
+.zoom { margin:22px 0 34px; font-size:14px; color:var(--muted); line-height:1.7; }
+.zoom b { color:var(--ink); font-weight:600; }
+.zoom a { color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 .lede { color:var(--muted); font-size:16px; line-height:1.6; margin-bottom:34px; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:0.3rem; padding:26px 22px; margin-bottom:28px; }
 .day { font-family:var(--serif); font-size:30px; margin-bottom:8px; }
@@ -57,7 +62,7 @@ const bodyHtml = `<header class="bar">
 <main>
   <div class="eyebrow">Músicos del 1% · Masterclass gratuita</div>
   <h1>¡Tu plaza está <em>reservada!</em></h1>
-  <p class="lede">Nos vemos en directo por Zoom. Te enviaremos el enlace para entrar por email antes de empezar.</p>
+  <p class="lede">Nos vemos en directo por Zoom. Aquí tienes tu enlace para entrar; también te lo enviamos por email.</p>
   <div class="card">
     <div class="day">Miércoles <b>9 de diciembre</b></div>
     <div class="local" data-local-time></div>
@@ -70,8 +75,12 @@ const bodyHtml = `<header class="bar">
     </div>
   </div>
   <a class="cta" href="${GCAL}" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+  <div class="zoom">
+    <div>Enlace de Zoom · ID de reunión <b>816 8579 2851</b></div>
+    <a href="${ZOOM}" target="_blank" rel="noopener">Entrar a la masterclass en Zoom &rarr;</a>
+  </div>
   <div class="steps">
-    <div class="step"><span>1</span><div>Estate atento a tu email.<small>El enlace de Zoom te llega de Victor Alegria Music. Si no lo ves, mira en Spam o Promociones.</small></div></div>
+    <div class="step"><span>1</span><div>Guarda tu enlace de Zoom.<small>Lo tienes justo arriba y también te llega por email de Victor Alegria Music. Si no lo ves, mira en Spam o Promociones.</small></div></div>
     <div class="step"><span>2</span><div>Guarda la fecha en tu calendario.<small>La masterclass es en directo: quien está en directo saca mucho más.</small></div></div>
     <div class="step"><span>3</span><div>Estate muy atento y trae libreta y boli.<small>Apunta todo lo importante: lo que te voy a contar me ha permitido tocar con las mejores orquestas del mundo y viajar por el mundo como solista, y te lo voy a dar gratis. No te pierdas ni un segundo y quédate hasta el final, porque literalmente te puede cambiar la vida.</small></div></div>
   </div>
