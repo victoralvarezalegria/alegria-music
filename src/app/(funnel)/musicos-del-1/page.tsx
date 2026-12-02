@@ -293,6 +293,14 @@ h1 .h1b {
 .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 0 rgba(255,107,53,0.6); animation: pulse 1.8s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.55); } 70% { box-shadow: 0 0 0 10px rgba(255,107,53,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+/* === Partner logos: same box, same size, all white === */
+.partners { max-width: 1100px; margin: 0 auto; padding: 72px 24px 24px; text-align: center; }
+.logo-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 34px; }
+.logo { height: 84px; display: flex; align-items: center; justify-content: center; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 0.3rem; background: rgba(34, 38, 47, 0.55); }
+.logo img { max-height: 46px; max-width: 100%; width: auto; object-fit: contain; opacity: 0.85; }
+.logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
+@media (max-width: 520px) { .logo-grid { grid-template-columns: repeat(2, 1fr); } }
 `;
 
 const bodyHtml = `<header class="bar">
@@ -371,6 +379,35 @@ const bodyHtml = `<header class="bar">
         <img src="/images/watch/masterclass-group.jpg" alt="Víctor Alegría con los trombonistas de una de sus masterclasses" loading="lazy">
     </figure>
 </div>
+
+<section class="partners" aria-label="HA COLABORADO CON">
+    <div class="lead">HA COLABORADO CON</div>
+    <div class="rule"></div>
+    <ul class="logo-grid">
+        <li class="logo"><img src="/images/partners/berlin-phil.png" alt="Berliner Philharmoniker" loading="lazy"></li>
+        <li class="logo txt"><span>Karajan Academy</span></li>
+        <li class="logo"><img src="/images/partners/concertgebouw.png" alt="Royal Concertgebouw Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/helsinki-phil.png" alt="Helsinki Philharmonic Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/macao-orchestra.png" alt="Macao Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/pmf.png" alt="Pacific Music Festival" loading="lazy"></li>
+        <li class="logo txt"><span>Pacific Brass Festival</span></li>
+        <li class="logo txt"><span>Taipei Music Academy & Festival</span></li>
+        <li class="logo txt"><span>UdK Berlin</span></li>
+        <li class="logo txt"><span>Conservatorium van Amsterdam</span></li>
+        <li class="logo txt"><span>iBrass Congress Bétera</span></li>
+        <li class="logo"><img src="/images/partners/udea.png" alt="Universidad de Antioquia" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/univalle.png" alt="Universidad del Valle" loading="lazy"></li>
+        <li class="logo txt"><span>Filarmónica de Medellín</span></li>
+        <li class="logo txt"><span>Orquesta Departamental de Antioquia</span></li>
+        <li class="logo txt"><span>Orquesta Sinfónica de Santa Fe</span></li>
+        <li class="logo txt"><span>Orquesta Sinfónica de Campeche</span></li>
+        <li class="logo txt"><span>Orquesta Sinfónica de Oaxaca</span></li>
+        <li class="logo"><img src="/images/partners/esperanza-azteca.png" alt="Esperanza Azteca" loading="lazy"></li>
+        <li class="logo txt"><span>Trombonanza Festival</span></li>
+        <li class="logo txt"><span>Żywieckie Suwakowanie</span></li>
+        <li class="logo txt"><span>Hong Kong Lower Brass Centre</span></li>
+    </ul>
+</section>
 
 <section class="points">
         <div class="lead">MASTERCLASS GRATUITA EN DIRECTO CON VÍCTOR ALEGRÍA:</div>
