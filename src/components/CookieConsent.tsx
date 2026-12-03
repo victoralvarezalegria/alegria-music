@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { writeConsent } from "@/lib/consent";
 import { useConsentBannerOpen } from "@/hooks/useConsent";
 import { translations, type Language } from "@/lib/translations";
@@ -9,9 +10,12 @@ import { translations, type Language } from "@/lib/translations";
 // "Cookie settings" link. Copy comes from translations.legal in every site language.
 export default function CookieConsent({ lang }: { lang?: string }) {
   const open = useConsentBannerOpen();
+  const path = usePathname();
   if (!open) return null;
   const L = translations.legal;
-  const code = (lang && lang in L.accept ? lang : "en") as Language;
+  // Funnel pages have no language switch: the Spanish funnel gets Spanish.
+  const pick = lang ?? (path?.startsWith("/musicos-del-1") ? "es" : "en");
+  const code = (pick in L.accept ? pick : "en") as Language;
   const c = { text: L.cookieText[code], accept: L.accept[code], reject: L.reject[code], policy: L.privacy[code] };
   const choose = (v: "all" | "essential") => writeConsent(v);
   return (

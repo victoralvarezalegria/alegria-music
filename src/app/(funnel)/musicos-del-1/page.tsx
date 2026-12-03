@@ -76,6 +76,21 @@ h1 .h1b {
 }
 .rule { width: 48px; height: 1px; background: var(--accent); margin: 30px auto 0; }
 
+/* === SCARCITY (cupos limitados, no replay) === */
+.scarce { margin: 40px auto 0; max-width: 760px; text-align: center; }
+.scarce .big {
+    font-family: var(--sans); font-weight: 700; font-size: 40px; line-height: 1.1;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+}
+.scarce .small { margin-top: 12px; font-size: 19px; line-height: 1.45; color: #fff; }
+.scarce .small b { color: #fff; font-weight: 700; }
+.scarce + .cta { margin-top: 26px; }
+@media (max-width: 640px) {
+    .scarce { margin-top: 30px; }
+    .scarce .big { font-size: 28px; }
+    .scarce .small { font-size: 16px; }
+}
+
 /* === CTA (site button + waitlist glow) === */
 .cta {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -327,6 +342,10 @@ const bodyHtml = `<header class="bar">
             <span>Argentina · Chile <b>12:00</b></span>
         </div>
     </div>
+    <div class="scarce rise d4">
+        <div class="big">⚠️ Cupos limitados</div>
+        <div class="small">Si te quedas sin tu cupo, no vas a poder acceder.<br><b>No va a haber repetición.</b></div>
+    </div>
     <a class="cta rise d4" href="#open-popup" data-t="open-popup">¡SÍ! Quiero mi plaza gratis</a>
     <div class="cta-social rise d4">
         <div class="avatar-stack" aria-hidden="true">
@@ -451,6 +470,10 @@ const bodyHtml = `<header class="bar">
         <div class="fire">&#128293; Miércoles 9 de diciembre · 16:00 España · 09:00 México &#128293;</div>
 
         <div class="ctawrap">
+            <div class="scarce">
+                <div class="big">⚠️ Cupos limitados</div>
+                <div class="small">Si te quedas sin tu cupo, no vas a poder acceder.<br><b>No va a haber repetición.</b></div>
+            </div>
             <a class="cta" href="#open-popup" data-t="open-popup">¡SÍ! Quiero mi plaza gratis</a>
             <div class="cta-social">
                 <div class="avatar-stack" aria-hidden="true">
