@@ -314,6 +314,8 @@ h1 .h1b {
 .logo { width: 160px; height: 84px; display: flex; align-items: center; justify-content: center; padding: 14px 16px;
     border: 1px solid var(--line); border-radius: 0.3rem; background: rgba(34, 38, 47, 0.55); }
 .logo img { max-height: 46px; max-width: 100%; width: auto; object-fit: contain; opacity: 0.85; }
+.logo.tall { padding-top: 8px; padding-bottom: 8px; }
+.logo.tall img { max-height: 68px; }
 .logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
 @media (max-width: 520px) { .logo { width: calc(50% - 7px); } }
 `;
@@ -427,7 +429,7 @@ const bodyHtml = `<header class="bar">
         <li class="logo"><img src="/images/partners/sinfonica-santa-fe.png" alt="Orquesta Sinfónica de Santa Fe" loading="lazy"></li>
         <li class="logo"><img src="/images/partners/conservatorio-jesus-de-monasterio.png" alt="Conservatorio Jesús de Monasterio, Santander" loading="lazy"></li>
         <li class="logo"><img src="/images/partners/palacio-festivales.png" alt="Palacio de Festivales de Cantabria" loading="lazy"></li>
-        <li class="logo"><img src="/images/partners/uae-national-orchestra.png" alt="UAE National Orchestra" loading="lazy"></li>
+        <li class="logo tall"><img src="/images/partners/uae-national-orchestra.png" alt="UAE National Orchestra" loading="lazy"></li>
     </ul>
 </section>
 
