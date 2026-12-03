@@ -2,29 +2,17 @@
 import Link from "next/link";
 import { writeConsent } from "@/lib/consent";
 import { useConsentBannerOpen } from "@/hooks/useConsent";
+import { translations, type Language } from "@/lib/translations";
 
 // Consent banner (GDPR / ePrivacy opt-in, 2026-09-17). Shown until a choice is stored;
 // "Accept all" and "Reject all" carry equal weight. Reopened from the footer's
-// "Cookie settings" link. English and Spanish; other site languages fall back to English.
-const COPY = {
-  en: {
-    text: "This site uses cookies for analytics and to remember you across visits (ActiveCampaign site tracking and first-party attribution). Essential cookies always work; the rest only with your consent.",
-    accept: "Accept all",
-    reject: "Reject all",
-    policy: "Privacy policy",
-  },
-  es: {
-    text: "Este sitio usa cookies para analítica y para recordarte entre visitas (seguimiento de ActiveCampaign y atribución propia). Las cookies esenciales funcionan siempre; el resto solo con tu consentimiento.",
-    accept: "Aceptar todo",
-    reject: "Rechazar todo",
-    policy: "Política de privacidad",
-  },
-};
-
+// "Cookie settings" link. Copy comes from translations.legal in every site language.
 export default function CookieConsent({ lang }: { lang?: string }) {
   const open = useConsentBannerOpen();
   if (!open) return null;
-  const c = lang === "es" ? COPY.es : COPY.en;
+  const L = translations.legal;
+  const code = (lang && lang in L.accept ? lang : "en") as Language;
+  const c = { text: L.cookieText[code], accept: L.accept[code], reject: L.reject[code], policy: L.privacy[code] };
   const choose = (v: "all" | "essential") => writeConsent(v);
   return (
     <div

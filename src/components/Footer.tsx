@@ -36,7 +36,7 @@ const socials = [
 ];
 
 export default function Footer() {
-  const { t, lang: language } = useLanguage();
+  const { t } = useLanguage();
 
   const footerLinks = [
     { href: "/", label: t("nav.home") },
@@ -165,14 +165,14 @@ export default function Footer() {
           >
             <span>Alegría Global LLC · Helsinki, Finland</span>
             <Link href="/privacy" className="underline hover:text-foreground transition-colors">
-              {language === "es" ? "Política de privacidad" : "Privacy policy"}
+              {t("legal.privacy")}
             </Link>
             <button
               type="button"
               onClick={openConsentSettings}
               className="underline hover:text-foreground transition-colors"
             >
-              {language === "es" ? "Configuración de cookies" : "Cookie settings"}
+              {t("legal.cookies")}
             </button>
           </p>
         </div>

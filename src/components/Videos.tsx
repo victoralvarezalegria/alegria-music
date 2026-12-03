@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const galleryPhotos = [
   "/images/victor-gallery1.jpg",
@@ -17,21 +20,12 @@ const galleryPhotos = [
 ];
 
 export default function Gallery() {
+  const { t } = useLanguage();
   return (
     <section className="py-20 bg-card overflow-hidden relative">
 
-      {/* Background video — drop /public/videos/gallery-bg.mp4 to activate */}
+      {/* Background layer (a gallery-bg.mp4 video can go here; the file was never uploaded) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <video
-          aria-hidden="true"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover opacity-20 blur-sm scale-110"
-        >
-          <source src="/videos/gallery-bg.mp4" type="video/mp4" />
-        </video>
         <div className="absolute inset-0 bg-card/60" />
       </div>
 
@@ -43,13 +37,13 @@ export default function Gallery() {
             className="text-xs tracking-[0.3em] uppercase text-primary mb-3"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Gallery
+            {t("gallery.label")}
           </p>
           <h2
             className="text-4xl md:text-5xl font-light text-foreground"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Moments on <span className="italic">Stage</span>
+            {t("gallery.title1")} <span className="italic">{t("gallery.title2")}</span>
           </h2>
         </div>
 
@@ -76,7 +70,7 @@ export default function Gallery() {
               >
                 <Image
                   src={src}
-                  alt={`Gallery photo ${(i % galleryPhotos.length) + 1}`}
+                  alt={`${t("gallery.photo")} ${(i % galleryPhotos.length) + 1}`}
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
                   sizes="288px"

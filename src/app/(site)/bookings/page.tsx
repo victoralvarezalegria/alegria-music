@@ -5,9 +5,10 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { trEvent } from "@/lib/eventI18n";
 
 export default function BookingsPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const bookings = [
     {
@@ -246,9 +247,9 @@ export default function BookingsPage() {
                           >
                             <div>
                               <span className="text-sm text-foreground" style={{ fontFamily: "var(--font-body)" }}>{testimonial.name}</span>
-                              <span className="text-xs text-muted-foreground ml-2" style={{ fontFamily: "var(--font-body)" }}>· {testimonial.instrument}</span>
+                              <span className="text-xs text-muted-foreground ml-2" style={{ fontFamily: "var(--font-body)" }}>· {trEvent(testimonial.instrument, lang)}</span>
                             </div>
-                            <span className="text-xs text-primary text-right shrink-0" style={{ fontFamily: "var(--font-body)" }}>{testimonial.result}</span>
+                            <span className="text-xs text-primary text-right shrink-0" style={{ fontFamily: "var(--font-body)" }}>{trEvent(testimonial.result, lang)}</span>
                           </div>
                         ))}
                       </div>
@@ -295,22 +296,22 @@ export default function BookingsPage() {
                         className="grid items-baseline gap-4"
                         style={{ gridTemplateColumns: "5rem 7rem 1fr auto" }}
                       >
-                        <span className="text-xs text-muted-foreground tabular-nums" style={{ fontFamily: "var(--font-body)" }}>{entry.date}</span>
+                        <span className="text-xs text-muted-foreground tabular-nums" style={{ fontFamily: "var(--font-body)" }}>{trEvent(entry.date, lang)}</span>
                         <span
                           className={`text-[10px] tracking-widest uppercase ${
                             entry.type === "CONCERT" || entry.type === "CONGRESS" ? "text-primary" : "text-muted-foreground"
                           }`}
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          {entry.type}
+                          {trEvent(entry.type, lang)}
                         </span>
                         <span className={`text-sm ${"cancelled" in entry && entry.cancelled ? "text-muted-foreground line-through" : "text-foreground"}`} style={{ fontFamily: "var(--font-body)" }}>
-                          {entry.event}
+                          {trEvent(entry.event, lang)}
                           {"cancelled" in entry && entry.cancelled && (
-                            <span className="ml-2 inline-block text-[10px] tracking-widest uppercase text-red-500 no-underline">Cancelled</span>
+                            <span className="ml-2 inline-block text-[10px] tracking-widest uppercase text-red-500 no-underline">{trEvent("Cancelled", lang)}</span>
                           )}
                         </span>
-                        <span className="text-xs text-muted-foreground text-right" style={{ fontFamily: "var(--font-body)" }}>{entry.location}</span>
+                        <span className="text-xs text-muted-foreground text-right" style={{ fontFamily: "var(--font-body)" }}>{trEvent(entry.location, lang)}</span>
                       </div>
                     ))}
                   </div>

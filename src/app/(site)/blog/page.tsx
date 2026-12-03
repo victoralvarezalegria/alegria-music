@@ -70,12 +70,12 @@ export default function BlogPage() {
         <section className="pb-24">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div className="grid md:grid-cols-2 gap-10">
-              {posts.map((post) => (
+              {posts.map((post, i) => (
                 <article key={post.title} className="group cursor-pointer">
                   <div className="relative aspect-video overflow-hidden rounded-sm mb-5 bg-card">
                     <Image
                       src={post.image}
-                      alt={post.title}
+                      alt={t(`blogPosts.p${i + 1}Title`)}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -85,11 +85,11 @@ export default function BlogPage() {
 
                   <div className="flex items-center gap-4 mb-3">
                     <span className="text-[10px] tracking-widest uppercase text-primary" style={{ fontFamily: "var(--font-body)" }}>
-                      {post.category}
+                      {t(`blogPosts.p${i + 1}Category`)}
                     </span>
                     <span className="text-muted-foreground/40 text-xs">·</span>
                     <span className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>
-                      {post.date}
+                      {t(`blogPosts.p${i + 1}Date`)}
                     </span>
                   </div>
 
@@ -97,11 +97,11 @@ export default function BlogPage() {
                     className="text-xl md:text-2xl font-light text-foreground mb-3 group-hover:text-primary transition-colors leading-snug"
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
-                    {post.title}
+                    {t(`blogPosts.p${i + 1}Title`)}
                   </h2>
 
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4" style={{ fontFamily: "var(--font-body)" }}>
-                    {post.excerpt}
+                    {t(`blogPosts.p${i + 1}Excerpt`)}
                   </p>
 
                   <span

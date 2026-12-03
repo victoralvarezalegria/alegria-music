@@ -5,9 +5,10 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { trEvent } from "@/lib/eventI18n";
 
 export default function BiographyPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <>
@@ -306,7 +307,7 @@ export default function BiographyPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
                   </div>
                   <p className="text-sm text-foreground font-medium" style={{ fontFamily: "var(--font-body)" }}>{item.caption}</p>
-                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{item.sub}</p>
+                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{trEvent(item.sub, lang)}</p>
                 </div>
               ))}
             </div>
@@ -325,7 +326,7 @@ export default function BiographyPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
                   </div>
                   <p className="text-sm text-foreground font-medium" style={{ fontFamily: "var(--font-body)" }}>{item.caption}</p>
-                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{item.sub}</p>
+                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{trEvent(item.sub, lang)}</p>
                 </div>
               ))}
             </div>
@@ -344,7 +345,7 @@ export default function BiographyPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
                   </div>
                   <p className="text-sm text-foreground font-medium" style={{ fontFamily: "var(--font-body)" }}>{item.caption}</p>
-                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{item.sub}</p>
+                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{trEvent(item.sub, lang)}</p>
                 </div>
               ))}
             </div>
@@ -363,7 +364,7 @@ export default function BiographyPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
                   </div>
                   <p className="text-sm text-foreground font-medium" style={{ fontFamily: "var(--font-body)" }}>{item.caption}</p>
-                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{item.sub}</p>
+                  <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>{trEvent(item.sub, lang)}</p>
                 </div>
               ))}
             </div>

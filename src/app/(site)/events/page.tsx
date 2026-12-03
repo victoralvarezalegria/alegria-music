@@ -6,6 +6,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { trEvent } from "@/lib/eventI18n";
 
 type EventType =
   | "MASTERCLASS"
@@ -71,7 +72,7 @@ const events: EventGroup[] = [
   {
     month: "July",
     entries: [
-      { date: "2 – 19", type: "RECORDING", event: "Grabaciones en Helsinki", location: "Helsinki · Finland" },
+      { date: "2 – 19", type: "RECORDING", event: "Recording Sessions", location: "Helsinki · Finland" },
       { date: "19 – 26", type: "FESTIVAL", event: "Żywieckie Suwakowanie Festival", location: "Poland" },
     ],
   },
@@ -160,6 +161,8 @@ const pastMasterclasses: PastMasterclass[] = [
 ];
 
 function MasterclassCard({ mc }: { mc: PastMasterclass }) {
+  const { lang } = useLanguage();
+  const title = trEvent(mc.title, lang);
   // Video plays in-page, muted and looping, only while on screen (no Instagram frame). Tap to toggle sound.
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -198,7 +201,7 @@ function MasterclassCard({ mc }: { mc: PastMasterclass }) {
               preload="metadata"
               onClick={toggleSound}
               className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-              aria-label={mc.title}
+              aria-label={title}
             />
             <button
               type="button"
@@ -212,7 +215,7 @@ function MasterclassCard({ mc }: { mc: PastMasterclass }) {
         ) : mc.image ? (
           <Image
             src={mc.image}
-            alt={mc.title}
+            alt={title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"
             sizes="(min-width: 1024px) 25vw, 50vw"
@@ -224,7 +227,7 @@ function MasterclassCard({ mc }: { mc: PastMasterclass }) {
           className="text-sm text-foreground font-medium mb-1"
           style={{ fontFamily: "var(--font-body)" }}
         >
-          {mc.title}
+          {title}
         </p>
       </div>
     </div>
@@ -260,7 +263,7 @@ const upcomingProjects: ProjectCard[] = [
 ];
 
 export default function EventsPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <>
@@ -332,7 +335,7 @@ export default function EventsPage() {
                   <div className="relative aspect-square bg-background/50 overflow-hidden">
                     <Image
                       src={project.img}
-                      alt={project.label}
+                      alt={trEvent(project.label, lang)}
                       fill
                       className="object-cover"
                       sizes="224px"
@@ -343,13 +346,13 @@ export default function EventsPage() {
                       className="text-sm text-foreground font-medium mb-1"
                       style={{ fontFamily: "var(--font-body)" }}
                     >
-                      {project.label}
+                      {trEvent(project.label, lang)}
                     </p>
                     <p
                       className="text-xs text-muted-foreground"
                       style={{ fontFamily: "var(--font-body)" }}
                     >
-                      {project.sub}
+                      {trEvent(project.sub, lang)}
                     </p>
                   </div>
                 </div>
@@ -390,22 +393,22 @@ export default function EventsPage() {
                           className="text-xs text-muted-foreground tabular-nums"
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          {entry.date}
+                          {trEvent(entry.date, lang)}
                         </span>
                         <span
                           className={`text-[10px] tracking-widest uppercase ${typeColor[entry.type]}`}
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          {entry.type}
+                          {trEvent(entry.type, lang)}
                         </span>
                         <span
                           className={`text-sm ${entry.cancelled ? "text-muted-foreground line-through" : "text-foreground"}`}
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          {entry.event}
+                          {trEvent(entry.event, lang)}
                           {entry.cancelled && (
                             <span className="ml-2 inline-block text-[10px] tracking-widest uppercase text-red-500 no-underline">
-                              Cancelled
+                              {trEvent("Cancelled", lang)}
                             </span>
                           )}
                         </span>
@@ -413,7 +416,7 @@ export default function EventsPage() {
                           className="text-xs text-muted-foreground text-right"
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          {entry.location}
+                          {trEvent(entry.location, lang)}
                         </span>
                       </div>
                     ))}
@@ -458,13 +461,13 @@ export default function EventsPage() {
                     className="text-sm text-foreground"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
-                    {entry.event}
+                    {trEvent(entry.event, lang)}
                   </span>
                   <span
                     className="text-xs text-muted-foreground text-right"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
-                    {entry.location}
+                    {trEvent(entry.location, lang)}
                   </span>
                 </div>
               ))}
