@@ -13,10 +13,10 @@
 //
 // source: "es" -> /musicos-del-1, the Spanish LIVE masterclass (Wed 9 Dec 2026).
 //         Never on the English lists: their automations send English emails and
-//         the English join link. The contact goes on AC_ES_LIST_ID when that env
-//         var is set, otherwise on the list named ES_LIST_NAME (looked up by
-//         name, never created). Always tagged ES_TAG_NAME and ES_LANG_TAG_NAME
-//         (found or created by name), so leads are captured even before the list exists.
+//         the English join link. 2026-12-03: the contact is ALWAYS subscribed first
+//         to list ES_LIST_ID (9, "waitlist") with status 1, BEFORE the tags.
+//         Then tagged ES_TAG_NAME and ES_LANG_TAG_NAME (found or created by name).
+//         Lists 5, 8 and 10 are forbidden for this flow (FORBIDDEN_ES_LISTS).
 //
 // The API key lives ONLY in Vercel env vars. It must never be inlined into a
 // page: anything in the page source is readable by every visitor, and an AC key
@@ -38,8 +38,8 @@ const AC_LIST_ID = process.env.AC_LIST_ID; // numeric id: "Registered for Webina
 const AC_TAG_ID = process.env.AC_TAG_ID; // numeric id: "Masterclass Registrant" (optional)
 const AC_ONDEMAND_LIST_ID = process.env.AC_ONDEMAND_LIST_ID; // "Automated Masterclass Leads"
 const AC_ONDEMAND_TAG_ID = process.env.AC_ONDEMAND_TAG_ID; // "Automated Masterclass Lead" (optional)
-const AC_ES_LIST_ID = process.env.AC_ES_LIST_ID; // Spanish list id (optional: found by name otherwise)
-const ES_LIST_NAME = "Músicos del 1% (ES)";
+const ES_LIST_ID = 9; // AC list "waitlist": every Spanish registrant goes here, before tagging
+const FORBIDDEN_ES_LISTS = new Set([5, 8, 10]); // never add Spanish registrants to these
 const ES_TAG_NAME = "Músicos del 1% · Masterclass ES";
 const ES_LANG_TAG_NAME = "ES";
 
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
   const source = (body.source || "").trim().toLowerCase();
   const onDemand = source === "ondemand";
   const spanish = source === "es";
-  const listId = spanish ? AC_ES_LIST_ID || "" : onDemand ? AC_ONDEMAND_LIST_ID : AC_LIST_ID;
+  const listId = spanish ? String(ES_LIST_ID) : onDemand ? AC_ONDEMAND_LIST_ID : AC_LIST_ID;
   const tagId = spanish ? undefined : onDemand ? AC_ONDEMAND_TAG_ID : AC_TAG_ID;
   // Attribution fields. Both optional: a visitor with JS disabled or a blocked
   // /api/t/init still gets their sign-up saved, they just arrive as 'direct'.
@@ -128,8 +128,20 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "contact_sync_failed" }, { status: 502 });
     }
 
-    // Spanish leads: tag by name (always) and list (when configured), then done.
+    // Spanish leads: list 9 FIRST (status 1), then the two tags by name.
     if (spanish) {
+      let listed = false;
+      if (FORBIDDEN_ES_LISTS.has(ES_LIST_ID)) {
+        console.error("subscribe(es): refusing forbidden list", ES_LIST_ID);
+      } else {
+        const listRes = await fetch(`${AC_URL}/api/3/contactLists`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ contactList: { list: ES_LIST_ID, contact: Number(contactId), status: 1 } }),
+        });
+        listed = listRes.ok;
+        if (!listRes.ok) console.error("subscribe(es): contactLists failed", listRes.status, (await listRes.text()).slice(0, 300));
+      }
       let tagged = false;
       for (const name of [ES_TAG_NAME, ES_LANG_TAG_NAME]) {
         const esTagId = await findOrCreateTag(headers, name);
@@ -142,23 +154,12 @@ export async function POST(request: Request) {
         if (tagRes.ok) tagged = true;
         else console.error("subscribe(es): contactTags failed", name, tagRes.status);
       }
-      const esListId = listId || (await findListByName(headers, ES_LIST_NAME));
-      let listed = false;
-      if (esListId) {
-        const listRes = await fetch(`${AC_URL}/api/3/contactLists`, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ contactList: { list: Number(esListId), contact: Number(contactId), status: 1 } }),
-        });
-        listed = listRes.ok;
-        if (!listRes.ok) console.error("subscribe(es): contactLists failed", listRes.status);
-      }
       const attributionResult = await attributionStatus();
       if (!tagged && !listed) {
         // The contact exists in AC, but nothing marks it as a Spanish registrant.
         return Response.json({ ok: false, error: "es_tag_failed", contactId }, { status: 502 });
       }
-      return Response.json({ ok: true, contactId, tagged, list: listed ? Number(esListId) : null, attribution: attributionResult });
+      return Response.json({ ok: true, contactId, tagged, list: listed ? ES_LIST_ID : null, attribution: attributionResult });
     }
 
     // 2) Subscribe to the list. status 1 = subscribed.
@@ -214,20 +215,6 @@ export async function GET() {
     { ok: false, error: "method_not_allowed" },
     { status: 405, headers: { Allow: "POST" } },
   );
-}
-
-// Looks the Spanish list up by its exact name. Never creates it: a list needs a
-// sender address and reminder text that the account owner sets in AC.
-async function findListByName(headers: Record<string, string>, name: string): Promise<string | null> {
-  try {
-    const res = await fetch(`${AC_URL}/api/3/lists?filters[name]=${encodeURIComponent(name)}&limit=100`, { headers });
-    const json = await res.json();
-    const hit = (json?.lists || []).find((l: { name?: string; id?: string }) => (l.name || "").trim() === name);
-    return hit?.id ? String(hit.id) : null;
-  } catch (e) {
-    console.error("subscribe(es): list lookup failed", e instanceof Error ? e.message : e);
-    return null;
-  }
 }
 
 async function findOrCreateTag(headers: Record<string, string>, name: string): Promise<string | null> {
