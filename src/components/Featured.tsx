@@ -7,6 +7,7 @@ const featured = [
   "Helsinki Philharmonic Orchestra",
   "Royal Concertgebouw Orchestra",
   "Finnish Radio Symphony Orchestra",
+  "UAE National Orchestra",
   "Netherlands Youth Orchestra",
   "European Union Youth Orchestra",
   "Lucerne Festival Academy",

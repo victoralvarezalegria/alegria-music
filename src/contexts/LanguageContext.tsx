@@ -12,7 +12,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
 const STORAGE_KEY = "alegria-lang";
-const VALID: Language[] = ["en", "es", "fi", "ko", "zh", "ja", "th"];
+const VALID: Language[] = ["en", "es", "fi", "ko", "zh", "ja", "th", "ar"];
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>("en");
@@ -21,6 +21,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
     if (saved && VALID.includes(saved)) setLangState(saved);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
 
   function setLang(l: Language) {
     setLangState(l);
