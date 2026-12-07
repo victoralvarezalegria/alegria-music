@@ -1,0 +1,758 @@
+import type { Metadata } from "next";
+
+// DRAFT (2026-12-07): sales page for the "Músicos del 1%" Skool community, to replace
+// /musicos-del-1 after the free masterclass of Wed 9 Dec 2026. Structure modelled on
+// trumpetcoderubensimeo.com (hero, what you learn, student area, founder quote, social
+// proof, price), written in Victor's own words and design system. Spanish on purpose.
+// Payment: Stripe Payment Links (pending). After paying, Stripe redirects to
+// /musicos-del-1/bienvenida; access to Skool is automated (Zapier: Stripe -> Skool invite).
+// Not indexed while it is a draft.
+
+export const metadata: Metadata = {
+  title: "Únete a Músicos del 1% · Víctor Alegría",
+  description: "La comunidad de Víctor Alegría para músicos de metal: registro agudo, estudio eficaz y confianza en el escenario. Un año de acceso.",
+  robots: { index: false, follow: false },
+};
+
+const css = `/* Victor's design system, measured from alegriamusic.net (2026-10-24):
+   bg #1a1d24 / card #22262f / raised #2a2e38 / line #2e3340 / text #e8e8e8 / muted #8a8f9a,
+   one accent #FF6B35. Cormorant Garamond (light, italic second line) for display,
+   Space Grotesk for everything else. Buttons: square 0.3rem corners, uppercase, tracked.
+   Finish borrowed from the /waitlist page: polaroid photo print, glowing CTA. */
+:root {
+    --bg: #1a1d24;
+    --bg-deep: #15171c;
+    --card: #22262f;
+    --raised: #2a2e38;
+    --line: #2e3340;
+    --ink: #e8e8e8;
+    --muted: #8a8f9a;
+    --accent: #FF6B35;
+    --accent-dark: #E85A26;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Space Grotesk", Helvetica, Arial, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--sans); background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+
+/* === HEADER (the site's wordmark, no nav: this is a funnel page) === */
+.bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1200px; margin: 0 auto; padding: 22px 32px;
+}
+.bar img { width: 26px; height: auto; }
+.bar span {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+}
+
+/* === HERO (dark orchestra photo under a heavy veil, like the home page) === */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 132px 24px 72px; text-align: center; }
+.hero-bg {
+    position: absolute; inset: 0; z-index: -2;
+    background: url(/images/victor-orchestra.jpg) center 30% / cover no-repeat;
+    opacity: 0.22; filter: grayscale(0.25);
+    animation: drift 24s ease-in-out infinite alternate;
+}
+.hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+        radial-gradient(60% 55% at 50% 38%, rgba(255,107,53,0.08), transparent 70%),
+        linear-gradient(180deg, rgba(26,29,36,0.55) 0%, rgba(26,29,36,0.82) 60%, var(--bg) 100%);
+}
+@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.12) translateY(-1.5%); } }
+.eyebrow {
+    color: var(--accent); font-weight: 500; font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase; margin-bottom: 26px;
+}
+h1 {
+    font-family: var(--serif); font-weight: 300; font-size: 64px; line-height: 1.06;
+    letter-spacing: -0.01em; color: #fff; max-width: 980px; margin: 0 auto; text-wrap: balance;
+}
+h1 .h1b {
+    display: block; font-style: italic; font-weight: 300; font-size: 44px;
+    margin-top: 14px; color: var(--ink);
+}
+.rule { width: 48px; height: 1px; background: var(--accent); margin: 30px auto 0; }
+
+/* === SCARCITY (cupos limitados, no replay) === */
+.scarce { margin: 40px auto 0; max-width: 760px; text-align: center; }
+.scarce .big {
+    font-family: var(--sans); font-weight: 700; font-size: 40px; line-height: 1.1;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+}
+.scarce .small { margin-top: 12px; font-size: 19px; line-height: 1.45; color: #fff; }
+.scarce .small b { color: #fff; font-weight: 700; }
+.scarce + .cta { margin-top: 26px; }
+@media (max-width: 640px) {
+    .scarce { margin-top: 30px; }
+    .scarce .big { font-size: 28px; }
+    .scarce .small { font-size: 16px; }
+}
+
+/* === CTA (site button + waitlist glow) === */
+.cta {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 34px; padding: 21px 42px; min-height: 60px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 0.3rem;
+    box-shadow: 0 0 0 0 rgba(255,107,53,0.45), 0 18px 40px -14px rgba(255,107,53,0.7);
+    transition: background 0.2s ease, transform 0.2s ease;
+    animation: glow 2.8s ease-in-out infinite;
+}
+.cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.cta:active { transform: translateY(1px); }
+.cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.40), 0 18px 40px -14px rgba(255,107,53,0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(255,107,53,0), 0 18px 48px -12px rgba(255,107,53,0.9); }
+}
+
+/* === PROOF UNDER THE BUTTON (Timo's FB funnel stack: avatars, stars, one line, all centered) ===
+   Faces are trombonists from Victor's Medellín masterclass (public/images/students). */
+.cta-social { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; }
+.avatar-stack { display: flex; align-items: center; justify-content: center; }
+.avatar-stack .av {
+    width: 52px; height: 52px; border-radius: 50%; margin-left: -14px; flex: 0 0 auto;
+    border: 3px solid var(--bg); box-shadow: 0 0 0 2px rgba(255,255,255,0.45);
+    background: var(--card) center / cover no-repeat;
+}
+.avatar-stack .av:first-child { margin-left: 0; }
+.stars { color: var(--accent); font-size: 18px; letter-spacing: 3px; line-height: 1; }
+.proof-line { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: 0.02em; }
+
+/* === THREE PRINTS: masterclass, Victor, Helsinki === */
+.prints {
+    position: relative; max-width: 1040px; margin: 0 auto; padding: 56px 32px 0;
+    display: flex; justify-content: center; align-items: flex-end;
+}
+.print {
+    background: #fdfcfa; padding: 12px 12px 0; border-radius: 3px; flex: 0 0 auto;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25), 0 30px 60px -24px rgba(0,0,0,0.8);
+}
+.print img { width: 100%; object-fit: cover; }
+.print figcaption {
+    font-family: "Caveat", "Bradley Hand", cursive; font-weight: 600; font-size: 21px; color: #2a2b30;
+    text-align: center; padding: 10px 8px 14px; line-height: 1.2;
+}
+.print.side { width: 300px; }
+.print.side img { aspect-ratio: 4 / 3; }
+.print.left { transform: rotate(-6deg) translate(10px, -6px); z-index: 1; }
+.print.right { transform: rotate(5deg) translate(-10px, -14px); z-index: 1; }
+.print.right img { aspect-ratio: 3 / 4; object-position: 50% 30%; }
+.print.right { width: 230px; }
+.print.main { width: 330px; transform: rotate(-1deg); z-index: 2; }
+.print.main img { aspect-ratio: 4 / 5; object-position: 50% 20%; }
+/* second row: conductors, orchestra, soloist */
+.prints.row2 { padding-top: 34px; gap: 18px; flex-wrap: wrap; align-items: center; }
+.print.small { width: 210px; }
+.print.small img { aspect-ratio: 1 / 1; object-position: 50% 25%; }
+.print.small.wide { width: 250px; }
+.print.small.wide img { aspect-ratio: 4 / 3; object-position: 55% 50%; }
+.print.tilt-l { transform: rotate(-3deg); }
+.print.small { padding-bottom: 26px; }
+.print.small.pos-r img { object-position: 85% 50%; }
+.print.tilt-r { transform: rotate(3deg) translateY(8px); }
+
+/* === TALKING POINTS: Timo's FB funnel learn rows (animation beside each point, alternating) ===
+   Animations: HyperFrames loops from output/watch-point-loops, rendered to /videos/watch. */
+.points { max-width: 1100px; margin: 0 auto; padding: 96px 32px 0; }
+.points > .lead { text-align: center; }
+.points > .rule { margin: 18px auto 64px; }
+.lead {
+    font-weight: 500; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+}
+.learn-rows { display: flex; flex-direction: column; gap: 88px; }
+.learn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.learn-row > * { min-width: 0; }
+.learn-row:nth-child(even) .viz { order: 2; }
+.viz {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,107,53,0.06);
+}
+.viz video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.learn-num { font-family: var(--serif); font-weight: 300; font-size: 56px; line-height: 1; color: var(--accent); margin-bottom: 18px; }
+.benefit { font-size: 17px; line-height: 1.75; color: #b9bdc6; }
+.benefit b { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 36px; line-height: 1.15; color: #fff; margin-bottom: 14px; }
+
+/* === CLOSE === */
+.close-cta { text-align: center; padding: 80px 24px 104px; }
+.fire {
+    font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 36px; line-height: 1.25;
+    color: #fff; text-wrap: balance;
+}
+.ctawrap .cta { margin-top: 28px; }
+.nocost { font-size: 13px; color: var(--muted); margin-top: 18px; letter-spacing: 0.02em; }
+
+/* === STATS BAND (the site's orange band, same three numbers) === */
+.stats { background: var(--accent); }
+.stats .in {
+    max-width: 1120px; margin: 0 auto; padding: 44px 32px;
+    display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+}
+.stats b { display: block; font-family: var(--serif); font-weight: 300; font-size: 48px; line-height: 1; color: #fff; }
+.stats span { display: block; margin-top: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.82); }
+
+/* === FOOTER === */
+.footer { padding: 44px 24px 52px; background: var(--bg-deep); border-top: 1px solid var(--line); text-align: center; }
+.footer .copy { font-size: 13px; color: var(--ink); margin-bottom: 12px; letter-spacing: 0.04em; }
+.footer a { color: var(--accent); text-decoration: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.footer a:hover { text-decoration: underline; }
+.footer .links { margin-bottom: 20px; }
+.footer .links span { color: var(--muted); margin: 0 10px; }
+.disclaimer { max-width: 860px; margin: 0 auto; font-size: 11px; color: var(--muted); line-height: 1.7; }
+.disclaimer p { margin-bottom: 8px; }
+
+/* === POPUP === */
+.overlay {
+    position: fixed; inset: 0; background: rgba(10,11,14,0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+}
+.overlay.open { display: flex; }
+.modal {
+    background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--accent);
+    border-radius: 0.3rem; max-width: 500px; width: 100%;
+    padding: 44px 40px 34px; text-align: center; position: relative;
+    box-shadow: 0 40px 90px -20px rgba(0,0,0,0.75);
+}
+.modal .close {
+    position: absolute; top: 12px; right: 16px; font-size: 26px; color: var(--muted);
+    background: none; border: none; cursor: pointer; line-height: 1;
+}
+.modal .close:hover { color: #fff; }
+.modal h2 { font-family: var(--serif); font-weight: 300; font-size: 38px; margin-bottom: 12px; color: #fff; }
+.modal .sub { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 26px; }
+.modal input {
+    width: 100%; padding: 15px 16px; margin-bottom: 12px; font-size: 16px;
+    border: 1px solid var(--line); border-radius: 0.3rem; font-family: inherit;
+    background: var(--raised); color: var(--ink);
+}
+.modal input::placeholder { color: var(--muted); }
+.modal input:focus { outline: none; border-color: var(--accent); }
+.modal button[type=submit] {
+    width: 100%; padding: 19px; margin-top: 4px; border: none; border-radius: 0.3rem; cursor: pointer;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; font-family: inherit;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    box-shadow: 0 16px 34px -14px rgba(255,107,53,0.7);
+    transition: background 0.2s ease;
+}
+.modal button[type=submit]:hover { background: var(--accent-dark); }
+.modal .fine { font-size: 12px; color: var(--muted); margin-top: 14px; }
+.formmsg { display: none; font-weight: 500; color: var(--accent); margin-top: 12px; font-size: 14px; }
+
+/* === ENTRANCE (starts visible-safe: only runs when motion is allowed) === */
+@media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
+    .d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.18s; } .d3 { animation-delay: 0.3s; } .d4 { animation-delay: 0.42s; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg, .cta { animation: none; }
+}
+
+/* === MOBILE === */
+@media (max-width: 860px) {
+    .bar { padding: 18px 20px; }
+    .hero { padding: 104px 20px 48px; }
+    h1 { font-size: 40px; }
+    h1 .h1b { font-size: 29px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; }
+    .cta { font-size: 14px; padding: 19px 26px; letter-spacing: 0.1em; }
+    .avatar-stack .av { width: 44px; height: 44px; margin-left: -12px; }
+    .prints { padding: 40px 0 0; }
+    .print.main { width: 184px; }
+    .print.side { width: 140px; }
+    .print.right { width: 104px; }
+    .print figcaption { font-size: 14px; padding: 6px 3px 9px; }
+    .print { padding: 6px 6px 0; }
+    .print.side { padding-bottom: 18px; }
+    .print.side figcaption { display: none; }
+    .print.left { transform: rotate(-7deg) translate(38px, -4px); }
+    .print.right { transform: rotate(6deg) translate(-38px, -10px); }
+    .prints.row2 { padding: 26px 16px 0; gap: 12px; }
+    .print.small, .print.small.wide { width: calc(50% - 10px); max-width: 170px; }
+    .print.small.wide img { aspect-ratio: 1 / 1; }
+    .points { padding: 64px 20px 0; }
+    .learn-rows { gap: 56px; }
+    .learn-row { grid-template-columns: 1fr; gap: 22px; }
+    .learn-row:nth-child(even) .viz { order: 0; }
+    .learn-num { font-size: 44px; margin-bottom: 10px; }
+    .benefit b { font-size: 28px; }
+    .close-cta { padding: 64px 20px 80px; }
+    .fire { font-size: 28px; }
+    .stats .in { grid-template-columns: 1fr; gap: 28px; padding: 40px 20px; }
+    .stats b { font-size: 42px; }
+    .modal { padding: 38px 24px 28px; }
+    .modal h2 { font-size: 32px; }
+}
+@media (max-width: 380px) {
+    .print.main { width: 168px; }
+    .print.side { width: 128px; }
+    .print.right { width: 96px; }
+}
+/* === Músicos del 1% (live, Spanish): date card + local-time line === */
+.when {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: fit-content; max-width: 100%; margin: 0 auto 30px; padding: 16px 26px; border: 1px solid var(--line);
+    background: rgba(34, 38, 47, 0.78); border-radius: 0.3rem;
+}
+.when .day { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); font-weight: 400; color: var(--ink); line-height: 1.1; }
+.when .day b { color: var(--accent); font-weight: 600; }
+.when .local { font-size: 14px; color: var(--ink); letter-spacing: 0.02em; }
+.when .local:empty { display: none; }
+.zones { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 12.5px; color: var(--muted); letter-spacing: 0.03em; max-width: 520px; }
+.zones span b { color: var(--ink); font-weight: 500; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 0 rgba(255,107,53,0.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.55); } 70% { box-shadow: 0 0 0 10px rgba(255,107,53,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+/* === Partner logos: same box, same size, all white === */
+.partners { max-width: 1100px; margin: 0 auto; padding: 72px 24px 24px; text-align: center; }
+.logo-grid { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
+.logo { width: 160px; height: 84px; display: flex; align-items: center; justify-content: center; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 0.3rem; background: rgba(34, 38, 47, 0.55); }
+.logo img { max-height: 46px; max-width: 100%; width: auto; object-fit: contain; opacity: 0.85; }
+.logo.tall { padding-top: 8px; padding-bottom: 8px; }
+.logo.tall img { max-height: 68px; }
+.logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
+@media (max-width: 520px) { .logo { width: calc(50% - 7px); } }
+
+/* === DRAFT MARKERS: everything Victor still has to confirm (remove before going live) === */
+.todo {
+    display: inline; background: rgba(255,214,0,0.14); color: #ffd84d; border: 1px dashed #ffd84d;
+    border-radius: 3px; padding: 1px 6px; font-size: 0.8em; font-family: var(--sans); font-style: normal; font-weight: 500;
+    letter-spacing: 0; text-transform: none;
+}
+.draft-flag {
+    position: fixed; left: 12px; bottom: 12px; z-index: 50; background: #ffd84d; color: #15171c;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 3px;
+}
+
+/* === EARLY-BIRD STRIP + COUNTDOWN === */
+.strip {
+    position: relative; z-index: 4; background: var(--accent); color: #fff; text-align: center;
+    padding: 10px 16px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+}
+.strip b { font-weight: 700; }
+.countdown { display: flex; justify-content: center; gap: 10px; margin: 30px auto 0; }
+.countdown div {
+    min-width: 74px; padding: 12px 8px 10px; border: 1px solid var(--line); border-radius: 0.3rem;
+    background: rgba(34, 38, 47, 0.78);
+}
+.countdown b { display: block; font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1; color: #fff; }
+.countdown span { display: block; margin-top: 6px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.countdown-label { margin-top: 12px; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+.hero .sub { max-width: 680px; margin: 26px auto 0; font-size: 18px; line-height: 1.6; color: #c9ccd3; }
+
+/* === GENERIC SECTION HEAD === */
+.sec { max-width: 1100px; margin: 0 auto; padding: 96px 32px 0; }
+.sec > .lead, .sec > h2 { text-align: center; }
+.sec > .rule { margin: 18px auto 0; }
+.sec h2 {
+    font-family: var(--serif); font-weight: 300; font-size: 48px; line-height: 1.1; color: #fff;
+    margin-top: 14px; text-wrap: balance;
+}
+.sec h2 em { color: var(--accent); }
+.sec .intro { max-width: 700px; margin: 22px auto 0; text-align: center; font-size: 17px; line-height: 1.7; color: #b9bdc6; }
+
+/* === WHAT YOU WILL LEARN: 2-column card grid === */
+.learn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 54px; }
+.lcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 0.3rem; padding: 30px 30px 28px;
+    display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start;
+}
+.lcard .n { font-family: var(--serif); font-weight: 300; font-size: 42px; line-height: 1; color: var(--accent); }
+.lcard h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 27px; line-height: 1.15; color: #fff; margin-bottom: 10px; }
+.lcard p { font-size: 15.5px; line-height: 1.7; color: #b9bdc6; }
+
+/* === WHAT'S INSIDE: checklist beside a photo === */
+.inside { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; margin-top: 54px; }
+.inside .photo {
+    border-radius: 0.3rem; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7);
+}
+.inside .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.checks { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.checks li { position: relative; padding-left: 36px; font-size: 16.5px; line-height: 1.6; color: #d4d7dd; }
+.checks li::before {
+    content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(255,107,53,0.14); color: var(--accent); font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+.checks li b { color: #fff; font-weight: 600; }
+
+/* === FOUNDER QUOTE === */
+.quote { max-width: 860px; margin: 0 auto; padding: 104px 32px 0; text-align: center; }
+.quote blockquote {
+    font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 34px; line-height: 1.35; color: #fff;
+    text-wrap: balance;
+}
+.quote blockquote::before { content: "“"; display: block; font-size: 90px; line-height: 0.6; color: var(--accent); margin-bottom: 14px; font-style: normal; }
+.quote cite { display: block; margin-top: 26px; font-style: normal; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+
+/* === BEFORE / AFTER === */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 54px; }
+.ba .col { border: 1px solid var(--line); border-radius: 0.3rem; padding: 30px; background: var(--card); }
+.ba .col.after { border-color: rgba(255,107,53,0.5); background: linear-gradient(180deg, rgba(255,107,53,0.08), var(--card) 60%); }
+.ba h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.ba .after h3 { color: var(--accent); }
+.ba ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ba li { font-size: 15.5px; line-height: 1.55; color: #b9bdc6; padding-left: 22px; position: relative; }
+.ba .before li::before { content: "✕"; position: absolute; left: 0; color: #6b7080; }
+.ba .after li { color: #e8e8e8; }
+.ba .after li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+/* === PRICE CARD === */
+.pricing { max-width: 1100px; margin: 0 auto; padding: 104px 32px 0; text-align: center; scroll-margin-top: 20px; }
+.price-card {
+    max-width: 560px; margin: 46px auto 0; text-align: center; position: relative;
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 0.3rem; padding: 46px 40px 36px; box-shadow: 0 40px 90px -30px rgba(0,0,0,0.8);
+}
+.price-card .tag {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 7px 14px; border-radius: 3px; white-space: nowrap;
+}
+.price-card .plan { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.price-card .was { margin-top: 18px; font-size: 22px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); }
+.price-card .now { font-family: var(--serif); font-weight: 300; font-size: 92px; line-height: 1; color: #fff; margin-top: 4px; }
+.price-card .now small { font-family: var(--sans); font-size: 18px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.price-card .per { margin-top: 10px; font-size: 14px; color: #c9ccd3; }
+.price-card .save { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+.price-card .checks { margin: 30px 0 4px; text-align: left; gap: 12px; }
+.price-card .checks li { font-size: 15px; }
+.price-card .cta { width: 100%; margin-top: 28px; }
+.price-card .secure { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.price-card .after-note { margin-top: 10px; font-size: 13px; color: #c9ccd3; }
+.price-card.ended .tag { background: var(--raised); }
+
+/* === HOW TO GET IN: 3 steps === */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 54px; counter-reset: s; }
+.step { border: 1px solid var(--line); border-radius: 0.3rem; padding: 30px 26px; background: var(--card); text-align: left; }
+.step::before {
+    counter-increment: s; content: counter(s); display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent);
+    font-family: var(--serif); font-size: 22px; margin-bottom: 18px;
+}
+.step h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 25px; color: #fff; margin-bottom: 8px; }
+.step p { font-size: 15px; line-height: 1.65; color: #b9bdc6; }
+
+/* === FAQ === */
+.faq { max-width: 820px; margin: 54px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.faq details { border: 1px solid var(--line); border-radius: 0.3rem; background: var(--card); }
+.faq summary {
+    cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; position: relative;
+    font-size: 16.5px; font-weight: 500; color: #fff;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--accent); font-weight: 300; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 24px 22px; font-size: 15.5px; line-height: 1.7; color: #b9bdc6; }
+
+@media (max-width: 860px) {
+    .sec, .pricing { padding: 72px 20px 0; }
+    .sec h2 { font-size: 34px; }
+    .hero .sub { font-size: 16px; }
+    .learn-grid, .ba, .steps, .inside { grid-template-columns: 1fr; }
+    .inside { gap: 30px; }
+    .inside .photo img { aspect-ratio: 4 / 3; }
+    .lcard { grid-template-columns: 1fr; gap: 8px; padding: 24px 22px; }
+    .quote { padding: 80px 22px 0; }
+    .quote blockquote { font-size: 25px; }
+    .price-card { padding: 42px 22px 30px; }
+    .price-card .now { font-size: 72px; }
+    .countdown div { min-width: 62px; }
+    .countdown b { font-size: 28px; }
+}
+`;
+
+/* ===================== PRICES AND LINKS: edit only here ===================== */
+const PRICE_FULL = 497;          // € / año
+const PRICE_EARLY = 297;         // € / año, precio de entrada anticipada (propuesta)
+const EARLY_DEADLINE_UTC = "2026-12-13T22:59:00Z"; // domingo 13 dic, 23:59 España
+const STRIPE_EARLY = "#stripe-pendiente";  // Stripe Payment Link del precio anticipado
+const STRIPE_FULL = "#stripe-pendiente";   // Stripe Payment Link de 497 €
+const SUPPORT_EMAIL = "info@alegriamusic.net"; // [COMPLETAR VICTOR] email de soporte real
+
+const proofStack = `<div class="cta-social">
+        <div class="avatar-stack" aria-hidden="true">
+            <span class="av" style="background-image:url('/images/students/watch-1.jpg')"></span>
+            <span class="av" style="background-image:url('/images/students/watch-2.jpg')"></span>
+            <span class="av" style="background-image:url('/images/students/watch-3.jpg')"></span>
+            <span class="av" style="background-image:url('/images/students/watch-4.jpg')"></span>
+            <span class="av" style="background-image:url('/images/students/watch-5.jpg')"></span>
+            <span class="av" style="background-image:url('/images/students/watch-6.jpg')"></span>
+        </div>
+        <div class="stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="proof-line">Más de 100 alumnos online en todo el mundo</p>
+    </div>`;
+
+const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
+
+<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: ${PRICE_EARLY} €</b> en lugar de ${PRICE_FULL} € · solo hasta el domingo 13 de diciembre</div>
+
+<header class="bar" style="top:38px">
+    <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
+    <span>Víctor Álvarez Alegría</span>
+</header>
+
+<section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="eyebrow rise d1">Músicos del 1% · La comunidad de Víctor Alegría</div>
+    <h1 class="rise d2">
+        Conviértete en un músico del 1%.
+        <span class="h1b">Registro agudo, estudio eficaz y confianza en el escenario. Durante todo un año, conmigo.</span>
+    </h1>
+    <div class="rule rise d3"></div>
+    <p class="sub rise d3">El mismo sistema que me llevó a Trombón Principal de la Filarmónica de Helsinki y de la Orquesta de Macao, paso a paso, con clases en directo y una comunidad que te empuja a mejorar un 1% cada día.</p>
+    <div class="countdown rise d4" data-countdown aria-live="polite">
+        <div><b data-cd="d">--</b><span>Días</span></div>
+        <div><b data-cd="h">--</b><span>Horas</span></div>
+        <div><b data-cd="m">--</b><span>Min</span></div>
+        <div><b data-cd="s">--</b><span>Seg</span></div>
+    </div>
+    <p class="countdown-label rise d4" data-early>Hasta que termine el precio de entrada anticipada</p>
+    <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
+    ${proofStack}
+</section>
+
+<div class="prints">
+    <figure class="print side left">
+        <img src="/images/students/medellin-group.jpg" alt="Víctor Alegría con los trombonistas de su masterclass en Medellín" loading="lazy">
+        <figcaption>Solista Internacional</figcaption>
+    </figure>
+    <figure class="print main">
+        <img src="/victor.jpg" alt="Víctor Alegría con su trombón">
+        <figcaption>Víctor Alegría</figcaption>
+    </figure>
+    <figure class="print side right">
+        <img src="/images/guide-victor-helsinki.jpg" alt="Víctor Alegría en el escenario con la Filarmónica de Helsinki" loading="lazy">
+        <figcaption>Trombón Principal</figcaption>
+    </figure>
+</div>
+
+<section class="sec">
+    <div class="lead">¿Qué vas a aprender en Músicos del 1%?</div>
+    <div class="rule"></div>
+    <h2>Tres métodos. <em>Un año</em> para dominarlos.</h2>
+    <div class="learn-grid">
+        <div class="lcard"><div class="n">01</div><div><h3>1% Embouchure Technique</h3><p>El sistema de aire y comisuras para desbloquear el registro agudo sin presión, sin forzar y sin destrozarte los labios. Una rutina diaria de 20 a 25 minutos, no de cinco horas.</p></div></div>
+        <div class="lcard"><div class="n">02</div><div><h3>1% Practice Method</h3><p>La regla 40/60 para avanzar más en 60 a 90 minutos de estudio enfocado que en 4 horas de estudio a lo bruto. Sabrás exactamente qué estudiar cada día.</p></div></div>
+        <div class="lcard"><div class="n">03</div><div><h3>1% Stage Conquer Method</h3><p>Por qué el miedo escénico no es un problema del escenario, y los hábitos fuera de él que lo convierten en seguridad y presencia: en conciertos, en el ensayo y delante de tu sección.</p></div></div>
+        <div class="lcard"><div class="n">04</div><div><h3>Sonido, resistencia y flexibilidad</h3><p>Calentamientos completos, resistencia para tocar un concierto entero y un sonido que se oye en toda la sala, con ejercicios que puedes seguir conmigo en vídeo.</p></div></div>
+        <div class="lcard"><div class="n">05</div><div><h3>Vuelve a tocar mejor que nunca</h3><p>Si vuelves al instrumento después de años sin tocar, aquí tienes el camino ordenado para recuperar tu nivel, y superarlo, sin lesionarte por las prisas.</p></div></div>
+        <div class="lcard"><div class="n">06</div><div><h3>La mentalidad del músico del 1%</h3><p>Disciplina, constancia y cómo gestionar los errores y la presión. Lo que aprendí en la Karajan Academy de la Filarmónica de Berlín y en 19 años de carrera.</p></div></div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="lead">Qué incluye</div>
+    <div class="rule"></div>
+    <h2>Todo en un solo sitio, <em>desde tu móvil</em> u ordenador.</h2>
+    <div class="inside">
+        <div class="photo"><img src="/images/watch/masterclass-playing.jpg" alt="Víctor Alegría tocando delante de los trombonistas en una masterclass" loading="lazy"></div>
+        <ul class="checks">
+            <li><b>Clases en directo conmigo</b> <span class="todo">[COMPLETAR VICTOR: ¿cada semana? ¿qué día y hora?]</span>, con preguntas y correcciones en vivo.</li>
+            <li><b>Los tres métodos completos en vídeo:</b> 1% Embouchure Technique, 1% Practice Method y 1% Stage Conquer Method, organizados por módulos.</li>
+            <li><b>Rutinas y partituras descargables</b> para estudiar cada día sin pensar qué toca.</li>
+            <li><b>Comunidad privada en Skool</b> con músicos de metal de todo el mundo que se exigen lo mismo que tú.</li>
+            <li><b>Feedback sobre tus vídeos</b> <span class="todo">[COMPLETAR VICTOR: ¿incluido? ¿cuántos al mes?]</span></li>
+            <li><b>Invitados</b> <span class="todo">[COMPLETAR VICTOR: ¿hay maestros invitados?]</span></li>
+            <li><b>Acceso 24/7 durante 12 meses</b>, desde móvil, tablet u ordenador.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="quote">
+    <blockquote>El talento no me llevó a la Filarmónica de Helsinki. Me llevaron un método, la constancia y saber exactamente qué estudiar cada día. Músicos del 1% es el sitio donde lo he puesto todo, para que no tardes 19 años en descubrirlo.</blockquote>
+    <cite>Víctor Alegría · Trombón Principal</cite>
+</section>
+
+<section class="sec">
+    <div class="lead">Antes y después</div>
+    <div class="rule"></div>
+    <h2>Lo que cambia cuando <em>entras</em>.</h2>
+    <div class="ba">
+        <div class="col before">
+            <h3>Antes</h3>
+            <ul>
+                <li>Te quedas en el mismo techo de registro desde hace años.</li>
+                <li>Estudias horas sin saber si estás avanzando.</li>
+                <li>Te cansas a mitad del concierto y aprietas la boquilla.</li>
+                <li>Los nervios te roban lo que en casa te sale bien.</li>
+                <li>Estudias solo, sin nadie que te corrija.</li>
+            </ul>
+        </div>
+        <div class="col after">
+            <h3>Después</h3>
+            <ul>
+                <li>Una rutina clara que amplía tu registro sin presión.</li>
+                <li>Sabes qué estudiar cada día y por qué.</li>
+                <li>Aguantas el concierto entero con un sonido abierto.</li>
+                <li>Subes al escenario con un plan, no con miedo.</li>
+                <li>Una comunidad y un profesor que te acompañan todo el año.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="partners" aria-label="HA COLABORADO CON">
+    <div class="lead">HA COLABORADO CON</div>
+    <div class="rule"></div>
+    <ul class="logo-grid">
+        <li class="logo"><img src="/images/partners/berlin-phil.png" alt="Berliner Philharmoniker" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/karajan-academy.png" alt="Karajan Academy" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/concertgebouw.png" alt="Royal Concertgebouw Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/helsinki-phil.png" alt="Helsinki Philharmonic Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/macao-orchestra.png" alt="Macao Orchestra" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/pmf.png" alt="Pacific Music Festival" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/udk-berlin.png" alt="UdK Berlin" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/conservatorium-amsterdam.png" alt="Conservatorium van Amsterdam" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/tmaf.png" alt="Taipei Music Academy & Festival" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/hk-lower-brass.png" alt="Hong Kong Lower Brass Centre" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/ibrass.png" alt="iBrass Congress Bétera" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/pacific-brass.png" alt="Pacific Brass Festival" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/filarmed.png" alt="Filarmónica de Medellín" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/orquesta-antioquia.png" alt="Orquesta Departamental de Antioquia" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/udea.png" alt="Universidad de Antioquia" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/univalle.png" alt="Universidad del Valle" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/oscam.png" alt="Orquesta Sinfónica de Campeche" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/oaxaca.png" alt="Orquesta Sinfónica de Oaxaca" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/esperanza-azteca.png" alt="Esperanza Azteca" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/trombonanza.png" alt="Trombonanza" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/zywieckie.png" alt="Żywieckie Suwakowanie" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/sinfonica-santa-fe.png" alt="Orquesta Sinfónica de Santa Fe" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/conservatorio-jesus-de-monasterio.png" alt="Conservatorio Jesús de Monasterio, Santander" loading="lazy"></li>
+        <li class="logo"><img src="/images/partners/palacio-festivales.png" alt="Palacio de Festivales de Cantabria" loading="lazy"></li>
+        <li class="logo tall"><img src="/images/partners/uae-national-orchestra.png" alt="UAE National Orchestra" loading="lazy"></li>
+    </ul>
+</section>
+
+<section class="sec">
+    <div class="lead">Lo que dicen los alumnos</div>
+    <div class="rule"></div>
+    <p class="intro"><span class="todo">[COMPLETAR VICTOR: 3 testimonios reales con nombre, instrumento y foto, o capturas de mensajes. No inventamos ninguno.]</span></p>
+</section>
+
+<section class="pricing" id="precio">
+    <div class="lead">Únete hoy</div>
+    <div class="rule" style="margin:18px auto 0"></div>
+    <div class="price-card" data-price-card>
+        <div class="tag" data-early>Entrada anticipada · hasta el 13 de diciembre</div>
+        <div class="tag" data-late hidden>Precio normal</div>
+        <div class="plan">Músicos del 1% · 12 meses</div>
+        <div class="was" data-early>${PRICE_FULL} €</div>
+        <div class="now"><span data-price>${PRICE_EARLY}</span><small>€ / año</small></div>
+        <div class="per">Un solo pago. Un año completo de acceso.</div>
+        <div class="save" data-early>Te ahorras ${PRICE_FULL - PRICE_EARLY} € entrando ahora</div>
+        <ul class="checks">
+            <li>Los tres métodos completos: Embouchure, Practice y Stage Conquer</li>
+            <li>Clases en directo con Víctor</li>
+            <li>Comunidad privada en Skool</li>
+            <li>Rutinas y partituras descargables</li>
+            <li>Acceso inmediato tras el pago</li>
+        </ul>
+        <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
+        <p class="secure">&#128274; Pago seguro con tarjeta a través de Stripe. Recibes tu factura por email.</p>
+        <p class="after-note" data-early>El domingo 13 de diciembre a las 23:59 (España) el precio sube a ${PRICE_FULL} €.</p>
+    </div>
+    ${proofStack}
+</section>
+
+<section class="sec">
+    <div class="lead">Cómo entrar</div>
+    <div class="rule"></div>
+    <h2>Tres pasos y <em>estás dentro</em>.</h2>
+    <div class="steps">
+        <div class="step"><h3>Paga con Stripe</h3><p>Con tu tarjeta, en una página segura. Usa el email con el que quieras entrar a la comunidad.</p></div>
+        <div class="step"><h3>Recibe tu invitación</h3><p>En pocos minutos te llega automáticamente un email de Skool con la invitación a Músicos del 1%.</p></div>
+        <div class="step"><h3>Entra y empieza</h3><p>Acepta la invitación, preséntate en la comunidad y empieza por la primera lección del 1% Embouchure Technique.</p></div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="lead">Preguntas frecuentes</div>
+    <div class="rule"></div>
+    <div class="faq">
+        <details><summary>¿Para quién es Músicos del 1%?</summary><p>Para músicos de metal adultos que quieren mejorar de verdad: estudiantes, profesionales y, sobre todo, quienes vuelven al instrumento después de años y quieren tocar mejor que nunca.</p></details>
+        <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí. El trabajo de aire, embocadura, estudio y escenario sirve para trompeta, trompa, trombón, bombardino y tuba. <span class="todo">[COMPLETAR VICTOR: confirma instrumentos]</span></p></details>
+        <details><summary>¿Cuánto tiempo necesito al día?</summary><p>La rutina base son 20 a 25 minutos diarios. La idea es estudiar menos horas pero mejor, no añadir más.</p></details>
+        <details><summary>¿Las clases en directo se graban?</summary><p><span class="todo">[COMPLETAR VICTOR]</span></p></details>
+        <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente. Al completar el pago te llega un email de Skool con la invitación al email que usaste en Stripe. Si en 15 minutos no la ves (revisa spam), escríbenos a ${SUPPORT_EMAIL} con la captura del pago y te damos acceso a mano.</p></details>
+        <details><summary>¿Qué pasa después de 12 meses?</summary><p><span class="todo">[COMPLETAR VICTOR: ¿se renueva automáticamente al precio que pagaste? ¿o se avisa antes?]</span></p></details>
+        <details><summary>¿Hay garantía?</summary><p><span class="todo">[COMPLETAR VICTOR: p. ej. 14 días de devolución si no te convence]</span></p></details>
+        <details><summary>¿En qué idioma es?</summary><p>Todo el contenido de Músicos del 1% es en español. <span class="todo">[COMPLETAR VICTOR: confirma]</span></p></details>
+    </div>
+</section>
+
+<section class="close-cta">
+    <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
+    <div class="ctawrap">
+        <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
+        <div class="nocost" data-early>Precio de entrada anticipada: ${PRICE_EARLY} € hasta el domingo 13 de diciembre.</div>
+    </div>
+</section>
+
+<section class="stats" aria-label="Víctor Alegría en cifras">
+    <div class="in">
+        <div><b>19+</b><span>Años de experiencia</span></div>
+        <div><b>30+</b><span>Países donde ha actuado</span></div>
+        <div><b>100+</b><span>Alumnos online en todo el mundo</span></div>
+    </div>
+</section>
+
+<div class="footer">
+    <div class="copy">&copy;2026 Victor Alegria Music</div>
+    <div class="links">
+        <a href="/privacy">Política de privacidad</a><span>|</span><a href="#">Términos y condiciones</a>
+    </div>
+</div>`;
+
+const bodyScript0 = `
+/* Early-bird switch + countdown. Before the deadline: early price and early Stripe link.
+   After it: the strip and countdown disappear, the card shows the full price and link. */
+(function () {
+    var deadline = new Date(${JSON.stringify(EARLY_DEADLINE_UTC)}).getTime();
+    var FULL = ${PRICE_FULL}, FULL_LINK = ${JSON.stringify(STRIPE_FULL)};
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function ended() {
+        document.querySelectorAll('[data-early]').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
+        document.querySelectorAll('[data-late]').forEach(function (el) { el.hidden = false; });
+        var cd = document.querySelector('[data-countdown]'); if (cd) cd.style.display = 'none';
+        var p = document.querySelector('[data-price]'); if (p) p.textContent = FULL;
+        var b = document.querySelector('[data-buy]'); if (b) b.setAttribute('href', FULL_LINK);
+        var card = document.querySelector('[data-price-card]'); if (card) card.classList.add('ended');
+        var bar = document.querySelector('.bar'); if (bar) bar.style.top = '0';
+    }
+    function tick() {
+        var left = deadline - Date.now();
+        if (left <= 0) { ended(); return; }
+        var s = Math.floor(left / 1000);
+        var set = function (k, v) { var el = document.querySelector('[data-cd="' + k + '"]'); if (el) el.textContent = v; };
+        set('d', Math.floor(s / 86400)); set('h', pad(Math.floor(s % 86400 / 3600)));
+        set('m', pad(Math.floor(s % 3600 / 60))); set('s', pad(s % 60));
+        setTimeout(tick, 1000);
+    }
+    tick();
+})();
+`;
+
+export default function Page() {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+      <script id="body-0" dangerouslySetInnerHTML={{ __html: bodyScript0 }} />
+    </>
+  );
+}
