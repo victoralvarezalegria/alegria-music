@@ -4,8 +4,7 @@ import type { Metadata } from "next";
 // /musicos-del-1 after the free masterclass of Wed 9 Dec 2026. Structure modelled on
 // trumpetcoderubensimeo.com (hero, what you learn, student area, founder quote, social
 // proof, price), written in Victor's own words and design system. Spanish on purpose.
-// Payment: Stripe Payment Links (pending). After paying, Stripe redirects to
-// /musicos-del-1/bienvenida; access to Skool is automated (Zapier: Stripe -> Skool invite).
+// Payment: one-off payment inside Skool (he chose it 2026-12-07); buttons go to the Skool group.
 // Not indexed while it is a draft.
 
 export const metadata: Metadata = {
@@ -322,6 +321,14 @@ h1 .h1b {
 .logo.tall img { max-height: 68px; }
 .logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
 @media (max-width: 520px) { .logo { width: calc(50% - 7px); } }
+/* Logo hover: tile lifts, orange edge + glow, logo grows to full white */
+.logo { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+.logo img { transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
+.logo:hover { transform: translateY(-6px); border-color: rgba(255,107,53,0.7); background: rgba(42,46,56,0.9);
+    box-shadow: 0 18px 36px -16px rgba(0,0,0,0.8), 0 0 28px -6px rgba(255,107,53,0.45); }
+.logo:hover img { transform: scale(1.1); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .logo, .logo img { transition: none; } .logo:hover, .logo:hover img { transform: none; } }
+
 
 /* === SCROLL REVEAL (slow fade-up as each block enters,).
    Only hidden when JS has run (html.js) and motion is allowed, so nothing is ever lost. === */
@@ -504,8 +511,9 @@ h1 .h1b {
 const PRICE_FULL = 697;          // USD / año (precio normal, se muestra tachado)
 const PRICE_EARLY = 450;         // USD / año, precio de entrada anticipada
 const EARLY_DEADLINE_UTC = "2026-12-13T22:59:00Z"; // domingo 13 dic, 23:59 España
-const STRIPE_EARLY = "#stripe-pendiente";  // Stripe Payment Link del precio anticipado
-const STRIPE_FULL = "#stripe-pendiente";   // Stripe Payment Link de 697 USD
+const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
+const STRIPE_EARLY = SKOOL_URL;
+const STRIPE_FULL = SKOOL_URL;
 const SUPPORT_EMAIL = "victoralvarezalegria@gmail.com";
 
 const proofStack = `<div class="cta-social">
@@ -679,7 +687,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
             <li>Rutinas descargables y contenido exclusivo</li>
         </ul>
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
-        <p class="secure">&#128274; Pago seguro con Stripe. Tu banco lo convierte a tu moneda.</p>
+        <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
         <p class="after-note" data-early>Este precio se acaba el domingo 13 de diciembre. Después: $${PRICE_FULL}.</p>
     </div>
     ${proofStack}
@@ -690,9 +698,9 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
     <div class="rule"></div>
     <h2 class="reveal">Tres pasos y <em>estás dentro</em>.</h2>
     <div class="steps">
-        <div class="step reveal"><h3>Paga con Stripe</h3><p>Con tarjeta, en una página segura.</p></div>
-        <div class="step reveal"><h3>Recibe tu invitación</h3><p>Te llega por email en pocos minutos.</p></div>
-        <div class="step reveal"><h3>Entra y empieza</h3><p>Acepta y empieza por la primera lección.</p></div>
+        <div class="step reveal"><h3>Pulsa el botón</h3><p>Te lleva a la comunidad en Skool.</p></div>
+        <div class="step reveal"><h3>Paga con tarjeta</h3><p>Un solo pago, seguro, en Skool.</p></div>
+        <div class="step reveal"><h3>Estás dentro</h3><p>Entras al momento y empiezas por la primera lección.</p></div>
     </div>
 </section>
 
@@ -703,7 +711,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
         <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>De 20 a 25 minutos de rutina diaria.</p></details>
-        <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente: te llega la invitación de Skool por email. Si no llega en 15 minutos, escríbenos a ${SUPPORT_EMAIL} con la captura del pago.</p></details>
+        <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente. Si tienes cualquier problema, escríbenos a ${SUPPORT_EMAIL}.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
         <details><summary>¿Hay garantía?</summary><p>No, y no hago reembolsos. Esto es como el gimnasio: yo te doy la rutina, la dieta y te enseño cada ejercicio, pero no puedo levantar las pesas por ti. Apuntarte no cambia nada por sí solo. Si trabajas duro y haces lo que te digo, tienes muchas más probabilidades de conseguir tus objetivos, sean los que sean.</p></details>
