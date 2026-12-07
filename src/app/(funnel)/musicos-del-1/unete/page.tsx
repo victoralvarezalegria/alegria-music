@@ -538,7 +538,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
         <span class="h1b">Un año entero, conmigo.</span>
     </h1>
     <div class="rule rise d3"></div>
-    <p class="sub rise d3">El sistema que me llevó a Trombón Principal de Helsinki y Macao. Paso a paso, conmigo.</p>
+    <p class="sub rise d3">El sistema que me hizo ganar el puesto de Trombón Principal de la Filarmónica de Helsinki y de la Orquesta de Macao, tocar con la Filarmónica de Berlín y la Orquesta del Concertgebouw de Ámsterdam, y que hoy me lleva por el mundo como solista internacional.</p>
     <div class="countdown rise d4" data-countdown aria-live="polite">
         <div><b data-cd="d">--</b><span>Días</span></div>
         <div><b data-cd="h">--</b><span>Horas</span></div>
