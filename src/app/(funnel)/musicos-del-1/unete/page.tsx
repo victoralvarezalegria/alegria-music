@@ -706,7 +706,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
         <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente: te llega la invitación de Skool por email. Si no llega en 15 minutos, escríbenos a ${SUPPORT_EMAIL} con la captura del pago.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
-        <details><summary>¿Hay garantía?</summary><p>No. No ofrezco garantía ni hago reembolsos.</p></details>
+        <details><summary>¿Hay garantía?</summary><p>No, y no hago reembolsos. Esto es como el gimnasio: yo te doy la rutina, la dieta y te enseño cada ejercicio, pero no puedo levantar las pesas por ti. Apuntarte no cambia nada por sí solo. Si trabajas duro y haces lo que te digo, tienes muchas más probabilidades de conseguir tus objetivos, sean los que sean.</p></details>
     </div>
 </section>
 
