@@ -318,6 +318,14 @@ h1 .h1b {
 .logo.tall img { max-height: 68px; }
 .logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
 @media (max-width: 520px) { .logo { width: calc(50% - 7px); } }
+/* Logo hover: tile lifts, orange edge + glow, logo grows to full white */
+.logo { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+.logo img { transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
+.logo:hover { transform: translateY(-6px); border-color: rgba(255,107,53,0.7); background: rgba(42,46,56,0.9);
+    box-shadow: 0 18px 36px -16px rgba(0,0,0,0.8), 0 0 28px -6px rgba(255,107,53,0.45); }
+.logo:hover img { transform: scale(1.1); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .logo, .logo img { transition: none; } .logo:hover, .logo:hover img { transform: none; } }
+
 `;
 
 const bodyHtml = `<header class="bar">
