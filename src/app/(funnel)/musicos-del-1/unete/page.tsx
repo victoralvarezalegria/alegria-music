@@ -700,12 +700,13 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
     <div class="lead reveal">Preguntas frecuentes</div>
     <div class="rule"></div>
     <div class="faq">
-        <details><summary>¿Para quién es?</summary><p>Para músicos de metal que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
+        <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>De 20 a 25 minutos de rutina diaria.</p></details>
         <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente: te llega la invitación de Skool por email. Si no llega en 15 minutos, escríbenos a ${SUPPORT_EMAIL} con la captura del pago.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
-        <details><summary>¿Hay garantía?</summary><p><span class="todo">[COMPLETAR VICTOR: ¿devolución en X días?]</span></p></details>
+        <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
+        <details><summary>¿Hay garantía?</summary><p>No. No ofrezco garantía ni hago reembolsos.</p></details>
     </div>
 </section>
 
