@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444";
-const SUPPORT_EMAIL = "info@alegriamusic.net"; // [COMPLETAR VICTOR] email de soporte real
+const SUPPORT_EMAIL = "victoralvarezalegria@gmail.com";
 
 const css = `
 :root { --bg:#1a1d24; --card:#22262f; --line:#2e3340; --ink:#e8e8e8; --muted:#8a8f9a; --accent:#FF6B35; --accent-dark:#E85A26;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-// DRAFT (2026-12-07): sales page for the "Músicos del 1%" Skool community, to replace
+// DRAFT (2026-12-07, prices in USD from his US LLC): sales page for the "Músicos del 1%" Skool community, to replace
 // /musicos-del-1 after the free masterclass of Wed 9 Dec 2026. Structure modelled on
 // trumpetcoderubensimeo.com (hero, what you learn, student area, founder quote, social
 // proof, price), written in Victor's own words and design system. Spanish on purpose.
@@ -323,6 +323,24 @@ h1 .h1b {
 .logo.txt span { font-size: 11px; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,232,232,0.82); font-weight: 500; }
 @media (max-width: 520px) { .logo { width: calc(50% - 7px); } }
 
+/* === SCROLL REVEAL (slow fade-up as each block enters,).
+   Only hidden when JS has run (html.js) and motion is allowed, so nothing is ever lost. === */
+@media (prefers-reduced-motion: no-preference) {
+    html.js .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    html.js .reveal.in { opacity: 1; transform: none; }
+    html.js .learn-grid .reveal:nth-child(2), html.js .checks .reveal:nth-child(2) { transition-delay: .12s; }
+    html.js .learn-grid .reveal:nth-child(3), html.js .checks .reveal:nth-child(3) { transition-delay: .24s; }
+    html.js .learn-grid .reveal:nth-child(4), html.js .checks .reveal:nth-child(4) { transition-delay: .36s; }
+    html.js .checks .reveal:nth-child(5) { transition-delay: .48s; }
+    html.js .checks .reveal:nth-child(6) { transition-delay: .6s; }
+    html.js .steps .reveal:nth-child(2) { transition-delay: .15s; }
+    html.js .steps .reveal:nth-child(3) { transition-delay: .3s; }
+    html.js .photo.reveal { transform: translateY(40px) scale(0.96); }
+    html.js .photo.reveal.in { transform: none; }
+    html.js .photo.reveal.in img { animation: kenburns 16s ease-in-out infinite alternate; }
+}
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(2%, -1.5%); } }
+
 /* === DRAFT MARKERS: everything Victor still has to confirm (remove before going live) === */
 .todo {
     display: inline; background: rgba(255,214,0,0.14); color: #ffd84d; border: 1px dashed #ffd84d;
@@ -374,10 +392,18 @@ h1 .h1b {
 /* === WHAT'S INSIDE: checklist beside a photo === */
 .inside { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; margin-top: 54px; }
 .inside .photo {
-    border-radius: 0.3rem; overflow: hidden; border: 1px solid var(--line);
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7);
+    position: relative; border-radius: 0.3rem; overflow: hidden; border: 1px solid rgba(255,107,53,0.45);
+    box-shadow: 0 0 0 6px rgba(255,107,53,0.06), 0 40px 80px -30px rgba(0,0,0,0.85), 0 0 80px -20px rgba(255,107,53,0.35);
 }
-.inside .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.inside .photo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 55%, rgba(21,23,28,0.85) 100%), radial-gradient(80% 60% at 30% 30%, rgba(255,107,53,0.12), transparent 70%);
+}
+.inside .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% 40%; }
+.photo-tag {
+    position: absolute; left: 20px; bottom: 18px; z-index: 1; font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: #fff; border-left: 2px solid var(--accent); padding-left: 10px;
+}
 .checks { list-style: none; display: flex; flex-direction: column; gap: 16px; }
 .checks li { position: relative; padding-left: 36px; font-size: 16.5px; line-height: 1.6; color: #d4d7dd; }
 .checks li::before {
@@ -423,6 +449,7 @@ h1 .h1b {
 .price-card .plan { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 .price-card .was { margin-top: 18px; font-size: 22px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); }
 .price-card .now { font-family: var(--serif); font-weight: 300; font-size: 92px; line-height: 1; color: #fff; margin-top: 4px; }
+.price-card .now small.cur { font-family: var(--serif); font-size: 44px; color: #fff; margin: 0 4px 0 0; vertical-align: 0.9em; }
 .price-card .now small { font-family: var(--sans); font-size: 18px; color: var(--muted); font-weight: 400; margin-left: 4px; }
 .price-card .per { margin-top: 10px; font-size: 14px; color: #c9ccd3; }
 .price-card .save { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
@@ -474,12 +501,12 @@ h1 .h1b {
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
-const PRICE_FULL = 497;          // € / año
-const PRICE_EARLY = 297;         // € / año, precio de entrada anticipada (propuesta)
+const PRICE_FULL = 697;          // USD / año (precio normal, se muestra tachado)
+const PRICE_EARLY = 450;         // USD / año, precio de entrada anticipada
 const EARLY_DEADLINE_UTC = "2026-12-13T22:59:00Z"; // domingo 13 dic, 23:59 España
 const STRIPE_EARLY = "#stripe-pendiente";  // Stripe Payment Link del precio anticipado
-const STRIPE_FULL = "#stripe-pendiente";   // Stripe Payment Link de 497 €
-const SUPPORT_EMAIL = "info@alegriamusic.net"; // [COMPLETAR VICTOR] email de soporte real
+const STRIPE_FULL = "#stripe-pendiente";   // Stripe Payment Link de 697 USD
+const SUPPORT_EMAIL = "victoralvarezalegria@gmail.com";
 
 const proofStack = `<div class="cta-social">
         <div class="avatar-stack" aria-hidden="true">
@@ -496,7 +523,7 @@ const proofStack = `<div class="cta-social">
 
 const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
 
-<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: ${PRICE_EARLY} €</b> en lugar de ${PRICE_FULL} € · solo hasta el domingo 13 de diciembre</div>
+<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el domingo 13 de diciembre</div>
 
 <header class="bar" style="top:38px">
     <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
@@ -508,10 +535,10 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
     <div class="eyebrow rise d1">Músicos del 1% · La comunidad de Víctor Alegría</div>
     <h1 class="rise d2">
         Conviértete en un músico del 1%.
-        <span class="h1b">Registro agudo, estudio eficaz y confianza en el escenario. Durante todo un año, conmigo.</span>
+        <span class="h1b">Un año entero, conmigo.</span>
     </h1>
     <div class="rule rise d3"></div>
-    <p class="sub rise d3">El mismo sistema que me llevó a Trombón Principal de la Filarmónica de Helsinki y de la Orquesta de Macao, paso a paso, con clases en directo y una comunidad que te empuja a mejorar un 1% cada día.</p>
+    <p class="sub rise d3">El sistema que me llevó a Trombón Principal de Helsinki y Macao. Paso a paso, conmigo.</p>
     <div class="countdown rise d4" data-countdown aria-live="polite">
         <div><b data-cd="d">--</b><span>Días</span></div>
         <div><b data-cd="h">--</b><span>Horas</span></div>
@@ -539,65 +566,58 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
 </div>
 
 <section class="sec">
-    <div class="lead">¿Qué vas a aprender en Músicos del 1%?</div>
+    <div class="lead reveal">¿Qué vas a aprender en Músicos del 1%?</div>
     <div class="rule"></div>
-    <h2>Tres métodos. <em>Un año</em> para dominarlos.</h2>
+    <h2 class="reveal">Cuatro métodos. <em>Un año</em> para dominarlos.</h2>
     <div class="learn-grid">
-        <div class="lcard"><div class="n">01</div><div><h3>1% Embouchure Technique</h3><p>El sistema de aire y comisuras para desbloquear el registro agudo sin presión, sin forzar y sin destrozarte los labios. Una rutina diaria de 20 a 25 minutos, no de cinco horas.</p></div></div>
-        <div class="lcard"><div class="n">02</div><div><h3>1% Practice Method</h3><p>La regla 40/60 para avanzar más en 60 a 90 minutos de estudio enfocado que en 4 horas de estudio a lo bruto. Sabrás exactamente qué estudiar cada día.</p></div></div>
-        <div class="lcard"><div class="n">03</div><div><h3>1% Stage Conquer Method</h3><p>Por qué el miedo escénico no es un problema del escenario, y los hábitos fuera de él que lo convierten en seguridad y presencia: en conciertos, en el ensayo y delante de tu sección.</p></div></div>
-        <div class="lcard"><div class="n">04</div><div><h3>Sonido, resistencia y flexibilidad</h3><p>Calentamientos completos, resistencia para tocar un concierto entero y un sonido que se oye en toda la sala, con ejercicios que puedes seguir conmigo en vídeo.</p></div></div>
-        <div class="lcard"><div class="n">05</div><div><h3>Vuelve a tocar mejor que nunca</h3><p>Si vuelves al instrumento después de años sin tocar, aquí tienes el camino ordenado para recuperar tu nivel, y superarlo, sin lesionarte por las prisas.</p></div></div>
-        <div class="lcard"><div class="n">06</div><div><h3>La mentalidad del músico del 1%</h3><p>Disciplina, constancia y cómo gestionar los errores y la presión. Lo que aprendí en la Karajan Academy de la Filarmónica de Berlín y en 19 años de carrera.</p></div></div>
+        <div class="lcard reveal"><div class="n">01</div><div><h3>La Embocadura del 1%</h3><p>Registro agudo sin presión y sin destrozarte los labios.</p></div></div>
+        <div class="lcard reveal"><div class="n">02</div><div><h3>La Práctica del 1%</h3><p>Avanza más en 60 minutos que en 4 horas a lo bruto.</p></div></div>
+        <div class="lcard reveal"><div class="n">03</div><div><h3>Conquista el escenario como el 1%</h3><p>Convierte los nervios en seguridad y presencia.</p></div></div>
+        <div class="lcard reveal"><div class="n">04</div><div><h3>El Acelerador de Carrera del 1%</h3><p>Lo que separa a un buen músico de una carrera de verdad.</p></div></div>
     </div>
 </section>
 
 <section class="sec">
-    <div class="lead">Qué incluye</div>
+    <div class="lead reveal">Qué incluye</div>
     <div class="rule"></div>
-    <h2>Todo en un solo sitio, <em>desde tu móvil</em> u ordenador.</h2>
+    <h2 class="reveal">Todo en un solo sitio, <em>desde tu móvil</em> u ordenador.</h2>
     <div class="inside">
-        <div class="photo"><img src="/images/watch/masterclass-playing.jpg" alt="Víctor Alegría tocando delante de los trombonistas en una masterclass" loading="lazy"></div>
+        <div class="photo reveal"><img src="/images/victor-concert.jpg" alt="Víctor Alegría tocando en concierto" loading="lazy"><span class="photo-tag">Víctor Alegría · en concierto</span></div>
         <ul class="checks">
-            <li><b>Clases en directo conmigo</b> <span class="todo">[COMPLETAR VICTOR: ¿cada semana? ¿qué día y hora?]</span>, con preguntas y correcciones en vivo.</li>
-            <li><b>Los tres métodos completos en vídeo:</b> 1% Embouchure Technique, 1% Practice Method y 1% Stage Conquer Method, organizados por módulos.</li>
-            <li><b>Rutinas y partituras descargables</b> para estudiar cada día sin pensar qué toca.</li>
-            <li><b>Comunidad privada en Skool</b> con músicos de metal de todo el mundo que se exigen lo mismo que tú.</li>
-            <li><b>Feedback sobre tus vídeos</b> <span class="todo">[COMPLETAR VICTOR: ¿incluido? ¿cuántos al mes?]</span></li>
-            <li><b>Invitados</b> <span class="todo">[COMPLETAR VICTOR: ¿hay maestros invitados?]</span></li>
-            <li><b>Acceso 24/7 durante 12 meses</b>, desde móvil, tablet u ordenador.</li>
+            <li class="reveal"><b>Clases en directo grupales conmigo</b>, con preguntas y correcciones en vivo.</li>
+            <li class="reveal"><b>Los cuatro métodos completos en vídeo.</b></li>
+            <li class="reveal"><b>Las rutinas de mis vídeos virales de YouTube</b>, para descargar.</li>
+            <li class="reveal"><b>Comunidad privada en Skool</b> donde puedes preguntarme.</li>
+            <li class="reveal"><b>Feedback de tus vídeos</b>: respondo tus preguntas en la comunidad.</li>
+            <li class="reveal"><b>Contenido exclusivo en español</b> que no está en ninguna red social.</li>
         </ul>
     </div>
 </section>
 
-<section class="quote">
-    <blockquote>El talento no me llevó a la Filarmónica de Helsinki. Me llevaron un método, la constancia y saber exactamente qué estudiar cada día. Músicos del 1% es el sitio donde lo he puesto todo, para que no tardes 19 años en descubrirlo.</blockquote>
+<section class="quote reveal">
+    <blockquote>El talento no me llevó a la Filarmónica de Helsinki. Me llevó un método. Aquí lo tienes entero.</blockquote>
     <cite>Víctor Alegría · Trombón Principal</cite>
 </section>
 
 <section class="sec">
-    <div class="lead">Antes y después</div>
+    <div class="lead reveal">Antes y después</div>
     <div class="rule"></div>
-    <h2>Lo que cambia cuando <em>entras</em>.</h2>
+    <h2 class="reveal">Lo que cambia cuando <em>entras</em>.</h2>
     <div class="ba">
-        <div class="col before">
+        <div class="col before reveal">
             <h3>Antes</h3>
             <ul>
-                <li>Te quedas en el mismo techo de registro desde hace años.</li>
-                <li>Estudias horas sin saber si estás avanzando.</li>
-                <li>Te cansas a mitad del concierto y aprietas la boquilla.</li>
-                <li>Los nervios te roban lo que en casa te sale bien.</li>
-                <li>Estudias solo, sin nadie que te corrija.</li>
+                <li>El mismo techo de registro desde hace años.</li>
+                <li>Horas de estudio sin saber si avanzas.</li>
+                <li>Los nervios te roban lo que en casa sale bien.</li>
             </ul>
         </div>
-        <div class="col after">
+        <div class="col after reveal">
             <h3>Después</h3>
             <ul>
-                <li>Una rutina clara que amplía tu registro sin presión.</li>
-                <li>Sabes qué estudiar cada día y por qué.</li>
-                <li>Aguantas el concierto entero con un sonido abierto.</li>
+                <li>Registro agudo sin presión.</li>
+                <li>Sabes qué estudiar cada día.</li>
                 <li>Subes al escenario con un plan, no con miedo.</li>
-                <li>Una comunidad y un profesor que te acompañan todo el año.</li>
             </ul>
         </div>
     </div>
@@ -636,7 +656,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
 </section>
 
 <section class="sec">
-    <div class="lead">Lo que dicen los alumnos</div>
+    <div class="lead reveal">Lo que dicen los alumnos</div>
     <div class="rule"></div>
     <p class="intro"><span class="todo">[COMPLETAR VICTOR: 3 testimonios reales con nombre, instrumento y foto, o capturas de mensajes. No inventamos ninguno.]</span></p>
 </section>
@@ -644,51 +664,48 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
 <section class="pricing" id="precio">
     <div class="lead">Únete hoy</div>
     <div class="rule" style="margin:18px auto 0"></div>
-    <div class="price-card" data-price-card>
+    <div class="price-card reveal" data-price-card>
         <div class="tag" data-early>Entrada anticipada · hasta el 13 de diciembre</div>
         <div class="tag" data-late hidden>Precio normal</div>
         <div class="plan">Músicos del 1% · 12 meses</div>
-        <div class="was" data-early>${PRICE_FULL} €</div>
-        <div class="now"><span data-price>${PRICE_EARLY}</span><small>€ / año</small></div>
+        <div class="was" data-early>$${PRICE_FULL}</div>
+        <div class="now"><small class="cur">$</small><span data-price>${PRICE_EARLY}</span><small>USD / año</small></div>
         <div class="per">Un solo pago. Un año completo de acceso.</div>
-        <div class="save" data-early>Te ahorras ${PRICE_FULL - PRICE_EARLY} € entrando ahora</div>
+        <div class="save" data-early>Te ahorras $${PRICE_FULL - PRICE_EARLY} entrando ahora</div>
         <ul class="checks">
-            <li>Los tres métodos completos: Embouchure, Practice y Stage Conquer</li>
-            <li>Clases en directo con Víctor</li>
-            <li>Comunidad privada en Skool</li>
-            <li>Rutinas y partituras descargables</li>
-            <li>Acceso inmediato tras el pago</li>
+            <li>Los cuatro métodos completos en vídeo</li>
+            <li>Clases en directo grupales con Víctor</li>
+            <li>Feedback de tus vídeos en la comunidad</li>
+            <li>Rutinas descargables y contenido exclusivo</li>
         </ul>
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
-        <p class="secure">&#128274; Pago seguro con tarjeta a través de Stripe. Recibes tu factura por email.</p>
-        <p class="after-note" data-early>El domingo 13 de diciembre a las 23:59 (España) el precio sube a ${PRICE_FULL} €.</p>
+        <p class="secure">&#128274; Pago seguro con Stripe. Tu banco lo convierte a tu moneda.</p>
+        <p class="after-note" data-early>Este precio se acaba el domingo 13 de diciembre. Después: $${PRICE_FULL}.</p>
     </div>
     ${proofStack}
 </section>
 
 <section class="sec">
-    <div class="lead">Cómo entrar</div>
+    <div class="lead reveal">Cómo entrar</div>
     <div class="rule"></div>
-    <h2>Tres pasos y <em>estás dentro</em>.</h2>
+    <h2 class="reveal">Tres pasos y <em>estás dentro</em>.</h2>
     <div class="steps">
-        <div class="step"><h3>Paga con Stripe</h3><p>Con tu tarjeta, en una página segura. Usa el email con el que quieras entrar a la comunidad.</p></div>
-        <div class="step"><h3>Recibe tu invitación</h3><p>En pocos minutos te llega automáticamente un email de Skool con la invitación a Músicos del 1%.</p></div>
-        <div class="step"><h3>Entra y empieza</h3><p>Acepta la invitación, preséntate en la comunidad y empieza por la primera lección del 1% Embouchure Technique.</p></div>
+        <div class="step reveal"><h3>Paga con Stripe</h3><p>Con tarjeta, en una página segura.</p></div>
+        <div class="step reveal"><h3>Recibe tu invitación</h3><p>Te llega por email en pocos minutos.</p></div>
+        <div class="step reveal"><h3>Entra y empieza</h3><p>Acepta y empieza por la primera lección.</p></div>
     </div>
 </section>
 
 <section class="sec">
-    <div class="lead">Preguntas frecuentes</div>
+    <div class="lead reveal">Preguntas frecuentes</div>
     <div class="rule"></div>
     <div class="faq">
-        <details><summary>¿Para quién es Músicos del 1%?</summary><p>Para músicos de metal adultos que quieren mejorar de verdad: estudiantes, profesionales y, sobre todo, quienes vuelven al instrumento después de años y quieren tocar mejor que nunca.</p></details>
-        <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí. El trabajo de aire, embocadura, estudio y escenario sirve para trompeta, trompa, trombón, bombardino y tuba. <span class="todo">[COMPLETAR VICTOR: confirma instrumentos]</span></p></details>
-        <details><summary>¿Cuánto tiempo necesito al día?</summary><p>La rutina base son 20 a 25 minutos diarios. La idea es estudiar menos horas pero mejor, no añadir más.</p></details>
-        <details><summary>¿Las clases en directo se graban?</summary><p><span class="todo">[COMPLETAR VICTOR]</span></p></details>
-        <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente. Al completar el pago te llega un email de Skool con la invitación al email que usaste en Stripe. Si en 15 minutos no la ves (revisa spam), escríbenos a ${SUPPORT_EMAIL} con la captura del pago y te damos acceso a mano.</p></details>
-        <details><summary>¿Qué pasa después de 12 meses?</summary><p><span class="todo">[COMPLETAR VICTOR: ¿se renueva automáticamente al precio que pagaste? ¿o se avisa antes?]</span></p></details>
-        <details><summary>¿Hay garantía?</summary><p><span class="todo">[COMPLETAR VICTOR: p. ej. 14 días de devolución si no te convence]</span></p></details>
-        <details><summary>¿En qué idioma es?</summary><p>Todo el contenido de Músicos del 1% es en español. <span class="todo">[COMPLETAR VICTOR: confirma]</span></p></details>
+        <details><summary>¿Para quién es?</summary><p>Para músicos de metal que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
+        <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
+        <details><summary>¿Cuánto tiempo necesito al día?</summary><p>De 20 a 25 minutos de rutina diaria.</p></details>
+        <details><summary>¿Cómo entro después de pagar?</summary><p>Automáticamente: te llega la invitación de Skool por email. Si no llega en 15 minutos, escríbenos a ${SUPPORT_EMAIL} con la captura del pago.</p></details>
+        <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
+        <details><summary>¿Hay garantía?</summary><p><span class="todo">[COMPLETAR VICTOR: ¿devolución en X días?]</span></p></details>
     </div>
 </section>
 
@@ -696,7 +713,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
     <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
-        <div class="nocost" data-early>Precio de entrada anticipada: ${PRICE_EARLY} € hasta el domingo 13 de diciembre.</div>
+        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el domingo 13 de diciembre.</div>
     </div>
 </section>
 
@@ -716,6 +733,16 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
 </div>`;
 
 const bodyScript0 = `
+/* Scroll reveal: mark html.js, then show each .reveal block as it enters the screen. */
+(function () {
+    document.documentElement.classList.add('js');
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+})();
 /* Early-bird switch + countdown. Before the deadline: early price and early Stripe link.
    After it: the strip and countdown disappear, the card shows the full price and link. */
 (function () {
