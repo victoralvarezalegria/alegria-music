@@ -399,7 +399,7 @@ h1 .h1b {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, transparent 55%, rgba(21,23,28,0.85) 100%), radial-gradient(80% 60% at 30% 30%, rgba(255,107,53,0.12), transparent 70%);
 }
-.inside .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% 40%; }
+.inside .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 .photo-tag {
     position: absolute; left: 20px; bottom: 18px; z-index: 1; font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
     text-transform: uppercase; color: #fff; border-left: 2px solid var(--accent); padding-left: 10px;
@@ -582,7 +582,7 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
     <div class="rule"></div>
     <h2 class="reveal">Todo en un solo sitio, <em>desde tu móvil</em> u ordenador.</h2>
     <div class="inside">
-        <div class="photo reveal"><img src="/images/victor-concert.jpg" alt="Víctor Alegría tocando en concierto" loading="lazy"><span class="photo-tag">Víctor Alegría · en concierto</span></div>
+        <div class="photo reveal"><img src="/images/recital-soloista.jpg" alt="Víctor Alegría tocando como solista en recital" loading="lazy"><span class="photo-tag">Víctor Alegría · solista</span></div>
         <ul class="checks">
             <li class="reveal"><b>Clases en directo grupales conmigo</b>, con preguntas y correcciones en vivo.</li>
             <li class="reveal"><b>Los cuatro métodos completos en vídeo.</b></li>
