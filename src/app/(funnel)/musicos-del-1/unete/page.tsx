@@ -733,7 +733,7 @@ const bodyHtml = `
     <div class="faq">
         <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
-        <details><summary>¿Cuánto tiempo necesito al día?</summary><p>De 20 a 25 minutos de rutina diaria.</p></details>
+        <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Te recomiendo un mínimo de 20 a 25 minutos al día con la rutina. Con eso ya vas a notar una transformación real. A partir de ahí, depende del tiempo que tenga cada uno: si puedes dedicarle más, el método te enseña a aprovecharlo para avanzar más rápido; y si un día solo tienes esos 20 minutos, es suficiente. Lo que te cambia no son las horas, es la constancia: un 1% mejor cada día.</p></details>
         <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente. Si tienes cualquier problema, escríbenos a ${SUPPORT_EMAIL}.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
