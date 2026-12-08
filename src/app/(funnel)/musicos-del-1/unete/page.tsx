@@ -603,7 +603,7 @@ const bodyHtml = `
 </section>
 
 <section class="quote reveal">
-    <blockquote>El talento no me llevó a la Filarmónica de Helsinki. Me llevó un método. Aquí lo tienes entero.</blockquote>
+    <blockquote>El talento no me llevó a lo más alto. Me llevó un método. Aquí lo tienes completo.</blockquote>
     <cite>Víctor Alegría · Trombón Principal</cite>
 </section>
 
