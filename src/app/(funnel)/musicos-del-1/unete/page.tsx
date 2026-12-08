@@ -542,7 +542,6 @@ const EARLY_DEADLINE_UTC = ""; // vacío = sin fecha: precio anticipado hasta qu
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
-const SUPPORT_EMAIL = "victoralvarezalegria@gmail.com";
 
 const proofStack = `<div class="cta-social">
         <div class="avatar-stack" aria-hidden="true">
@@ -734,7 +733,7 @@ const bodyHtml = `
         <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Te recomiendo un mínimo de 20 a 25 minutos al día con la rutina. Con eso ya vas a notar una transformación real. A partir de ahí, depende del tiempo que tenga cada uno: si puedes dedicarle más, el método te enseña a aprovecharlo para avanzar más rápido; y si un día solo tienes esos 20 minutos, es suficiente. Lo que te cambia no son las horas, es la constancia: un 1% mejor cada día.</p></details>
-        <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente. Si tienes cualquier problema, escríbenos a ${SUPPORT_EMAIL}.</p></details>
+        <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente en la comunidad. Skool gestiona todo el pago, así que si tienes cualquier problema con el cobro o el acceso, escribe a su soporte en <a href="https://help.skool.com" target="_blank" rel="noopener">help.skool.com</a>.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
         <details><summary>¿Hay garantía?</summary><p>No, y no hago reembolsos. Esto es como el gimnasio: yo te doy la rutina, la dieta y te enseño cada ejercicio, pero no puedo levantar las pesas por ti. Apuntarte no cambia nada por sí solo. Si trabajas duro y haces lo que te digo, tienes muchas más probabilidades de conseguir tus objetivos, sean los que sean.</p></details>
