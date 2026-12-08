@@ -529,7 +529,7 @@ const proofStack = `<div class="cta-social">
         <p class="proof-line">Más de 100 alumnos online en todo el mundo</p>
     </div>`;
 
-const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
+const bodyHtml = `
 
 <div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el domingo 13 de diciembre</div>
 
@@ -661,12 +661,6 @@ const bodyHtml = `<div class="draft-flag">Borrador · no publicado</div>
         <li class="logo"><img src="/images/partners/palacio-festivales.png" alt="Palacio de Festivales de Cantabria" loading="lazy"></li>
         <li class="logo tall"><img src="/images/partners/uae-national-orchestra.png" alt="UAE National Orchestra" loading="lazy"></li>
     </ul>
-</section>
-
-<section class="sec">
-    <div class="lead reveal">Lo que dicen los alumnos</div>
-    <div class="rule"></div>
-    <p class="intro"><span class="todo">[COMPLETAR VICTOR: 3 testimonios reales con nombre, instrumento y foto, o capturas de mensajes. No inventamos ninguno.]</span></p>
 </section>
 
 <section class="pricing" id="precio">
