@@ -508,8 +508,8 @@ h1 .h1b {
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
-const PRICE_FULL = 697;          // USD / año (precio normal, se muestra tachado)
-const PRICE_EARLY = 450;         // USD / año, precio de entrada anticipada
+const PRICE_FULL = 750;          // USD / año (precio normal, se muestra tachado)
+const PRICE_EARLY = 497;         // USD / año, precio de entrada anticipada
 const EARLY_DEADLINE_UTC = "2026-12-11T22:59:00Z"; // viernes 11 dic, 23:59 España (48 h tras la masterclass)
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
