@@ -510,7 +510,7 @@ h1 .h1b {
 /* ===================== PRICES AND LINKS: edit only here ===================== */
 const PRICE_FULL = 697;          // USD / año (precio normal, se muestra tachado)
 const PRICE_EARLY = 450;         // USD / año, precio de entrada anticipada
-const EARLY_DEADLINE_UTC = "2026-12-13T22:59:00Z"; // domingo 13 dic, 23:59 España
+const EARLY_DEADLINE_UTC = "2026-12-11T22:59:00Z"; // viernes 11 dic, 23:59 España (48 h tras la masterclass)
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
@@ -531,7 +531,7 @@ const proofStack = `<div class="cta-social">
 
 const bodyHtml = `
 
-<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el domingo 13 de diciembre</div>
+<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el viernes 11 de diciembre</div>
 
 <header class="bar" style="top:38px">
     <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
@@ -667,7 +667,7 @@ const bodyHtml = `
     <div class="lead">Únete hoy</div>
     <div class="rule" style="margin:18px auto 0"></div>
     <div class="price-card reveal" data-price-card>
-        <div class="tag" data-early>Entrada anticipada · hasta el 13 de diciembre</div>
+        <div class="tag" data-early>Entrada anticipada · hasta el 11 de diciembre</div>
         <div class="tag" data-late hidden>Precio normal</div>
         <div class="plan">Músicos del 1% · 12 meses</div>
         <div class="was" data-early>$${PRICE_FULL}</div>
@@ -682,7 +682,7 @@ const bodyHtml = `
         </ul>
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
-        <p class="after-note" data-early>Este precio se acaba el domingo 13 de diciembre. Después: $${PRICE_FULL}.</p>
+        <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
     </div>
     ${proofStack}
 </section>
@@ -716,7 +716,7 @@ const bodyHtml = `
     <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
-        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el domingo 13 de diciembre.</div>
+        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el viernes 11 de diciembre.</div>
     </div>
 </section>
 
