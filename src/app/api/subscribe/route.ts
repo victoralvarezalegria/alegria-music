@@ -17,6 +17,10 @@
 //         to list ES_LIST_ID (9, "waitlist") with status 1, BEFORE the tags.
 //         Then tagged ES_TAG_NAME and ES_LANG_TAG_NAME (found or created by name).
 //         Lists 5, 8 and 10 are forbidden for this flow (FORBIDDEN_ES_LISTS).
+// source: "es-replay" -> the replay gate on /musicos-del-1/unete (2026-12-10).
+//         Email only (phone optional). Same Spanish list 9, but tagged
+//         ES_REPLAY_TAG_NAME + "ES", never the live-masterclass tag, so the
+//         Zoom reminder automation never fires for replay viewers.
 //
 // The API key lives ONLY in Vercel env vars. It must never be inlined into a
 // page: anything in the page source is readable by every visitor, and an AC key
@@ -42,6 +46,7 @@ const ES_LIST_ID = 9; // AC list "waitlist": every Spanish registrant goes here,
 const FORBIDDEN_ES_LISTS = new Set([5, 8, 10]); // never add Spanish registrants to these
 const ES_TAG_NAME = "Músicos del 1% · Masterclass ES";
 const ES_LANG_TAG_NAME = "ES";
+const ES_REPLAY_TAG_NAME = "Músicos del 1% · Repetición ES";
 
 // Talks to a third-party API on every call, so it must never be prerendered.
 export const dynamic = "force-dynamic";
@@ -59,7 +64,8 @@ export async function POST(request: Request) {
   const phone = String(body.phone == null ? "" : body.phone).trim().slice(0, 40);
   const source = (body.source || "").trim().toLowerCase();
   const onDemand = source === "ondemand";
-  const spanish = source === "es";
+  const replay = source === "es-replay";
+  const spanish = source === "es" || replay;
   const listId = spanish ? String(ES_LIST_ID) : onDemand ? AC_ONDEMAND_LIST_ID : AC_LIST_ID;
   const tagId = spanish ? undefined : onDemand ? AC_ONDEMAND_TAG_ID : AC_TAG_ID;
   // Attribution fields. Both optional: a visitor with JS disabled or a blocked
@@ -74,10 +80,10 @@ export async function POST(request: Request) {
   if (!isValidEmail(email)) {
     return Response.json({ ok: false, error: "invalid_email" }, { status: 400 });
   }
-  if (!phone) {
+  if (!phone && !replay) {
     return Response.json({ ok: false, error: "missing_phone" }, { status: 400 });
   }
-  if (!isValidPhone(phone)) {
+  if (phone && !isValidPhone(phone)) {
     return Response.json({ ok: false, error: "invalid_phone" }, { status: 400 });
   }
   if (!AC_URL || !AC_KEY || (!listId && !spanish)) {
@@ -98,7 +104,7 @@ export async function POST(request: Request) {
     type: "lead",
     source: "form",
     eventUuid: eventId,
-    meta: { list: spanish ? "es" : onDemand ? "ondemand" : "live" },
+    meta: { list: replay ? "es-replay" : spanish ? "es" : onDemand ? "ondemand" : "live" },
     req: request,
   });
   const attributionStatus = async () => {
@@ -117,7 +123,7 @@ export async function POST(request: Request) {
     const syncRes = await fetch(`${AC_URL}/api/3/contact/sync`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ contact: { email, firstName, phone } }),
+      body: JSON.stringify({ contact: phone ? { email, firstName, phone } : { email, firstName } }),
     });
     const syncJson = await syncRes.json();
     const contactId = syncJson?.contact?.id;
@@ -143,7 +149,7 @@ export async function POST(request: Request) {
         if (!listRes.ok) console.error("subscribe(es): contactLists failed", listRes.status, (await listRes.text()).slice(0, 300));
       }
       let tagged = false;
-      for (const name of [ES_TAG_NAME, ES_LANG_TAG_NAME]) {
+      for (const name of [replay ? ES_REPLAY_TAG_NAME : ES_TAG_NAME, ES_LANG_TAG_NAME]) {
         const esTagId = await findOrCreateTag(headers, name);
         if (!esTagId) continue;
         const tagRes = await fetch(`${AC_URL}/api/3/contactTags`, {
@@ -226,7 +232,7 @@ async function findOrCreateTag(headers: Record<string, string>, name: string): P
     const created = await fetch(`${AC_URL}/api/3/tags`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ tag: { tag: name, tagType: "contact", description: name === ES_LANG_TAG_NAME ? "Spanish-speaking contact" : "Registered for the Spanish live masterclass (/musicos-del-1)" } }),
+      body: JSON.stringify({ tag: { tag: name, tagType: "contact", description: name === ES_LANG_TAG_NAME ? "Spanish-speaking contact" : name === ES_REPLAY_TAG_NAME ? "Watched the Spanish masterclass replay (/musicos-del-1/unete)" : "Registered for the Spanish live masterclass (/musicos-del-1)" } }),
     });
     const cj = await created.json();
     return cj?.tag?.id ? String(cj.tag.id) : null;

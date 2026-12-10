@@ -534,6 +534,45 @@ h1 .h1b {
     .countdown div { min-width: 62px; }
     .countdown b { font-size: 28px; }
 }
+
+/* Replay of the 9 Dec masterclass, behind an email gate (2026-12-10). */
+.replay-box { position: relative; max-width: 960px; margin: 44px auto 0; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); aspect-ratio: 16 / 10.4; }
+.replay-poster { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+.replay-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .72; transition: opacity .3s, transform .6s; }
+.replay-poster:hover img { opacity: .9; transform: scale(1.015); }
+.replay-poster:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.replay-poster .play { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 10px rgba(255,107,53,.22), 0 12px 40px rgba(255,107,53,.45); transition: transform .25s; }
+.replay-poster .play::after { content: ""; position: absolute; left: 37px; top: 28px; border-style: solid; border-width: 18px 0 18px 28px; border-color: transparent transparent transparent #fff; }
+.replay-poster:hover .play { transform: scale(1.07); }
+.replay-poster .replay-tag { position: absolute; left: 18px; bottom: 16px; padding: 7px 12px; border-radius: 3px; background: rgba(0,0,0,.6);
+    font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.replay-box video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.replay-cta { text-align: center; margin-top: 30px; }
+.replay-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.hero-replay { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.hero-replay:hover { color: var(--ink); }
+.gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(10,11,14,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.gate[hidden] { display: none; }
+.gate-card { position: relative; width: 100%; max-width: 460px; padding: 44px 34px 30px; border-radius: 8px; background: var(--card);
+    border: 1px solid var(--line); text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.gate-card h3 { font: 400 36px/1.1 var(--serif); margin-top: 14px; }
+.gate-card p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 12px; }
+.gate-card input { display: block; width: 100%; margin-top: 22px; padding: 16px 16px; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--bg-deep); color: var(--ink); font: 400 16px var(--sans); }
+.gate-card input:focus { outline: none; border-color: var(--accent); }
+.gate-card .cta { width: 100%; margin-top: 14px; border: 0; cursor: pointer; font-family: var(--sans); }
+.gate-card .cta[disabled] { opacity: .6; cursor: wait; }
+.gate-err { min-height: 1.2em; color: #ff8a65 !important; font-size: 14px !important; }
+.gate-legal { font-size: 12px !important; margin-top: 6px !important; }
+.gate-legal a { color: var(--muted); }
+.gate-x { all: unset; cursor: pointer; position: absolute; top: 10px; right: 14px; font-size: 28px; line-height: 1; color: var(--muted); padding: 6px; }
+.gate-x:hover { color: var(--ink); }
+@media (max-width: 640px) { .replay-poster .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+    .replay-poster .play::after { left: 29px; top: 22px; border-width: 14px 0 14px 22px; } .gate-card h3 { font-size: 30px; }
+    .replay-poster .replay-tag { left: 10px; bottom: 10px; font-size: 10px; padding: 5px 8px; } }
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
@@ -543,6 +582,8 @@ const EARLY_DEADLINE_UTC = "2026-12-11T15:00:00Z"; // viernes 11 dic, 22:00 Bang
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
+const REPLAY_VIDEO = "https://g5mv1tzmy0r5krln.public.blob.vercel-storage.com/replay/masterclass-musicos-del-1.mp4"; // Vercel Blob, store musicos-del-1-replay
+const REPLAY_POSTER = "/images/musicos-replay-cover.jpg";
 
 const proofStack = `<div class="cta-social">
         <div class="avatar-stack" aria-hidden="true">
@@ -584,7 +625,39 @@ const bodyHtml = `
     <p class="countdown-label rise d4" data-early>Hasta que termine el precio de entrada anticipada</p>
     <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
     ${proofStack}
+    <a class="hero-replay rise d4" href="#repeticion">¿Te perdiste la masterclass? Mira la repetición</a>
 </section>
+
+<section class="sec" id="repeticion">
+    <div class="lead reveal">La repetición de la masterclass</div>
+    <div class="rule"></div>
+    <h2 class="reveal">La masterclass completa, <em>gratis.</em></h2>
+    <div class="replay-box reveal">
+        <button class="replay-poster" type="button" data-replay-open aria-label="Ver la repetición de la masterclass">
+            <img src="${REPLAY_POSTER}" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <span class="replay-tag">Masterclass Músicos del 1% · 59 min</span>
+        </button>
+        <video data-replay-video controls playsinline preload="none" poster="${REPLAY_POSTER}" hidden></video>
+    </div>
+    <div class="replay-cta reveal">
+        <button class="cta" type="button" data-replay-open style="border:0;cursor:pointer;font-family:var(--sans)">Ver la repetición</button>
+        <p class="replay-note">Solo te pido tu correo.</p>
+    </div>
+</section>
+
+<div class="gate" data-gate hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
+    <form class="gate-card" data-gate-form novalidate>
+        <button type="button" class="gate-x" data-gate-close aria-label="Cerrar">&times;</button>
+        <div class="lead">Repetición gratuita</div>
+        <h3 id="gate-t">¿Dónde te la envío?</h3>
+        <p>Escribe tu correo y empieza a verla ahora mismo.</p>
+        <input name="email" type="email" required placeholder="Tu correo electrónico" autocomplete="email" inputmode="email" aria-label="Tu correo electrónico">
+        <button class="cta" type="submit">Ver la masterclass</button>
+        <p class="gate-err" data-gate-err aria-live="polite"></p>
+        <p class="gate-legal">Sin spam. Puedes darte de baja cuando quieras. <a href="/privacy">Privacidad</a></p>
+    </form>
+</div>
 
 <div class="prints">
     <figure class="print side left">
@@ -808,6 +881,52 @@ const bodyScript0 = `
         setTimeout(tick, 1000);
     }
     tick();
+})();
+/* Replay gate: the first click asks for the email (/api/subscribe, source es-replay),
+   then plays the video. A returning visitor (localStorage) goes straight to the video. */
+(function () {
+    var KEY = 'mdl_replay_email';
+    var gate = document.querySelector('[data-gate]');
+    var form = document.querySelector('[data-gate-form]');
+    var err = document.querySelector('[data-gate-err]');
+    var video = document.querySelector('[data-replay-video]');
+    var poster = document.querySelector('.replay-poster');
+    if (!gate || !form || !video) return;
+    function play() {
+        if (!video.getAttribute('src')) video.setAttribute('src', ${JSON.stringify(REPLAY_VIDEO)});
+        video.hidden = false; if (poster) poster.style.display = 'none';
+        document.getElementById('repeticion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    function known() { try { return !!localStorage.getItem(KEY); } catch (_) { return false; } }
+    function open() {
+        if (known()) { play(); return; }
+        gate.hidden = false; err.textContent = '';
+        setTimeout(function () { var i = form.querySelector('input'); if (i) i.focus(); }, 30);
+    }
+    function close() { gate.hidden = true; }
+    document.querySelectorAll('[data-replay-open]').forEach(function (b) { b.addEventListener('click', open); });
+    gate.addEventListener('click', function (e) { if (e.target === gate) close(); });
+    document.querySelector('[data-gate-close]').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gate.hidden) close(); });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (form.email.value || '').trim();
+        if (!/^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*\\.[A-Za-z]{2,}$/.test(email)) { err.textContent = 'Revisa tu correo, parece que falta algo.'; return; }
+        var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Un momento...';
+        var vid = (window.__t && window.__t.vid) || '';
+        if (!vid) { try { vid = localStorage.getItem('tv') || ''; } catch (_) {} }
+        var eventId = ''; try { eventId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ''; } catch (_) {}
+        function done() { try { localStorage.setItem(KEY, email); } catch (_) {} close(); play(); }
+        fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, source: 'es-replay', vid: vid, eventId: eventId }) })
+            .then(function (r) { return r.json().catch(function () { return {}; }); })
+            .then(function (j) {
+                if (j && j.error === 'invalid_email') { err.textContent = 'Revisa tu correo, parece que falta algo.'; btn.disabled = false; btn.textContent = 'Ver la masterclass'; return; }
+                done(); // any other server hiccup: never block the viewer
+            })
+            .catch(done);
+    });
 })();
 `;
 
