@@ -535,6 +535,17 @@ h1 .h1b {
     .countdown b { font-size: 28px; }
 }
 
+/* Currency conversion under the price card (2026-12-10). */
+.fx { max-width: 1000px; margin: 46px auto 0; text-align: center; }
+.fx-h { font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.fxgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.fxgrid[hidden] { display: none; }
+.fxtile { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 12px 14px; text-align: left; }
+.fxc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fxv { font-family: var(--serif); font-size: 26px; color: #fff; margin-top: 2px; white-space: nowrap; }
+.fxnote { margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 760px) { .fxgrid { grid-template-columns: repeat(2, 1fr); } .fxv { font-size: 21px; } .fxc { font-size: 12px; } }
+
 /* Replay of the 9 Dec masterclass, behind an email gate (2026-12-10). */
 .replay-box { position: relative; max-width: 960px; margin: 44px auto 0; border-radius: 6px; overflow: hidden;
     border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); aspect-ratio: 16 / 10.4; }
@@ -582,6 +593,24 @@ const EARLY_DEADLINE_UTC = "2026-12-11T15:00:00Z"; // viernes 11 dic, 22:00 Bang
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
+/* Price in every Spanish-speaking currency. Official rates of 8 Dec 2026 (open.er-api.com),
+   the same ones as the masterclass deck. XAF is pegged to EUR (655.957). Rounded to 3 significant figures. */
+const FX: [string, string, number, string][] = [
+  ["🇪🇸", "España", 0.920296, "€"], ["🇲🇽", "México", 19.820817, "MXN"], ["🇦🇷", "Argentina", 1619.0835, "ARS"],
+  ["🇨🇴", "Colombia", 3498.011862, "COP"], ["🇨🇱", "Chile", 1032.413788, "CLP"], ["🇵🇪", "Perú", 3.472291, "PEN"],
+  ["🇺🇾", "Uruguay", 40.944041, "UYU"], ["🇧🇴", "Bolivia", 12.00958, "BOB"], ["🇵🇾", "Paraguay", 6316.756423, "PYG"],
+  ["🇻🇪", "Venezuela", 936.9604, "VES"], ["🇬🇹", "Guatemala", 7.644845, "GTQ"], ["🇭🇳", "Honduras", 26.844301, "HNL"],
+  ["🇳🇮", "Nicaragua", 36.751877, "NIO"], ["🇨🇷", "Costa Rica", 442.792206, "CRC"], ["🇩🇴", "R. Dominicana", 61.314584, "DOP"],
+  ["🇵🇷", "Puerto Rico", 1, "USD"], ["🇪🇨 🇸🇻 🇵🇦", "Ecuador · El Salvador · Panamá", 1, "USD"], ["🇬🇶", "Guinea Ecuatorial", 603.67, "XAF"],
+];
+function fxFmt(x: number): string {
+  if (x >= 1000) { const p = 10 ** (Math.floor(Math.log10(x)) - 2); x = Math.round(x / p) * p; } else x = Math.round(x);
+  return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+function fxGrid(usd: number): string {
+  return FX.map(([flag, name, rate, cur]) =>
+    `<div class="fxtile"><div class="fxc"><span aria-hidden="true">${flag}</span> ${name}</div><div class="fxv">${fxFmt(usd * rate)} ${cur}</div></div>`).join("");
+}
 const REPLAY_VIDEO = "https://g5mv1tzmy0r5krln.public.blob.vercel-storage.com/replay/masterclass-musicos-del-1.mp4"; // Vercel Blob, store musicos-del-1-replay
 const REPLAY_POSTER = "/images/musicos-replay-cover.jpg";
 
@@ -792,6 +821,12 @@ const bodyHtml = `
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
         <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
+    </div>
+    <div class="fx reveal">
+        <div class="fx-h">Tu precio en tu moneda</div>
+        <div class="fxgrid" data-early>${fxGrid(PRICE_EARLY)}</div>
+        <div class="fxgrid" data-late hidden>${fxGrid(PRICE_FULL)}</div>
+        <p class="fxnote">Cobro en dólares (USD). Tu banco lo convierte a tu moneda. Tipo de cambio oficial del 8 de diciembre de 2026; cifras aproximadas.</p>
     </div>
     ${proofStack}
 </section>
