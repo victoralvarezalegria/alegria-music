@@ -182,7 +182,7 @@ const bodyHtml = `<header class="bar">
             ${avatars}
         </div>
         <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="proof-line">100+ online students worldwide</p>
+        <p class="proof-line">500+ online students worldwide</p>
     </div>
     <span class="open rise d4">Button not working? <a href="/downloads/the-1-percent-audition-guide.pdf" target="_blank" rel="noopener">Open the PDF here</a>.</span>
 </section>
@@ -204,7 +204,7 @@ const bodyHtml = `<header class="bar">
     <div class="in">
         <div><b>19+</b><span>Years of experience</span></div>
         <div><b>30+</b><span>Countries performed</span></div>
-        <div><b>100+</b><span>Online students worldwide</span></div>
+        <div><b>500+</b><span>Online students worldwide</span></div>
     </div>
 </section>
 

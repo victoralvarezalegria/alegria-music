@@ -24,7 +24,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Víctor Álvarez Alegría | International Trombone Soloist",
   description:
-    "International trombone soloist and Principal Trombone of the Helsinki Philharmonic Orchestra. Former Karajan Academy member. Online educator with 100+ students worldwide.",
+    "International trombone soloist and Principal Trombone of the Helsinki Philharmonic Orchestra. Former Karajan Academy member. Online educator with 500+ students worldwide.",
   keywords: [
     "trombone",
     "soloist",

@@ -367,7 +367,7 @@ const bodyHtml = `<header class="bar">
             <span class="av" style="background-image:url('/images/students/watch-6.jpg')"></span>
         </div>
         <div class="stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="proof-line">Más de 100 alumnos online en todo el mundo</p>
+        <p class="proof-line">Más de 500 alumnos online en todo el mundo</p>
     </div>
 </section>
 
@@ -495,7 +495,7 @@ const bodyHtml = `<header class="bar">
             <span class="av" style="background-image:url('/images/students/watch-6.jpg')"></span>
                 </div>
                 <div class="stars" role="img" aria-label="5 de 5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <p class="proof-line">Más de 100 alumnos online en todo el mundo</p>
+                <p class="proof-line">Más de 500 alumnos online en todo el mundo</p>
             </div>
             <div class="nocost">100% gratis. En directo por Zoom. Te enviamos el enlace por email.</div>
         </div>
@@ -505,7 +505,7 @@ const bodyHtml = `<header class="bar">
     <div class="in">
         <div><b>19+</b><span>Años de experiencia</span></div>
         <div><b>30+</b><span>Países donde ha actuado</span></div>
-        <div><b>100+</b><span>Alumnos online en todo el mundo</span></div>
+        <div><b>500+</b><span>Alumnos online en todo el mundo</span></div>
     </div>
 </section>
 

@@ -416,7 +416,7 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
             <span class="av" style="background-image:url('/images/students/medellin-6.jpg')"></span>
         </div>
         <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="proof-line">100+ online students worldwide</p>
+        <p class="proof-line">500+ online students worldwide</p>
     </div>
 </section>
 
@@ -499,7 +499,7 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
                     <span class="av" style="background-image:url('/images/students/medellin-6.jpg')"></span>
                 </div>
                 <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <p class="proof-line">100+ online students worldwide</p>
+                <p class="proof-line">500+ online students worldwide</p>
             </div>
             <div class="nocost">100% Free. Seats are limited!</div>
         </div>
@@ -510,7 +510,7 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
     <div class="in">
         <div><b>19+</b><span>Years of experience</span></div>
         <div><b>30+</b><span>Countries performed</span></div>
-        <div><b>100+</b><span>Online students worldwide</span></div>
+        <div><b>500+</b><span>Online students worldwide</span></div>
     </div>
 </section>
 

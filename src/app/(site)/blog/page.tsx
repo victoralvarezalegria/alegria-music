@@ -19,7 +19,7 @@ const posts = [
     category: "Teaching",
     title: "How I Structure My Online Trombone Lessons",
     excerpt:
-      "After teaching 100+ students from every corner of the world, I've developed a framework that works across levels — from beginners to conservatory students.",
+      "After teaching 500+ students from every corner of the world, I've developed a framework that works across levels — from beginners to conservatory students.",
     image: "/images/victor-gallery1.jpg",
   },
   {

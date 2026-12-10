@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // Victor's copy and the registration script from victor-site-handoff/funnel/watch.html,
 // unchanged. Rebuilt 2026-10-24 on alegriamusic.net's own design system, adding a student
-// proof stack (Medellín masterclass faces, stars, 100+ students), polaroids, the site's stats
+// proof stack (Medellín masterclass faces, stars, 500+ students), polaroids, the site's stats
 // band and four HyperFrames loops (source: Victor Alegria Music/output/watch-point-loops).
 
 export const metadata: Metadata = {
@@ -328,7 +328,7 @@ const bodyHtml = `<header class="bar">
             <span class="av" style="background-image:url('/images/students/watch-6.jpg')"></span>
         </div>
         <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="proof-line">100+ online students worldwide</p>
+        <p class="proof-line">500+ online students worldwide</p>
     </div>
 </section>
 
@@ -452,7 +452,7 @@ const bodyHtml = `<header class="bar">
                     <span class="av" style="background-image:url('/images/students/watch-6.jpg')"></span>
                 </div>
                 <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <p class="proof-line">100+ online students worldwide</p>
+                <p class="proof-line">500+ online students worldwide</p>
             </div>
             <div class="nocost">100% Free. Instant access. Start watching in the next 30 seconds.</div>
         </div>
@@ -463,7 +463,7 @@ const bodyHtml = `<header class="bar">
     <div class="in">
         <div><b>19+</b><span>Years of experience</span></div>
         <div><b>30+</b><span>Countries performed</span></div>
-        <div><b>100+</b><span>Online students worldwide</span></div>
+        <div><b>500+</b><span>Online students worldwide</span></div>
     </div>
 </section>
 

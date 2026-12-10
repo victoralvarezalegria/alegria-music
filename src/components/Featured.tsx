@@ -21,7 +21,7 @@ export default function Featured() {
   const stats = [
     { value: "19+", label: t("featured.yearsExp") },
     { value: "30+", label: t("featured.countries") },
-    { value: "100+", label: t("featured.students") },
+    { value: "500+", label: t("featured.students") },
   ];
 
   return (

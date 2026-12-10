@@ -415,7 +415,7 @@ const bodyHtml = `<header class="bar">
     <div class="cta-social">
         ${avatars}
         <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="proof-line">100+ online students worldwide</p>
+        <p class="proof-line">500+ online students worldwide</p>
     </div>
 </section>
 
@@ -423,7 +423,7 @@ const bodyHtml = `<header class="bar">
     <div class="in">
         <div><b>19+</b><span>Years of experience</span></div>
         <div><b>30+</b><span>Countries performed</span></div>
-        <div><b>100+</b><span>Online students worldwide</span></div>
+        <div><b>500+</b><span>Online students worldwide</span></div>
     </div>
 </section>
 
