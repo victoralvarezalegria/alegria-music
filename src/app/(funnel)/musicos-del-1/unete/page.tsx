@@ -539,7 +539,7 @@ h1 .h1b {
 /* ===================== PRICES AND LINKS: edit only here ===================== */
 const PRICE_FULL = 750;          // USD / año (precio normal, se muestra tachado)
 const PRICE_EARLY = 497;         // USD / año, precio de entrada anticipada
-const EARLY_DEADLINE_UTC = ""; // vacío = sin fecha: precio anticipado hasta que Victor lo cambie a mano. Con fecha ISO, cambia solo a PRICE_FULL.
+const EARLY_DEADLINE_UTC = "2026-12-11T15:00:00Z"; // viernes 11 dic, 22:00 Bangkok (16:00 España, 09:00 México). Vacío = sin fecha ni cuenta atrás.
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
@@ -559,7 +559,7 @@ const proofStack = `<div class="cta-social">
 
 const bodyHtml = `
 
-<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · pronto será $${PRICE_FULL} al año</div>
+<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el viernes 11 de diciembre</div>
 
 <header class="bar" style="top:38px">
     <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
@@ -575,6 +575,13 @@ const bodyHtml = `
     </h1>
     <div class="rule rise d3"></div>
     <p class="sub rise d3">El sistema que me hizo ganar el puesto de Trombón Principal de la Filarmónica de Helsinki y de la Orquesta de Macao, tocar con la Filarmónica de Berlín y la Orquesta del Concertgebouw de Ámsterdam, y que hoy me lleva por el mundo como solista internacional.</p>
+    <div class="countdown rise d4" data-countdown aria-live="polite">
+        <div><b data-cd="d">--</b><span>Días</span></div>
+        <div><b data-cd="h">--</b><span>Horas</span></div>
+        <div><b data-cd="m">--</b><span>Min</span></div>
+        <div><b data-cd="s">--</b><span>Seg</span></div>
+    </div>
+    <p class="countdown-label rise d4" data-early>Hasta que termine el precio de entrada anticipada</p>
     <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
     ${proofStack}
 </section>
@@ -696,7 +703,7 @@ const bodyHtml = `
     <div class="lead">Únete hoy</div>
     <div class="rule" style="margin:18px auto 0"></div>
     <div class="price-card reveal" data-price-card>
-        <div class="tag" data-early>Entrada anticipada</div>
+        <div class="tag" data-early>Entrada anticipada · hasta el 11 de diciembre</div>
         <div class="tag" data-late hidden>Precio normal</div>
         <div class="plan">Músicos del 1% · 12 meses</div>
         <div class="was" data-early>$${PRICE_FULL}</div>
@@ -711,7 +718,7 @@ const bodyHtml = `
         </ul>
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
-        <p class="after-note" data-early>Pronto será $${PRICE_FULL} al año.</p>
+        <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
     </div>
     ${proofStack}
 </section>
@@ -745,7 +752,7 @@ const bodyHtml = `
     <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
-        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Pronto será $${PRICE_FULL} al año.</div>
+        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el viernes 11 de diciembre.</div>
     </div>
 </section>
 
