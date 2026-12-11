@@ -52,7 +52,7 @@ const clampBpm = (v: number) => Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(v
 const clampBeats = (v: number) => Math.max(1, Math.min(MAX_BEATS, Math.round(v)));
 
 export function Metronome() {
-  const { lang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const tx = lang === "es" ? TEXT.es : TEXT.en;
 
   const [bpm, setBpm] = useState(80);
@@ -245,6 +245,14 @@ export function Metronome() {
       </section>
 
       <section className="m-card" aria-label="Metrónomo Alegría">
+        <div className="m-lang" role="group" aria-label="Language / Idioma">
+          <button className={lang !== "es" ? "on" : ""} onClick={() => setLang("en")} aria-pressed={lang !== "es"}>
+            EN
+          </button>
+          <button className={lang === "es" ? "on" : ""} onClick={() => setLang("es")} aria-pressed={lang === "es"}>
+            ES
+          </button>
+        </div>
         <div className="m-tempo">
           <button className="m-round" onClick={() => setBpm((b) => clampBpm(b - 1))} aria-label="-1 BPM">
             −
@@ -365,6 +373,11 @@ const css = `
 .m-head h1 em { font-style: italic; color: var(--accent); }
 .m-sub { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 16px auto 0; max-width: 560px; }
 .m-card { max-width: 1040px; margin: 44px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 34px 30px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.m-card { position: relative; }
+.m-lang { position: absolute; top: 16px; right: 16px; display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.m-lang button { background: none; border: 0; color: var(--muted); padding: 6px 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; font-family: inherit; cursor: pointer; }
+.m-lang button:hover { color: #fff; }
+.m-lang button.on { background: var(--accent); color: #fff; }
 .m-tempo { display: flex; align-items: center; justify-content: center; gap: 26px; }
 .m-round { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
 .m-round:hover, .m-sq:hover { border-color: var(--accent); }
