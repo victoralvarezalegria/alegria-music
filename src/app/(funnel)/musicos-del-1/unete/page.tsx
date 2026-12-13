@@ -584,6 +584,17 @@ h1 .h1b {
 @media (max-width: 640px) { .replay-poster .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
     .replay-poster .play::after { left: 29px; top: 22px; border-width: 14px 0 14px 22px; } .gate-card h3 { font-size: 30px; }
     .replay-poster .replay-tag { left: 10px; bottom: 10px; font-size: 10px; padding: 5px 8px; } }
+/* Bonus for the first 5 members (2026-12-13): 4 private lessons over the year, one every 3 months. */
+.bonus { margin: 30px 0 0; padding: 22px 22px 20px; border: 1px dashed rgba(255,107,53,0.75); border-radius: 0.3rem;
+    background: linear-gradient(180deg, rgba(255,107,53,0.12), rgba(255,107,53,0.03)); text-align: left; }
+.bonus .bh { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.bonus .bt { margin-top: 8px; font-family: var(--serif); font-size: 27px; line-height: 1.15; color: #fff; }
+.bonus p { margin-top: 10px; font-size: 14.5px; line-height: 1.6; color: #c9ccd3; }
+.bonus p s { color: var(--muted); text-decoration-color: var(--accent); }
+.bonus p b { color: #fff; }
+.hero-bonus { display: inline-block; margin: 22px auto 0; padding: 9px 16px; border: 1px solid rgba(255,107,53,0.6); border-radius: 0.3rem;
+    background: rgba(255,107,53,0.1); font-size: 15px; color: #fff; }
+.hero-bonus b { color: var(--accent); }
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
@@ -652,6 +663,7 @@ const bodyHtml = `
         <div><b data-cd="s">--</b><span>Seg</span></div>
     </div>
     <p class="countdown-label rise d4" data-early>Hasta que termine el precio de entrada anticipada</p>
+    <div class="hero-bonus rise d4">&#127873; <b>Las 5 primeras personas</b> reciben 4 clases privadas gratis (valor $800)</div><br>
     <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
     ${proofStack}
     <a class="hero-replay rise d4" href="#repeticion">¿Te perdiste la masterclass? Mira la repetición</a>
@@ -818,6 +830,11 @@ const bodyHtml = `
             <li>Feedback de tus vídeos en la comunidad</li>
             <li>Rutinas descargables y contenido exclusivo</li>
         </ul>
+        <div class="bonus">
+            <div class="bh">Solo para las 5 primeras personas</div>
+            <div class="bt">4 clases privadas conmigo, gratis</div>
+            <p>Una clase individual cada tres meses durante los 12 meses del programa. Mis clases cuestan $200 cada una: son <s>$800</s> <b>totalmente gratis</b> si eres de los cinco primeros en entrar.</p>
+        </div>
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
         <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
@@ -849,6 +866,7 @@ const bodyHtml = `
         <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Te recomiendo un mínimo de 20 a 25 minutos al día con la rutina. Con eso ya vas a notar una transformación real. A partir de ahí, depende del tiempo que tenga cada uno: si puedes dedicarle más, el método te enseña a aprovecharlo para avanzar más rápido; y si un día solo tienes esos 20 minutos, es suficiente. Lo que te cambia no son las horas, es la constancia: un 1% mejor cada día.</p></details>
+        <details><summary>¿Cómo funcionan las clases gratis de los 5 primeros?</summary><p>Las cinco primeras personas que entren tienen 4 clases privadas conmigo incluidas, una cada tres meses durante el año del programa. Normalmente cada clase cuesta $200, así que es un regalo de $800.</p></details>
         <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente en la comunidad. Skool gestiona todo el pago, así que si tienes cualquier problema con el cobro o el acceso, escribe a su soporte en <a href="https://help.skool.com" target="_blank" rel="noopener">help.skool.com</a>.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
