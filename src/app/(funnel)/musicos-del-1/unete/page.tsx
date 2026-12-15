@@ -584,7 +584,7 @@ h1 .h1b {
 @media (max-width: 640px) { .replay-poster .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
     .replay-poster .play::after { left: 29px; top: 22px; border-width: 14px 0 14px 22px; } .gate-card h3 { font-size: 30px; }
     .replay-poster .replay-tag { left: 10px; bottom: 10px; font-size: 10px; padding: 5px 8px; } }
-/* Bonus for the first 5 members (2026-12-13): 4 private lessons over the year, one every 3 months. */
+/* Bonus for the first 3 members (was 5 until 2026-12-15): 4 private lessons over the year, one every 3 months. */
 .bonus { margin: 30px 0 0; padding: 22px 22px 20px; border: 1px dashed rgba(255,107,53,0.75); border-radius: 0.3rem;
     background: linear-gradient(180deg, rgba(255,107,53,0.12), rgba(255,107,53,0.03)); text-align: left; }
 .bonus .bh { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
@@ -595,12 +595,17 @@ h1 .h1b {
 .hero-bonus { display: inline-block; margin: 22px auto 0; padding: 9px 16px; border: 1px solid rgba(255,107,53,0.6); border-radius: 0.3rem;
     background: rgba(255,107,53,0.1); font-size: 15px; color: #fff; }
 .hero-bonus b { color: var(--accent); }
+.seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.seat { padding: 10px 6px; border: 1px solid var(--line); border-radius: 0.3rem; text-align: center; font-size: 13px; color: var(--muted); background: rgba(21,23,28,0.5); }
+.seat.free { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 700; }
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
 const PRICE_FULL = 750;          // USD / año (precio normal, se muestra tachado)
 const PRICE_EARLY = 497;         // USD / año, precio de entrada anticipada
 const EARLY_DEADLINE_UTC = "2026-12-11T15:00:00Z"; // viernes 11 dic, 22:00 Bangkok (16:00 España, 09:00 México). Vacío = sin fecha ni cuenta atrás.
+const BONUS_LEFT = 1;            // plazas libres de las 3 con clases 1 a 1 (Víctor, 15 dic: queda 1). 0 = la oferta desaparece de la página.
+const BONUS_TOTAL = 3;
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
 const STRIPE_FULL = SKOOL_URL;
@@ -625,6 +630,19 @@ function fxGrid(usd: number): string {
 const REPLAY_VIDEO = "https://g5mv1tzmy0r5krln.public.blob.vercel-storage.com/replay/masterclass-musicos-del-1.mp4"; // Vercel Blob, store musicos-del-1-replay
 const REPLAY_POSTER = "/images/musicos-replay-cover.jpg";
 
+const bonusLeftText = BONUS_LEFT === 1 ? "Queda 1 sola plaza" : `Quedan ${BONUS_LEFT} plazas`;
+const bonusStrip = BONUS_LEFT > 0 ? `<div class="strip"><b>${bonusLeftText}</b> con clases 1 a 1 conmigo incluidas</div>` : "";
+const bonusHero = BONUS_LEFT > 0 ? `<div class="hero-bonus rise d4">Solo las 3 primeras personas reciben 4 clases 1 a 1 conmigo. <b>${bonusLeftText}.</b></div><br>` : "";
+const bonusCard = BONUS_LEFT > 0 ? `<div class="bonus">
+            <div class="bh">Solo para las 3 primeras personas</div>
+            <div class="bt">4 clases 1 a 1 conmigo, gratis</div>
+            <p>Una clase individual cada tres meses durante los 12 meses del programa. Mis clases cuestan $200 cada una: son <s>$800</s> <b>totalmente gratis</b>.</p>
+            <div class="seats" role="img" aria-label="${bonusLeftText} de ${BONUS_TOTAL}">${Array.from({ length: BONUS_TOTAL }, (_, i) =>
+              i < BONUS_TOTAL - BONUS_LEFT ? `<div class="seat">Ocupada</div>` : `<div class="seat free">Libre</div>`).join("")}</div>
+        </div>` : "";
+const bonusFaq = BONUS_LEFT > 0 ? `<details><summary>¿Cómo funcionan las clases 1 a 1 gratis?</summary><p>Solo las tres primeras personas que entren tienen 4 clases 1 a 1 conmigo incluidas, una cada tres meses durante el año del programa. Normalmente cada clase cuesta $200, así que es un regalo de $800. ${bonusLeftText}. Cuando se ocupe, el programa sigue incluyendo todo lo demás, sin las clases 1 a 1.</p></details>` : "";
+const bonusClose = BONUS_LEFT > 0 ? `<div class="nocost">${bonusLeftText} con 4 clases 1 a 1 incluidas.</div>` : "";
+
 const proofStack = `<div class="cta-social">
         <div class="avatar-stack" aria-hidden="true">
             <span class="av" style="background-image:url('/images/students/watch-1.jpg')"></span>
@@ -640,12 +658,12 @@ const proofStack = `<div class="cta-social">
 
 const bodyHtml = `
 
-<div class="strip" data-early>&#128293; <b>Precio de entrada anticipada: $${PRICE_EARLY}</b> en lugar de $${PRICE_FULL} · se acaba el viernes 11 de diciembre</div>
+${bonusStrip}
 
-<header class="bar" style="top:38px">
+<div style="position:relative"><header class="bar">
     <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
     <span>Víctor Álvarez Alegría</span>
-</header>
+</header></div>
 
 <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
@@ -663,7 +681,7 @@ const bodyHtml = `
         <div><b data-cd="s">--</b><span>Seg</span></div>
     </div>
     <p class="countdown-label rise d4" data-early>Hasta que termine el precio de entrada anticipada</p>
-    <div class="hero-bonus rise d4">&#127873; <b>Las 5 primeras personas</b> reciben 4 clases privadas gratis (valor $800)</div><br>
+    ${bonusHero}
     <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
     ${proofStack}
     <a class="hero-replay rise d4" href="#repeticion">¿Te perdiste la masterclass? Mira la repetición</a>
@@ -830,11 +848,7 @@ const bodyHtml = `
             <li>Feedback de tus vídeos en la comunidad</li>
             <li>Rutinas descargables y contenido exclusivo</li>
         </ul>
-        <div class="bonus">
-            <div class="bh">Solo para las 5 primeras personas</div>
-            <div class="bt">4 clases privadas conmigo, gratis</div>
-            <p>Una clase individual cada tres meses durante los 12 meses del programa. Mis clases cuestan $200 cada una: son <s>$800</s> <b>totalmente gratis</b> si eres de los cinco primeros en entrar.</p>
-        </div>
+        ${bonusCard}
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
         <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
@@ -866,7 +880,7 @@ const bodyHtml = `
         <details><summary>¿Para quién es?</summary><p>Para músicos de metal mayores de 18 años que quieren tocar mejor que nunca, también si vuelves al instrumento después de años.</p></details>
         <details><summary>¿Sirve si no toco el trombón?</summary><p>Sí: trompeta, trompa, trombón, bombardino y tuba.</p></details>
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Te recomiendo un mínimo de 20 a 25 minutos al día con la rutina. Con eso ya vas a notar una transformación real. A partir de ahí, depende del tiempo que tenga cada uno: si puedes dedicarle más, el método te enseña a aprovecharlo para avanzar más rápido; y si un día solo tienes esos 20 minutos, es suficiente. Lo que te cambia no son las horas, es la constancia: un 1% mejor cada día.</p></details>
-        <details><summary>¿Cómo funcionan las clases gratis de los 5 primeros?</summary><p>Las cinco primeras personas que entren tienen 4 clases privadas conmigo incluidas, una cada tres meses durante el año del programa. Normalmente cada clase cuesta $200, así que es un regalo de $800.</p></details>
+        ${bonusFaq}
         <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente en la comunidad. Skool gestiona todo el pago, así que si tienes cualquier problema con el cobro o el acceso, escribe a su soporte en <a href="https://help.skool.com" target="_blank" rel="noopener">help.skool.com</a>.</p></details>
         <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
@@ -879,6 +893,7 @@ const bodyHtml = `
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
         <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el viernes 11 de diciembre.</div>
+        ${bonusClose}
     </div>
 </section>
 
@@ -922,7 +937,6 @@ const bodyScript0 = `
         var p = document.querySelector('[data-price]'); if (p) p.textContent = FULL;
         var b = document.querySelector('[data-buy]'); if (b) b.setAttribute('href', FULL_LINK);
         var card = document.querySelector('[data-price-card]'); if (card) card.classList.add('ended');
-        var bar = document.querySelector('.bar'); if (bar) bar.style.top = '0';
     }
     function tick() {
         var left = deadline - Date.now();
