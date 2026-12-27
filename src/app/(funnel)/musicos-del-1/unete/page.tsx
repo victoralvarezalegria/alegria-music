@@ -559,7 +559,7 @@ h1 .h1b {
 .replay-poster:hover .play { transform: scale(1.07); }
 .replay-poster .replay-tag { position: absolute; left: 18px; bottom: 16px; padding: 7px 12px; border-radius: 3px; background: rgba(0,0,0,.6);
     font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
-.replay-box video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.replay-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .replay-cta { text-align: center; margin-top: 30px; }
 .replay-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
 .hero-replay { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
@@ -627,7 +627,7 @@ function fxGrid(usd: number): string {
   return FX.map(([flag, name, rate, cur]) =>
     `<div class="fxtile"><div class="fxc"><span aria-hidden="true">${flag}</span> ${name}</div><div class="fxv">${fxFmt(usd * rate)} ${cur}</div></div>`).join("");
 }
-const REPLAY_VIDEO = "https://g5mv1tzmy0r5krln.public.blob.vercel-storage.com/replay/masterclass-musicos-del-1.mp4"; // Vercel Blob, store musicos-del-1-replay
+const REPLAY_VIDEO = "https://www.loom.com/embed/280c49b95d9a40dd9ed082dd78899392?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true&autoplay=1"; // Loom (the Vercel Blob store was suspended)
 const REPLAY_POSTER = "/images/musicos-replay-cover.jpg";
 
 const bonusLeftText = BONUS_LEFT === 1 ? "Queda 1 sola plaza" : `Quedan ${BONUS_LEFT} plazas`;
@@ -697,7 +697,7 @@ ${bonusStrip}
             <span class="play" aria-hidden="true"></span>
             <span class="replay-tag">Masterclass Músicos del 1% · 59 min</span>
         </button>
-        <video data-replay-video controls playsinline preload="none" poster="${REPLAY_POSTER}" hidden></video>
+        <iframe data-replay-video title="Repetición de la masterclass Músicos del 1%" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
     </div>
     <div class="replay-cta reveal">
         <button class="cta" type="button" data-replay-open style="border:0;cursor:pointer;font-family:var(--sans)">Ver la repetición</button>
@@ -963,7 +963,6 @@ const bodyScript0 = `
         if (!video.getAttribute('src')) video.setAttribute('src', ${JSON.stringify(REPLAY_VIDEO)});
         video.hidden = false; if (poster) poster.style.display = 'none';
         document.getElementById('repeticion').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
     }
     function known() { try { return !!localStorage.getItem(KEY); } catch (_) { return false; } }
     function open() {
