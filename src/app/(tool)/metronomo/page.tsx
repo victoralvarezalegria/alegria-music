@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
 import { Metronome } from "./Metronome";
 
 // Metrónomo Alegría (2026-12-11): a minimal metronome where every step of the bar
@@ -9,19 +8,16 @@ import { Metronome } from "./Metronome";
 // language switcher; the name stays "Metrónomo Alegría" in both.
 
 export const metadata: Metadata = {
-  title: "Metrónomo Alegría | Víctor Álvarez Alegría",
+  title: "Metrónomo Alegría",
   description:
-    "A free, minimal metronome by trombonist Víctor Alegría. Any time signature, any subdivision, and you choose which clicks sound.",
+    "A free, minimal metronome. Any time signature, any subdivision, and you choose which clicks sound.",
   alternates: { canonical: "/metronomo" },
 };
 
 export default function Page() {
   return (
-    <>
-      <Header />
-      <main className="flex-1">
-        <Metronome />
-      </main>
-    </>
+    <main className="flex-1">
+      <Metronome />
+    </main>
   );
 }

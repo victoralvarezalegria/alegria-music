@@ -9,7 +9,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const TEXT = {
   es: {
-    lead: "Una herramienta gratuita de Víctor Alegría",
     sub: "Elige cuántos tiempos tiene el compás y cómo se dividen. Toca cada casilla para que suene o no suene.",
     beats: "Tiempos",
     unit: "Figura",
@@ -24,7 +23,6 @@ const TEXT = {
     off: "en silencio",
   },
   en: {
-    lead: "A free tool by Víctor Alegría",
     sub: "Choose how many beats the bar has and how each one is divided. Tap any box to make it sound or stay silent.",
     beats: "Beats",
     unit: "Note value",
@@ -237,7 +235,6 @@ export function Metronome() {
     <div className="metro">
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <section className="m-head">
-        <div className="m-lead">{tx.lead}</div>
         <h1>
           Metrónomo <em>Alegría</em>
         </h1>
@@ -366,9 +363,8 @@ export function Metronome() {
 const css = `
 .metro { --bg:#1a1d24; --card:#22262f; --raised:#2a2e38; --line:#2e3340; --ink:#e8e8e8; --muted:#8a8f9a; --accent:#FF6B35;
   background: var(--bg); color: var(--ink); font-family: var(--font-body), "Space Grotesk", Helvetica, Arial, sans-serif;
-  padding: 140px 20px 100px; min-height: 100vh; }
+  padding: 56px 20px 60px; min-height: 100vh; }
 .m-head { text-align: center; max-width: 720px; margin: 0 auto; }
-.m-lead { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
 .m-head h1 { font-family: var(--font-heading), "Cormorant Garamond", Georgia, serif; font-weight: 300; font-size: clamp(44px, 7vw, 76px); line-height: 1.05; margin-top: 14px; }
 .m-head h1 em { font-style: italic; color: var(--accent); }
 .m-sub { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 16px auto 0; max-width: 560px; }
@@ -431,7 +427,7 @@ const css = `
 .m-vol { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .m-vol input { accent-color: var(--accent); width: 100%; }
 @media (max-width: 640px) {
-  .metro { padding-top: 110px; }
+  .metro { padding-top: 36px; }
   .m-card { padding: 26px 14px 20px; }
   .m-bpm input { font-size: 76px; }
   .m-controls { flex-direction: column; align-items: center; }
