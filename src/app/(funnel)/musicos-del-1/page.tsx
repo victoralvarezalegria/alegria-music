@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-// Músicos del 1%: Spanish LIVE masterclass, Wed 9 Dec 2026, 16:00 Madrid (15:00 UTC).
+// Músicos del 1%: Spanish LIVE masterclass, Tue 5 Jan 2027, 16:00 Madrid (15:00 UTC).
 // Built 2026-12-01 as a Spanish version of /watch (same design, same four points,
 // translated), with live framing: date card, time-zone list, local-time line.
 // Sign-ups POST to /api/subscribe with source "es" and land on /musicos-del-1/registrado.
 
 export const metadata: Metadata = {
   title: "Músicos del 1% · Masterclass gratuita en directo · Víctor Alegría",
-  description: "Masterclass gratuita en directo para músicos de metal, miércoles 9 de diciembre (16:00 España, 09:00 México). Desbloquea el registro agudo, gana audiciones y acaba con el miedo escénico, sin añadir ni una sola hora de estudio. Con Víctor Alegría.",
+  description: "Masterclass gratuita en directo para músicos de metal, martes 5 de enero (16:00 España, 09:00 México). Desbloquea el registro agudo, gana audiciones y acaba con el miedo escénico, sin añadir ni una sola hora de estudio. Con Víctor Alegría.",
 };
 
 const css = `/* Victor's design system, measured from alegriamusic.net (2026-10-24):
@@ -342,7 +342,7 @@ const bodyHtml = `<header class="bar">
     </h1>
     <div class="rule rise d3"></div>
     <div class="when rise d3">
-        <div class="day"><span class="live-dot" aria-hidden="true"></span>Miércoles <b>9 de diciembre</b> · EN DIRECTO</div>
+        <div class="day"><span class="live-dot" aria-hidden="true"></span>Martes <b>5 de enero</b> · EN DIRECTO</div>
         <div class="local" data-local-time></div>
         <div class="zones">
             <span>España <b>16:00</b></span>
@@ -477,7 +477,7 @@ const bodyHtml = `<header class="bar">
 </section>
 
 <section class="close-cta">
-        <div class="fire">&#128293; Miércoles 9 de diciembre · 16:00 España · 09:00 México &#128293;</div>
+        <div class="fire">&#128293; Martes 5 de enero · 16:00 España · 09:00 México &#128293;</div>
 
         <div class="ctawrap">
             <div class="scarce">
@@ -525,7 +525,7 @@ const bodyHtml = `<header class="bar">
     <div class="modal">
         <button class="close" id="closeBtn" aria-label="Cerrar">&times;</button>
         <h2>Reserva tu plaza gratis</h2>
-        <p class="sub">Músicos del 1%: masterclass gratuita en directo con Víctor Alegría. Miércoles 9 de diciembre, 16:00 España / 09:00 México. Te enviamos el enlace de Zoom por email.</p>
+        <p class="sub">Músicos del 1%: masterclass gratuita en directo con Víctor Alegría. Martes 5 de enero, 16:00 España / 09:00 México. Te enviamos el enlace de Zoom por email.</p>
         <form id="regForm">
             <input type="text" name="firstname" placeholder="Tu nombre" required>
             <input type="email" name="email" placeholder="Tu mejor email" required>
@@ -629,13 +629,13 @@ form.addEventListener('submit', function (ev) {
     if ((tries || 0) < 40) setTimeout(function () { fillVid((tries || 0) + 1); }, 100);
 })(0);
 
-/* The visitor's own local time for the class (Wed 9 Dec 2026, 15:00 UTC),
+/* The visitor's own local time for the class (Tue 5 Jan 2027, 15:00 UTC),
    shown under the date so nobody has to convert time zones. */
 (function () {
     var el = document.querySelector('[data-local-time]');
     if (!el || !window.Intl) return;
     try {
-        var d = new Date(Date.UTC(2026, 11, 9, 15, 0));
+        var d = new Date(Date.UTC(2027, 0, 5, 15, 0));
         var s = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
         el.textContent = 'En tu hora local: ' + s;
     } catch (_) {}

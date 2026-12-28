@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-// Thank-you page for the Spanish live masterclass (Músicos del 1%, Wed 9 Dec 2026,
+// Thank-you page for the Spanish live masterclass (Músicos del 1%, Tue 5 Jan 2027,
 // 15:00 UTC). Shows the date in every main time zone plus the visitor's own,
 // calendar buttons, and fires the same server-side registration conversion as
 // /masterclass (va_lead parked by the form on /musicos-del-1).
@@ -11,13 +11,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const ZOOM = "https://us06web.zoom.us/j/81685792851?pwd=0iOLzdrmlukAKPcv90klY0dpzyAwF5.1";
+// New Zoom link for 5 Jan goes here. Empty = the page says the link arrives by email.
+const ZOOM = "" as string;
+const ZOOM_ID = "" as string;
 
 const GCAL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=" + encodeURIComponent("Músicos del 1% · Masterclass gratuita con Víctor Alegría") +
-  "&dates=20261209T150000Z/20261209T163000Z" +
-  "&details=" + encodeURIComponent("Masterclass gratuita en directo por Zoom.\n\nEntrar: " + ZOOM + "\nID de reunión: 816 8579 2851\n\nTrae libreta y boli.") +
+  "&dates=20270105T150000Z/20270105T163000Z" +
+  "&details=" + encodeURIComponent("Masterclass gratuita en directo por Zoom.\n\n" + (ZOOM ? "Entrar: " + ZOOM + "\n\n" : "") + "Trae libreta y boli.") +
   "&location=" + encodeURIComponent(ZOOM);
 
 const css = `
@@ -55,6 +57,11 @@ h1 em { color:var(--accent); }
 .foot a { color:var(--muted); }
 `;
 
+const zoomBlock = ZOOM ? `<div class="zoom">
+    <div>Enlace de Zoom · ID de reunión <b>${ZOOM_ID}</b></div>
+    <a href="${ZOOM}" target="_blank" rel="noopener">Entrar a la masterclass en Zoom &rarr;</a>
+  </div>` : "";
+
 const bodyHtml = `<header class="bar">
   <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" width="59" height="60" alt="Alegría">
   <span>Víctor Álvarez Alegría</span>
@@ -62,9 +69,9 @@ const bodyHtml = `<header class="bar">
 <main>
   <div class="eyebrow">Músicos del 1% · Masterclass gratuita</div>
   <h1>¡Tu plaza está <em>reservada!</em></h1>
-  <p class="lede">Nos vemos en directo por Zoom. Aquí tienes tu enlace para entrar; también te lo enviamos por email.</p>
+  <p class="lede">Nos vemos en directo por Zoom. ${ZOOM ? "Aquí tienes tu enlace para entrar; también te lo enviamos por email." : "Te enviamos el enlace para entrar por email."}</p>
   <div class="card">
-    <div class="day">Miércoles <b>9 de diciembre</b></div>
+    <div class="day">Martes <b>5 de enero</b></div>
     <div class="local" data-local-time></div>
     <div class="zones">
       <span>España <b>16:00</b></span>
@@ -75,12 +82,9 @@ const bodyHtml = `<header class="bar">
     </div>
   </div>
   <a class="cta" href="${GCAL}" target="_blank" rel="noopener">Añadir a Google Calendar</a>
-  <div class="zoom">
-    <div>Enlace de Zoom · ID de reunión <b>816 8579 2851</b></div>
-    <a href="${ZOOM}" target="_blank" rel="noopener">Entrar a la masterclass en Zoom &rarr;</a>
-  </div>
+  ${zoomBlock}
   <div class="steps">
-    <div class="step"><span>1</span><div>Guarda tu enlace de Zoom.<small>Lo tienes justo arriba y también te llega por email de Victor Alegria Music. Si no lo ves, mira en Spam o Promociones.</small></div></div>
+    <div class="step"><span>1</span><div>${ZOOM ? "Guarda tu enlace de Zoom.<small>Lo tienes justo arriba y también te llega" : "Busca tu enlace de Zoom.<small>Te llega"} por email de Victor Alegria Music. Si no lo ves, mira en Spam o Promociones.</small></div></div>
     <div class="step"><span>2</span><div>Guarda la fecha en tu calendario.<small>La masterclass es en directo: quien está en directo saca mucho más.</small></div></div>
     <div class="step"><span>3</span><div>Estate muy atento y trae libreta y boli.<small>Apunta todo lo importante: lo que te voy a contar me ha permitido tocar con las mejores orquestas del mundo y viajar por el mundo como solista, y te lo voy a dar gratis. No te pierdas ni un segundo y quédate hasta el final, porque literalmente te puede cambiar la vida.</small></div></div>
   </div>
@@ -92,7 +96,7 @@ const bodyScript0 = `
     var el = document.querySelector('[data-local-time]');
     if (!el || !window.Intl) return;
     try {
-        var d = new Date(Date.UTC(2026, 11, 9, 15, 0));
+        var d = new Date(Date.UTC(2027, 0, 5, 15, 0));
         el.textContent = 'En tu hora local: ' + new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
     } catch (_) {}
 })();

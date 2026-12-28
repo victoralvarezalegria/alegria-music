@@ -49,7 +49,7 @@ function EsFlag() {
 }
 
 const choices = [
-  { href: "/watch", label: "English", Flag: UkFlag },
+  { href: "/masterclass-live", label: "English", Flag: UkFlag },
   { href: "/musicos-del-1", label: "Español", Flag: EsFlag },
 ];
 

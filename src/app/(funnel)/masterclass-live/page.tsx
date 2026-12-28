@@ -131,7 +131,7 @@ h1 .h1b {
 .when-time { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 17px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
 .clock { position: relative; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--accent); }
 .clock i { position: absolute; left: 50%; bottom: 50%; width: 1.5px; margin-left: -0.75px; background: #fff; border-radius: 1px; transform-origin: 50% 100%; }
-.clock .hh { height: 5.5px; transform: rotate(210deg); }
+.clock .hh { height: 5.5px; transform: rotate(270deg); }
 .clock .mh { height: 8px; transform: rotate(360deg); }
 .when-zones { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .when-live { margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--accent); }
@@ -158,7 +158,7 @@ h1 .h1b {
 @keyframes dayIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes dayOn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
 @keyframes ring { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
-@keyframes hourHand { from { transform: rotate(0deg); } to { transform: rotate(210deg); } }
+@keyframes hourHand { from { transform: rotate(0deg); } to { transform: rotate(270deg); } }
 @keyframes minHand { from { transform: rotate(0deg); } to { transform: rotate(2520deg); } }
 
 /* === CTA (site button + waitlist glow) === */
@@ -394,15 +394,15 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
     <div class="when rise d3">
         <div class="cal" aria-hidden="true">
             <div class="cal-rings"><i></i><i></i></div>
-            <div class="cal-head"><span>October</span><span>2026</span></div>
+            <div class="cal-head"><span>January</span><span>2027</span></div>
             <div class="cal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:3">1</span><span class="d past" style="--i:4">2</span><span class="d past" style="--i:5">3</span><span class="d past" style="--i:6">4</span><span class="d past" style="--i:7">5</span><span class="d past" style="--i:8">6</span><span class="d past" style="--i:9">7</span><span class="d past" style="--i:10">8</span><span class="d past" style="--i:11">9</span><span class="d past" style="--i:12">10</span><span class="d past" style="--i:13">11</span><span class="d past" style="--i:14">12</span><span class="d past" style="--i:15">13</span><span class="d past" style="--i:16">14</span><span class="d past" style="--i:17">15</span><span class="d past" style="--i:18">16</span><span class="d past" style="--i:19">17</span><span class="d past" style="--i:20">18</span><span class="d past" style="--i:21">19</span><span class="d past" style="--i:22">20</span><span class="d past" style="--i:23">21</span><span class="d past" style="--i:24">22</span><span class="d past" style="--i:25">23</span><span class="d past" style="--i:26">24</span><span class="d past" style="--i:27">25</span><span class="d past" style="--i:28">26</span><span class="d on" style="--i:29"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>27</b></span><span class="d" style="--i:30">28</span><span class="d" style="--i:31">29</span><span class="d" style="--i:32">30</span><span class="d" style="--i:33">31</span></div>
+            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:4">1</span><span class="d on" style="--i:5"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>2</b></span><span class="d" style="--i:6">3</span><span class="d" style="--i:7">4</span><span class="d" style="--i:8">5</span><span class="d" style="--i:9">6</span><span class="d" style="--i:10">7</span><span class="d" style="--i:11">8</span><span class="d" style="--i:12">9</span><span class="d" style="--i:13">10</span><span class="d" style="--i:14">11</span><span class="d" style="--i:15">12</span><span class="d" style="--i:16">13</span><span class="d" style="--i:17">14</span><span class="d" style="--i:18">15</span><span class="d" style="--i:19">16</span><span class="d" style="--i:20">17</span><span class="d" style="--i:21">18</span><span class="d" style="--i:22">19</span><span class="d" style="--i:23">20</span><span class="d" style="--i:24">21</span><span class="d" style="--i:25">22</span><span class="d" style="--i:26">23</span><span class="d" style="--i:27">24</span><span class="d" style="--i:28">25</span><span class="d" style="--i:29">26</span><span class="d" style="--i:30">27</span><span class="d" style="--i:31">28</span><span class="d" style="--i:32">29</span><span class="d" style="--i:33">30</span><span class="d" style="--i:34">31</span></div>
         </div>
         <div class="when-text">
-            <div class="when-date">Tuesday, October 27th</div>
-            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>7:00 PM CET (Madrid/Berlin)</div>
-            <div class="when-zones">6:00 PM London &middot; 2:00 PM New York &middot; 11:00 AM Los Angeles</div>
-            <p class="when-live"><b>Limited time only.</b> This class is live, and it will not be available after Tuesday, October 27th.</p>
+            <div class="when-date">Saturday, January 2nd</div>
+            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>9:00 AM Los Angeles &middot; 12:00 PM New York</div>
+            <div class="when-zones">5:00 PM London &middot; 6:00 PM Madrid/Berlin</div>
+            <p class="when-live"><b>Limited time only.</b> This class is live, and it will not be available after Saturday, January 2nd.</p>
         </div>
     </div>
     <a class="cta rise d4" href="#open-popup" data-t="open-popup">YES! Save My Free Seat Now!</a>
@@ -475,15 +475,15 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
         <div class="when">
         <div class="cal" aria-hidden="true">
             <div class="cal-rings"><i></i><i></i></div>
-            <div class="cal-head"><span>October</span><span>2026</span></div>
+            <div class="cal-head"><span>January</span><span>2027</span></div>
             <div class="cal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:3">1</span><span class="d past" style="--i:4">2</span><span class="d past" style="--i:5">3</span><span class="d past" style="--i:6">4</span><span class="d past" style="--i:7">5</span><span class="d past" style="--i:8">6</span><span class="d past" style="--i:9">7</span><span class="d past" style="--i:10">8</span><span class="d past" style="--i:11">9</span><span class="d past" style="--i:12">10</span><span class="d past" style="--i:13">11</span><span class="d past" style="--i:14">12</span><span class="d past" style="--i:15">13</span><span class="d past" style="--i:16">14</span><span class="d past" style="--i:17">15</span><span class="d past" style="--i:18">16</span><span class="d past" style="--i:19">17</span><span class="d past" style="--i:20">18</span><span class="d past" style="--i:21">19</span><span class="d past" style="--i:22">20</span><span class="d past" style="--i:23">21</span><span class="d past" style="--i:24">22</span><span class="d past" style="--i:25">23</span><span class="d past" style="--i:26">24</span><span class="d past" style="--i:27">25</span><span class="d past" style="--i:28">26</span><span class="d on" style="--i:29"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>27</b></span><span class="d" style="--i:30">28</span><span class="d" style="--i:31">29</span><span class="d" style="--i:32">30</span><span class="d" style="--i:33">31</span></div>
+            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:4">1</span><span class="d on" style="--i:5"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>2</b></span><span class="d" style="--i:6">3</span><span class="d" style="--i:7">4</span><span class="d" style="--i:8">5</span><span class="d" style="--i:9">6</span><span class="d" style="--i:10">7</span><span class="d" style="--i:11">8</span><span class="d" style="--i:12">9</span><span class="d" style="--i:13">10</span><span class="d" style="--i:14">11</span><span class="d" style="--i:15">12</span><span class="d" style="--i:16">13</span><span class="d" style="--i:17">14</span><span class="d" style="--i:18">15</span><span class="d" style="--i:19">16</span><span class="d" style="--i:20">17</span><span class="d" style="--i:21">18</span><span class="d" style="--i:22">19</span><span class="d" style="--i:23">20</span><span class="d" style="--i:24">21</span><span class="d" style="--i:25">22</span><span class="d" style="--i:26">23</span><span class="d" style="--i:27">24</span><span class="d" style="--i:28">25</span><span class="d" style="--i:29">26</span><span class="d" style="--i:30">27</span><span class="d" style="--i:31">28</span><span class="d" style="--i:32">29</span><span class="d" style="--i:33">30</span><span class="d" style="--i:34">31</span></div>
         </div>
         <div class="when-text">
-            <div class="when-date">Tuesday, October 27th</div>
-            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>7:00 PM CET (Madrid/Berlin)</div>
-            <div class="when-zones">6:00 PM London &middot; 2:00 PM New York &middot; 11:00 AM Los Angeles</div>
-            <p class="when-live"><b>Limited time only.</b> This class is live, and it will not be available after Tuesday, October 27th.</p>
+            <div class="when-date">Saturday, January 2nd</div>
+            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>9:00 AM Los Angeles &middot; 12:00 PM New York</div>
+            <div class="when-zones">5:00 PM London &middot; 6:00 PM Madrid/Berlin</div>
+            <p class="when-live"><b>Limited time only.</b> This class is live, and it will not be available after Saturday, January 2nd.</p>
         </div>
     </div>
 
@@ -546,10 +546,10 @@ const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="
 </div>`;
 
 const bodyScript0 = `
-/* Countdown to the live class: Tuesday 27 October 2026, 7:00pm CET = 18:00 UTC.
+/* Countdown to the live class: Saturday 2 January 2027, 9:00am PST = 17:00 UTC.
    Keep in sync with /registered and src/lib/masterclass-config.ts. */
 (function () {
-    var START = Date.UTC(2026, 9, 27, 18, 0, 0), END = Date.UTC(2026, 9, 27, 19, 30, 0);
+    var START = Date.UTC(2027, 0, 2, 17, 0, 0), END = Date.UTC(2027, 0, 2, 18, 30, 0);
     var band = document.getElementById('countdown');
     var label = document.getElementById('cdLabel');
     var el = { d: document.getElementById('cdD'), h: document.getElementById('cdH'), m: document.getElementById('cdM'), s: document.getElementById('cdS') };

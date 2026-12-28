@@ -9,32 +9,24 @@ const CONSENT_COUNTRIES = new Set([
   "IS","LI","NO","GB","CH",
 ]);
 
-// Músicos del 1% launch (2026-12-09): the sales page /musicos-del-1/unete opens at 22:30 Bangkok
-// (15:30 UTC), during the Spanish masterclass. From then on /musicos-del-1 sends people to it.
-// Before then, on the live domain, /unete sends people back to the masterclass page.
-// Vercel preview URLs always show /unete, so it can be reviewed before launch.
-const ES_SALES_OPEN_UTC = Date.parse("2026-12-09T15:30:00Z");
-const ES_LANDING = "/musicos-del-1";
-const ES_SALES = "/musicos-del-1/unete";
-
-function isLiveDomain(host: string) {
-  return /(^|\.)alegriamusic\.net$/i.test(host.split(":")[0]);
-}
+// Live classes: English Saturday 2 January 2027, Spanish Tuesday 5 January 2027. Each registration page switches by itself:
+// Spanish (15:00 UTC): /musicos-del-1 sends people to the sales page from 15:30 UTC, during
+// the class. The sales page itself is always open.
+// English (17:00 to 18:30 UTC): /masterclass-live sends people to the free replay (/watch) afterwards.
+const SWITCHES: Record<string, { at: number; to: string }> = {
+  "/musicos-del-1": { at: Date.parse("2027-01-05T15:30:00Z"), to: "/musicos-del-1/unete" },
+  "/masterclass-live": { at: Date.parse("2027-01-02T18:30:00Z"), to: "/watch" },
+};
 
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/$/, "") || "/";
-  if (path === ES_LANDING || path === ES_SALES) {
-    const open = Date.now() >= ES_SALES_OPEN_UTC;
-    const to = path === ES_LANDING && open ? ES_SALES
-      : path === ES_SALES && !open && isLiveDomain(req.headers.get("host") || "") ? ES_LANDING
-      : null;
-    if (to) {
-      const url = req.nextUrl.clone();
-      url.pathname = to;
-      const r = NextResponse.redirect(url, 307);
-      r.headers.set("Cache-Control", "no-store");
-      return r;
-    }
+  const sw = SWITCHES[path];
+  if (sw && Date.now() >= sw.at) {
+    const url = req.nextUrl.clone();
+    url.pathname = sw.to;
+    const r = NextResponse.redirect(url, 307);
+    r.headers.set("Cache-Control", "no-store");
+    return r;
   }
   const res = NextResponse.next();
   if (!req.cookies.get("va_geo")) {

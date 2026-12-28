@@ -602,8 +602,8 @@ h1 .h1b {
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
 const PRICE_FULL = 750;          // USD / año (precio normal, se muestra tachado)
-const PRICE_EARLY = 497;         // USD / año, precio de entrada anticipada
-const EARLY_DEADLINE_UTC = "2026-12-11T15:00:00Z"; // viernes 11 dic, 22:00 Bangkok (16:00 España, 09:00 México). Vacío = sin fecha ni cuenta atrás.
+const PRICE_EARLY = 550;         // USD / año, precio de entrada anticipada
+const EARLY_DEADLINE_UTC = "2027-01-07T15:00:00Z"; // jueves 7 ene, 48 h después de la masterclass (16:00 España, 09:00 México). Vacío = sin fecha ni cuenta atrás.
 const BONUS_LEFT = 1;            // plazas libres de las 3 con clases 1 a 1 (Víctor, 15 dic: queda 1). 0 = la oferta desaparece de la página.
 const BONUS_TOTAL = 3;
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
@@ -835,7 +835,7 @@ ${bonusStrip}
     <div class="lead">Únete hoy</div>
     <div class="rule" style="margin:18px auto 0"></div>
     <div class="price-card reveal" data-price-card>
-        <div class="tag" data-early>Entrada anticipada · hasta el 11 de diciembre</div>
+        <div class="tag" data-early>Entrada anticipada · hasta el 7 de enero</div>
         <div class="tag" data-late hidden>Precio normal</div>
         <div class="plan">Músicos del 1% · 12 meses</div>
         <div class="was" data-early>$${PRICE_FULL}</div>
@@ -851,7 +851,7 @@ ${bonusStrip}
         ${bonusCard}
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
-        <p class="after-note" data-early>Este precio se acaba el viernes 11 de diciembre. Después: $${PRICE_FULL}.</p>
+        <p class="after-note" data-early>Este precio se acaba el jueves 7 de enero. Después: $${PRICE_FULL}.</p>
     </div>
     <div class="fx reveal">
         <div class="fx-h">Tu precio en tu moneda</div>
@@ -892,7 +892,7 @@ ${bonusStrip}
     <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
-        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el viernes 11 de diciembre.</div>
+        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el jueves 7 de enero.</div>
         ${bonusClose}
     </div>
 </section>

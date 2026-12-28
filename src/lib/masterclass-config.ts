@@ -7,10 +7,10 @@ export const MASTERCLASS_IS_PLACEHOLDER = false;
 // Display strings (date, day, time) live in translations.ts under the
 // "masterclass" namespace, translated for every language the site supports.
 
-// UTC, matches public/masterclass.ics DTSTART/DTEND. Tuesday 27 October 2026,
-// 7:00pm CET (Madrid/Berlin, winter time from 25 Oct) = 18:00 UTC.
-export const MASTERCLASS_START_UTC = "20261027T180000Z";
-export const MASTERCLASS_END_UTC = "20261027T193000Z";
+// UTC, matches public/masterclass.ics DTSTART/DTEND. Saturday 2 January 2027,
+// 9:00am Los Angeles = 6:00pm Madrid/Berlin = 17:00 UTC.
+export const MASTERCLASS_START_UTC = "20270102T170000Z";
+export const MASTERCLASS_END_UTC = "20270102T183000Z";
 
 export const MASTERCLASS_ZOOM_URL =
   "https://us06web.zoom.us/j/88699419435";

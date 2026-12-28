@@ -11,7 +11,7 @@
 //         Leads" + its tag. Deliberately NOT the live list: those contacts
 //         already have the replay and must never get "we start in 30 minutes".
 //
-// source: "es" -> /musicos-del-1, the Spanish LIVE masterclass (Wed 9 Dec 2026).
+// source: "es" -> /musicos-del-1, the Spanish LIVE masterclass (Tue 5 Jan 2027).
 //         Never on the English lists: their automations send English emails and
 //         the English join link. 2026-12-03: the contact is ALWAYS subscribed first
 //         to list ES_LIST_ID (9, "waitlist") with status 1, BEFORE the tags.
@@ -44,7 +44,10 @@ const AC_ONDEMAND_LIST_ID = process.env.AC_ONDEMAND_LIST_ID; // "Automated Maste
 const AC_ONDEMAND_TAG_ID = process.env.AC_ONDEMAND_TAG_ID; // "Automated Masterclass Lead" (optional)
 const ES_LIST_ID = 9; // AC list "waitlist": every Spanish registrant goes here, before tagging
 const FORBIDDEN_ES_LISTS = new Set([5, 8, 10]); // never add Spanish registrants to these
-const ES_TAG_NAME = "Músicos del 1% · Masterclass ES";
+// One new tag per live class: a contact who already has the tag of an earlier class would
+// not start the automation again. Change both for every new date (EN 2 January, ES 5 January 2027 now).
+const ES_TAG_NAME = "Masterclass ES · 2027-01-05";
+const LIVE_TAG_NAME = "Masterclass EN · 2027-01-02";
 const ES_LANG_TAG_NAME = "ES";
 const ES_REPLAY_TAG_NAME = "Músicos del 1% · Repetición ES";
 
@@ -207,6 +210,17 @@ export async function POST(request: Request) {
       }
     }
 
+    // Live class only: the dated tag that starts the emails of this class.
+    if (!onDemand) {
+      const liveTagId = await findOrCreateTag(headers, LIVE_TAG_NAME);
+      const liveTagRes = liveTagId && await fetch(`${AC_URL}/api/3/contactTags`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ contactTag: { contact: Number(contactId), tag: Number(liveTagId) } }),
+      });
+      if (!liveTagRes || !liveTagRes.ok) console.error("subscribe(live): dated tag failed", LIVE_TAG_NAME);
+    }
+
     const attributionResult = await attributionStatus();
     return Response.json({ ok: true, contactId, tagged, list: Number(listId), attribution: attributionResult });
   } catch (err) {
@@ -232,7 +246,7 @@ async function findOrCreateTag(headers: Record<string, string>, name: string): P
     const created = await fetch(`${AC_URL}/api/3/tags`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ tag: { tag: name, tagType: "contact", description: name === ES_LANG_TAG_NAME ? "Spanish-speaking contact" : name === ES_REPLAY_TAG_NAME ? "Watched the Spanish masterclass replay (/musicos-del-1/unete)" : "Registered for the Spanish live masterclass (/musicos-del-1)" } }),
+      body: JSON.stringify({ tag: { tag: name, tagType: "contact", description: name === ES_LANG_TAG_NAME ? "Spanish-speaking contact" : name === ES_REPLAY_TAG_NAME ? "Watched the Spanish masterclass replay (/musicos-del-1/unete)" : name === LIVE_TAG_NAME ? "Registered for the English live masterclass (/masterclass-live)" : "Registered for the Spanish live masterclass (/musicos-del-1)" } }),
     });
     const cj = await created.json();
     return cj?.tag?.id ? String(cj.tag.id) : null;

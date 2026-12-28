@@ -45,8 +45,8 @@ body {
      3. the Google Calendar link's \`dates=\` param (UTC, YYYYMMDDTHHMMSSZ)
      4. assets/masterclass.ics (DTSTART / DTEND, also UTC)
      5. the Zoom link (.join below, the Google link and the .ics)
-   Currently: Tuesday 27 October 2026, 7:00pm CET (Madrid/Berlin) = 18:00 UTC
-   = 6:00pm London, 2:00pm New York (EDT), 11:00am Los Angeles (PDT). */
+   Currently: Saturday 2 January 2027, 9:00am Los Angeles (PST) = 17:00 UTC
+   = 12:00pm New York, 5:00pm London, 6:00pm Madrid/Berlin. */
 .reg-date {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 600; font-size: 60px; line-height: 1.08; color: #fff;
@@ -145,32 +145,35 @@ body {
     .reg-day { font-size: 24px; }
 }`;
 
+// New Zoom link for 2 Jan goes here (also in masterclass.ics). Empty = the page says it arrives by email.
+const ZOOM = "" as string;
+
 const bodyHtml = `<div class="topbar"></div>
 
 <main class="reg">
     <div class="reg-confirmed">You're registered</div>
 
-    <h1 class="reg-date">October 27th</h1>
-    <div class="reg-day">Tuesday</div>
+    <h1 class="reg-date">January 2nd</h1>
+    <div class="reg-day">Saturday</div>
 
     <div class="reg-times">
-        <span class="reg-time">7:00 PM CET (Madrid/Berlin)</span>
+        <span class="reg-time">9:00 AM Los Angeles</span>
         <span class="reg-time-sep" aria-hidden="true"></span>
-        <span class="reg-time">6:00 PM London</span>
+        <span class="reg-time">12:00 PM New York</span>
         <span class="reg-time-sep" aria-hidden="true"></span>
-        <span class="reg-time">2:00 PM New York</span>
+        <span class="reg-time">5:00 PM London</span>
         <span class="reg-time-sep" aria-hidden="true"></span>
-        <span class="reg-time">11:00 AM Los Angeles</span>
+        <span class="reg-time">6:00 PM Madrid/Berlin</span>
     </div>
 
-    <a class="join" href="https://us06web.zoom.us/j/88699419435" target="_blank" rel="noopener">Join on Zoom</a>
-    <div class="join-url">https://us06web.zoom.us/j/88699419435</div>
+    ${ZOOM ? `<a class="join" href="${ZOOM}" target="_blank" rel="noopener">Join on Zoom</a>
+    <div class="join-url">${ZOOM}</div>` : ""}
 
     <p class="reg-cal">Add it to your calendar now so it doesn't slip past you.</p>
 
     <div class="cal-row">
         <a class="cal-btn" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%201%25%20Method%20Masterclass%20with%20Victor%20Alegria&amp;dates=20261027T180000Z%2F20261027T193000Z&amp;details=Unlock%20range%2C%20confidence%20and%20audition-winning%20consistency%20with%20the%201%25%20Method.%0A%0AA%20live%20masterclass%20with%20Victor%20Alegria%2C%20Principal%20Trombone%20of%20the%20Helsinki%20Philharmonic.%0A%0AJoin%20on%20Zoom%3A%20https%3A%2F%2Fus06web.zoom.us%2Fj%2F88699419435&amp;location=https%3A%2F%2Fus06web.zoom.us%2Fj%2F88699419435">
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%201%25%20Method%20Masterclass%20with%20Victor%20Alegria&amp;dates=20270102T170000Z%2F20270102T183000Z&amp;details=Unlock%20range%2C%20confidence%20and%20audition-winning%20consistency%20with%20the%201%25%20Method.%0A%0AA%20live%20masterclass%20with%20Victor%20Alegria%2C%20Principal%20Trombone%20of%20the%20Helsinki%20Philharmonic.">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="17" rx="3" fill="#fff"/>
                 <rect x="3" y="4" width="18" height="4.5" rx="3" fill="#4285F4"/>
