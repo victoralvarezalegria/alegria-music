@@ -13,15 +13,20 @@ const CONSENT_COUNTRIES = new Set([
 // Spanish (15:00 UTC): /musicos-del-1 sends people to the sales page from 15:30 UTC, during
 // the class. The sales page itself is always open.
 // English (17:00 to 18:30 UTC): /masterclass-live sends people to the free replay (/watch) afterwards.
-const SWITCHES: Record<string, { at: number; to: string }> = {
-  "/musicos-del-1": { at: Date.parse("2027-01-05T15:30:00Z"), to: "/musicos-del-1/unete" },
-  "/masterclass-live": { at: Date.parse("2027-01-02T18:30:00Z"), to: "/watch" },
+// Until that same moment /watch goes the other way, to the live class (his call, 2026-12-28).
+// Both use EN_CLASS_ENDS, so the two redirects can never be active together.
+const EN_CLASS_ENDS = Date.parse("2027-01-02T18:30:00Z");
+const SWITCHES: Record<string, { from?: number; until?: number; to: string }> = {
+  "/musicos-del-1": { from: Date.parse("2027-01-05T15:30:00Z"), to: "/musicos-del-1/unete" },
+  "/masterclass-live": { from: EN_CLASS_ENDS, to: "/watch" },
+  "/watch": { until: EN_CLASS_ENDS, to: "/masterclass-live" },
 };
 
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/$/, "") || "/";
   const sw = SWITCHES[path];
-  if (sw && Date.now() >= sw.at) {
+  const now = Date.now();
+  if (sw && now >= (sw.from ?? 0) && now < (sw.until ?? Infinity)) {
     const url = req.nextUrl.clone();
     url.pathname = sw.to;
     const r = NextResponse.redirect(url, 307);
