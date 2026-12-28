@@ -601,10 +601,11 @@ h1 .h1b {
 `;
 
 /* ===================== PRICES AND LINKS: edit only here ===================== */
+const SHOW_PRICE: boolean = false;        // Víctor, 28 dic 2026: ninguna cifra en la página; el precio se ve en Skool. true = vuelve todo.
 const PRICE_FULL = 750;          // USD / año (precio normal, se muestra tachado)
 const PRICE_EARLY = 550;         // USD / año, precio de entrada anticipada
 const EARLY_DEADLINE_UTC = "2027-01-07T15:00:00Z"; // jueves 7 ene, 48 h después de la masterclass (16:00 España, 09:00 México). Vacío = sin fecha ni cuenta atrás.
-const BONUS_LEFT = 1;            // plazas libres de las 3 con clases 1 a 1 (Víctor, 15 dic: queda 1). 0 = la oferta desaparece de la página.
+const BONUS_LEFT: number = 0;            // clases 1 a 1 gratis: retiradas por Víctor el 28 dic 2026 (había 3 plazas, quedaba 1). 0 = la oferta no sale en ninguna parte.
 const BONUS_TOTAL = 3;
 const SKOOL_URL = "https://www.skool.com/musicos-del-1-6444"; // pago único en Skool: pagan y entran solos
 const STRIPE_EARLY = SKOOL_URL;
@@ -636,11 +637,11 @@ const bonusHero = BONUS_LEFT > 0 ? `<div class="hero-bonus rise d4">Solo las 3 p
 const bonusCard = BONUS_LEFT > 0 ? `<div class="bonus">
             <div class="bh">Solo para las 3 primeras personas</div>
             <div class="bt">4 clases 1 a 1 conmigo, gratis</div>
-            <p>Una clase individual cada tres meses durante los 12 meses del programa. Mis clases cuestan $200 cada una: son <s>$800</s> <b>totalmente gratis</b>.</p>
+            <p>Una clase individual cada tres meses durante los 12 meses del programa. ${SHOW_PRICE ? "Mis clases cuestan $200 cada una: son <s>$800</s> <b>totalmente gratis</b>." : "Para ti, <b>totalmente gratis</b>."}</p>
             <div class="seats" role="img" aria-label="${bonusLeftText} de ${BONUS_TOTAL}">${Array.from({ length: BONUS_TOTAL }, (_, i) =>
               i < BONUS_TOTAL - BONUS_LEFT ? `<div class="seat">Ocupada</div>` : `<div class="seat free">Libre</div>`).join("")}</div>
         </div>` : "";
-const bonusFaq = BONUS_LEFT > 0 ? `<details><summary>¿Cómo funcionan las clases 1 a 1 gratis?</summary><p>Solo las tres primeras personas que entren tienen 4 clases 1 a 1 conmigo incluidas, una cada tres meses durante el año del programa. Normalmente cada clase cuesta $200, así que es un regalo de $800. ${bonusLeftText}. Cuando se ocupe, el programa sigue incluyendo todo lo demás, sin las clases 1 a 1.</p></details>` : "";
+const bonusFaq = BONUS_LEFT > 0 ? `<details><summary>¿Cómo funcionan las clases 1 a 1 gratis?</summary><p>Solo las tres primeras personas que entren tienen 4 clases 1 a 1 conmigo incluidas, una cada tres meses durante el año del programa. ${SHOW_PRICE ? "Normalmente cada clase cuesta $200, así que es un regalo de $800. " : ""}${bonusLeftText}. Cuando se ocupe, el programa sigue incluyendo todo lo demás, sin las clases 1 a 1.</p></details>` : "";
 const bonusClose = BONUS_LEFT > 0 ? `<div class="nocost">${bonusLeftText} con 4 clases 1 a 1 incluidas.</div>` : "";
 
 const proofStack = `<div class="cta-social">
@@ -838,10 +839,10 @@ ${bonusStrip}
         <div class="tag" data-early>Entrada anticipada · hasta el 7 de enero</div>
         <div class="tag" data-late hidden>Precio normal</div>
         <div class="plan">Músicos del 1% · 12 meses</div>
-        <div class="was" data-early>$${PRICE_FULL}</div>
-        <div class="now"><small class="cur">$</small><span data-price>${PRICE_EARLY}</span><small>USD / año</small></div>
+        ${SHOW_PRICE ? `<div class="was" data-early>$${PRICE_FULL}</div>
+        <div class="now"><small class="cur">$</small><span data-price>${PRICE_EARLY}</span><small>USD / año</small></div>` : ""}
         <div class="per">Un solo pago. Un año completo de acceso.</div>
-        <div class="save" data-early>Te ahorras $${PRICE_FULL - PRICE_EARLY} entrando ahora</div>
+        ${SHOW_PRICE ? `<div class="save" data-early>Te ahorras $${PRICE_FULL - PRICE_EARLY} entrando ahora</div>` : ""}
         <ul class="checks">
             <li>Los cuatro métodos completos en vídeo</li>
             <li>Clases en directo grupales con Víctor</li>
@@ -851,14 +852,14 @@ ${bonusStrip}
         ${bonusCard}
         <a class="cta" href="${STRIPE_EARLY}" data-buy>Quiero entrar ahora</a>
         <p class="secure">&#128274; Pago seguro en Skool. Entras a la comunidad al momento.</p>
-        <p class="after-note" data-early>Este precio se acaba el jueves 7 de enero. Después: $${PRICE_FULL}.</p>
+        <p class="after-note" data-early>${SHOW_PRICE ? `Este precio se acaba el jueves 7 de enero. Después: $${PRICE_FULL}.` : "El precio de entrada anticipada se acaba el jueves 7 de enero."}</p>
     </div>
-    <div class="fx reveal">
+    ${SHOW_PRICE ? `<div class="fx reveal">
         <div class="fx-h">Tu precio en tu moneda</div>
         <div class="fxgrid" data-early>${fxGrid(PRICE_EARLY)}</div>
         <div class="fxgrid" data-late hidden>${fxGrid(PRICE_FULL)}</div>
         <p class="fxnote">Cobro en dólares (USD). Tu banco lo convierte a tu moneda. Tipo de cambio oficial del 8 de diciembre de 2026; cifras aproximadas.</p>
-    </div>
+    </div>` : ""}
     ${proofStack}
 </section>
 
@@ -882,7 +883,7 @@ ${bonusStrip}
         <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Te recomiendo un mínimo de 20 a 25 minutos al día con la rutina. Con eso ya vas a notar una transformación real. A partir de ahí, depende del tiempo que tenga cada uno: si puedes dedicarle más, el método te enseña a aprovecharlo para avanzar más rápido; y si un día solo tienes esos 20 minutos, es suficiente. Lo que te cambia no son las horas, es la constancia: un 1% mejor cada día.</p></details>
         ${bonusFaq}
         <details><summary>¿Cómo entro después de pagar?</summary><p>Al momento: pagas en Skool y entras directamente en la comunidad. Skool gestiona todo el pago, así que si tienes cualquier problema con el cobro o el acceso, escribe a su soporte en <a href="https://help.skool.com" target="_blank" rel="noopener">help.skool.com</a>.</p></details>
-        <details><summary>¿En qué moneda pago?</summary><p>El precio es en dólares. Tu banco lo convierte a tu moneda al pagar.</p></details>
+        <details><summary>¿En qué moneda pago?</summary><p>En dólares. Ves el importe en Skool antes de pagar, y tu banco lo convierte a tu moneda.</p></details>
         <details><summary>¿Puedo pagar a plazos?</summary><p>De momento no, pero estamos trabajando en ello.</p></details>
         <details><summary>¿Hay garantía?</summary><p>No, y no hago reembolsos. Esto es como el gimnasio: yo te doy la rutina, la dieta y te enseño cada ejercicio, pero no puedo levantar las pesas por ti. Apuntarte no cambia nada por sí solo. Si trabajas duro y haces lo que te digo, tienes muchas más probabilidades de conseguir tus objetivos, sean los que sean.</p></details>
     </div>
@@ -892,7 +893,7 @@ ${bonusStrip}
     <div class="fire">Un 1% mejor cada día. En un año, otro músico.</div>
     <div class="ctawrap">
         <a class="cta" href="#precio">Quiero entrar en Músicos del 1%</a>
-        <div class="nocost" data-early>Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el jueves 7 de enero.</div>
+        <div class="nocost" data-early>${SHOW_PRICE ? `Precio de entrada anticipada: $${PRICE_EARLY}. Se acaba el jueves 7 de enero.` : "La entrada anticipada se acaba el jueves 7 de enero."}</div>
         ${bonusClose}
     </div>
 </section>
@@ -928,7 +929,7 @@ const bodyScript0 = `
 (function () {
     if (!${JSON.stringify(EARLY_DEADLINE_UTC)}) return; // no date: stay on the early price
     var deadline = new Date(${JSON.stringify(EARLY_DEADLINE_UTC)}).getTime();
-    var FULL = ${PRICE_FULL}, FULL_LINK = ${JSON.stringify(STRIPE_FULL)};
+    var FULL = ${SHOW_PRICE ? PRICE_FULL : 0}, FULL_LINK = ${JSON.stringify(STRIPE_FULL)};
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function ended() {
         document.querySelectorAll('[data-early]').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
