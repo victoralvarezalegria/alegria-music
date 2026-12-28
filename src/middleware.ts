@@ -11,13 +11,15 @@ const CONSENT_COUNTRIES = new Set([
 
 // Live classes: English Saturday 2 January 2027, Spanish Tuesday 5 January 2027. Each registration page switches by itself:
 // Spanish (15:00 UTC): /musicos-del-1 sends people to the sales page from 15:30 UTC, during
-// the class. The sales page itself is always open.
+// the class. Before that the sales page sends people to the registration: signing up is the only option (his call, 2026-12-28).
 // English (17:00 to 18:30 UTC): /masterclass-live sends people to the free replay (/watch) afterwards.
 // Until that same moment /watch goes the other way, to the live class (his call, 2026-12-28).
 // Both use EN_CLASS_ENDS, so the two redirects can never be active together.
 const EN_CLASS_ENDS = Date.parse("2027-01-02T18:30:00Z");
+const ES_SALES_OPEN = Date.parse("2027-01-05T15:30:00Z");
 const SWITCHES: Record<string, { from?: number; until?: number; to: string }> = {
-  "/musicos-del-1": { from: Date.parse("2027-01-05T15:30:00Z"), to: "/musicos-del-1/unete" },
+  "/musicos-del-1": { from: ES_SALES_OPEN, to: "/musicos-del-1/unete" },
+  "/musicos-del-1/unete": { until: ES_SALES_OPEN, to: "/musicos-del-1" },
   "/masterclass-live": { from: EN_CLASS_ENDS, to: "/watch" },
   "/watch": { until: EN_CLASS_ENDS, to: "/masterclass-live" },
 };

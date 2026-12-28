@@ -628,8 +628,6 @@ function fxGrid(usd: number): string {
   return FX.map(([flag, name, rate, cur]) =>
     `<div class="fxtile"><div class="fxc"><span aria-hidden="true">${flag}</span> ${name}</div><div class="fxv">${fxFmt(usd * rate)} ${cur}</div></div>`).join("");
 }
-const REPLAY_VIDEO = "https://www.loom.com/embed/280c49b95d9a40dd9ed082dd78899392?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true&autoplay=1"; // Loom (the Vercel Blob store was suspended)
-const REPLAY_POSTER = "/images/musicos-replay-cover.jpg";
 
 const bonusLeftText = BONUS_LEFT === 1 ? "Queda 1 sola plaza" : `Quedan ${BONUS_LEFT} plazas`;
 const bonusStrip = BONUS_LEFT > 0 ? `<div class="strip"><b>${bonusLeftText}</b> con clases 1 a 1 conmigo incluidas</div>` : "";
@@ -685,39 +683,7 @@ ${bonusStrip}
     ${bonusHero}
     <a class="cta rise d4" href="#precio">Quiero entrar en Músicos del 1%</a>
     ${proofStack}
-    <a class="hero-replay rise d4" href="#repeticion">¿Te perdiste la masterclass? Mira la repetición</a>
 </section>
-
-<section class="sec" id="repeticion">
-    <div class="lead reveal">La repetición de la masterclass</div>
-    <div class="rule"></div>
-    <h2 class="reveal">La masterclass completa, <em>gratis.</em></h2>
-    <div class="replay-box reveal">
-        <button class="replay-poster" type="button" data-replay-open aria-label="Ver la repetición de la masterclass">
-            <img src="${REPLAY_POSTER}" alt="" loading="lazy">
-            <span class="play" aria-hidden="true"></span>
-            <span class="replay-tag">Masterclass Músicos del 1% · 59 min</span>
-        </button>
-        <iframe data-replay-video title="Repetición de la masterclass Músicos del 1%" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
-    </div>
-    <div class="replay-cta reveal">
-        <button class="cta" type="button" data-replay-open style="border:0;cursor:pointer;font-family:var(--sans)">Ver la repetición</button>
-        <p class="replay-note">Solo te pido tu correo.</p>
-    </div>
-</section>
-
-<div class="gate" data-gate hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
-    <form class="gate-card" data-gate-form novalidate>
-        <button type="button" class="gate-x" data-gate-close aria-label="Cerrar">&times;</button>
-        <div class="lead">Repetición gratuita</div>
-        <h3 id="gate-t">¿Dónde te la envío?</h3>
-        <p>Escribe tu correo y empieza a verla ahora mismo.</p>
-        <input name="email" type="email" required placeholder="Tu correo electrónico" autocomplete="email" inputmode="email" aria-label="Tu correo electrónico">
-        <button class="cta" type="submit">Ver la masterclass</button>
-        <p class="gate-err" data-gate-err aria-live="polite"></p>
-        <p class="gate-legal">Sin spam. Puedes darte de baja cuando quieras. <a href="/privacy">Privacidad</a></p>
-    </form>
-</div>
 
 <div class="prints">
     <figure class="print side left">
@@ -949,51 +915,6 @@ const bodyScript0 = `
         setTimeout(tick, 1000);
     }
     tick();
-})();
-/* Replay gate: the first click asks for the email (/api/subscribe, source es-replay),
-   then plays the video. A returning visitor (localStorage) goes straight to the video. */
-(function () {
-    var KEY = 'mdl_replay_email';
-    var gate = document.querySelector('[data-gate]');
-    var form = document.querySelector('[data-gate-form]');
-    var err = document.querySelector('[data-gate-err]');
-    var video = document.querySelector('[data-replay-video]');
-    var poster = document.querySelector('.replay-poster');
-    if (!gate || !form || !video) return;
-    function play() {
-        if (!video.getAttribute('src')) video.setAttribute('src', ${JSON.stringify(REPLAY_VIDEO)});
-        video.hidden = false; if (poster) poster.style.display = 'none';
-        document.getElementById('repeticion').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function known() { try { return !!localStorage.getItem(KEY); } catch (_) { return false; } }
-    function open() {
-        if (known()) { play(); return; }
-        gate.hidden = false; err.textContent = '';
-        setTimeout(function () { var i = form.querySelector('input'); if (i) i.focus(); }, 30);
-    }
-    function close() { gate.hidden = true; }
-    document.querySelectorAll('[data-replay-open]').forEach(function (b) { b.addEventListener('click', open); });
-    gate.addEventListener('click', function (e) { if (e.target === gate) close(); });
-    document.querySelector('[data-gate-close]').addEventListener('click', close);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gate.hidden) close(); });
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var email = (form.email.value || '').trim();
-        if (!/^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)*\\.[A-Za-z]{2,}$/.test(email)) { err.textContent = 'Revisa tu correo, parece que falta algo.'; return; }
-        var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Un momento...';
-        var vid = (window.__t && window.__t.vid) || '';
-        if (!vid) { try { vid = localStorage.getItem('tv') || ''; } catch (_) {} }
-        var eventId = ''; try { eventId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ''; } catch (_) {}
-        function done() { try { localStorage.setItem(KEY, email); } catch (_) {} close(); play(); }
-        fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email, source: 'es-replay', vid: vid, eventId: eventId }) })
-            .then(function (r) { return r.json().catch(function () { return {}; }); })
-            .then(function (j) {
-                if (j && j.error === 'invalid_email') { err.textContent = 'Revisa tu correo, parece que falta algo.'; btn.disabled = false; btn.textContent = 'Ver la masterclass'; return; }
-                done(); // any other server hiccup: never block the viewer
-            })
-            .catch(done);
-    });
 })();
 `;
 
