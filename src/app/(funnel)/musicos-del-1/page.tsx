@@ -294,17 +294,99 @@ h1 .h1b {
     .print.right { width: 96px; }
 }
 /* === Músicos del 1% (live, Spanish): date card + local-time line === */
-.when {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    width: fit-content; max-width: 100%; margin: 0 auto 30px; padding: 16px 26px; border: 1px solid var(--line);
-    background: rgba(34, 38, 47, 0.78); border-radius: 0.3rem;
+/* Countdown, calendar and clock: same as /masterclass-live. */
+.countdown { position: relative; z-index: 4; background: var(--accent); color: #fff; }
+.countdown .in {
+    max-width: 1200px; margin: 0 auto; padding: 12px 32px;
+    display: flex; align-items: center; justify-content: center; gap: 28px;
 }
-.when .day { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); font-weight: 400; color: var(--ink); line-height: 1.1; }
-.when .day b { color: var(--accent); font-weight: 600; }
-.when .local { font-size: 14px; color: var(--ink); letter-spacing: 0.02em; }
-.when .local:empty { display: none; }
-.zones { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 12.5px; color: var(--muted); letter-spacing: 0.03em; max-width: 520px; }
-.zones span b { color: var(--ink); font-weight: 500; }
+.cd-label { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.cd-units { display: flex; align-items: flex-start; gap: 6px; }
+.cd-unit { min-width: 52px; text-align: center; }
+.cd-unit b { display: block; font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-unit span { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+.cd-colon { font-family: var(--serif); font-size: 30px; line-height: 1; opacity: 0.6; }
+.countdown.done .cd-units { display: none; }
+
+/* === HEADER (the site's wordmark, no nav: this is a funnel page) === */
+.when {
+    display: flex; align-items: center; justify-content: center; gap: 40px;
+    max-width: 760px; margin: 36px auto 0; text-align: left;
+}
+.cal {
+    position: relative; flex: 0 0 auto; width: 280px; padding: 0 18px 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8), 0 0 70px -20px rgba(255,107,53,0.25);
+}
+.cal-rings { position: absolute; top: -9px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 64px; }
+.cal-rings i { width: 8px; height: 20px; border-radius: 4px; background: var(--raised); border: 1px solid var(--line); }
+.cal-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0 -18px 12px; padding: 20px 20px 12px; border-bottom: 1px solid var(--line);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+}
+.cal-head span:last-child { color: var(--muted); }
+.cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.cal-dow span { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding-bottom: 6px; }
+.cal-grid .d { position: relative; height: 32px; line-height: 32px; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cal-grid .d.past { color: #5d626d; }
+.cal-grid .d.on b { position: relative; z-index: 1; font-weight: 700; color: #fff; }
+.cal-grid .d.on::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border-radius: 50%; background: var(--accent);
+}
+.cal-grid .d.on svg { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; overflow: visible; }
+.cal-grid .d.on circle {
+    fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round;
+    stroke-dasharray: 120; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 50% 50%; opacity: 0.6;
+}
+.when-text { min-width: 0; }
+.when-date { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.15; color: #fff; }
+.when-time { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 17px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
+.clock { position: relative; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.clock i { position: absolute; left: 50%; bottom: 50%; width: 1.5px; margin-left: -0.75px; background: #fff; border-radius: 1px; transform-origin: 50% 100%; }
+.clock .hh { height: 5.5px; transform: rotate(120deg); }
+.clock .mh { height: 8px; transform: rotate(360deg); }
+.when-zones { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.when-live { margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--accent); }
+.when-live b { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px; }
+.close-cta .when { margin-top: 40px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .js .when:not(.in) .cal, .js .when:not(.in) .cal-grid .d,
+    .js .when:not(.in) .when-text > *, .js .when:not(.in) .cal-grid .d.on::before { opacity: 0; }
+    .js .when:not(.in) .cal-grid .d.on circle { stroke-dashoffset: 120; }
+    .when.in .cal { animation: calIn 0.7s cubic-bezier(.16,1,.3,1) both; }
+    .when.in .cal-grid .d { animation: dayIn 0.4s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.25s + var(--i, 0) * 18ms); }
+    .when.in .cal-grid .d.on::before { animation: dayOn 0.5s cubic-bezier(.16,1,.3,1) 1.15s both; }
+    .when.in .cal-grid .d.on circle { animation: ring 0.9s cubic-bezier(.65,0,.35,1) 1.05s both; }
+    .when.in .when-text > * { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+    .when.in .when-text > :nth-child(1) { animation-delay: 1.35s; }
+    .when.in .when-text > :nth-child(2) { animation-delay: 1.5s; }
+    .when.in .when-text > :nth-child(3) { animation-delay: 1.62s; }
+    .when.in .when-text > :nth-child(4) { animation-delay: 1.74s; }
+    .when.in .clock .hh { animation: hourHand 1.3s cubic-bezier(.65,0,.35,1) 1.5s both; }
+    .when.in .clock .mh { animation: minHand 1.3s cubic-bezier(.65,0,.35,1) 1.5s both; }
+}
+@keyframes calIn { from { opacity: 0; transform: translateY(18px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+@keyframes dayIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes dayOn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes ring { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes hourHand { from { transform: rotate(0deg); } to { transform: rotate(120deg); } }
+@keyframes minHand { from { transform: rotate(0deg); } to { transform: rotate(2520deg); } }
+.when-local { margin-top: 10px; font-size: 15px; color: var(--accent); font-weight: 600; }
+.when-local:empty { display: none; }
+.zgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 780px; margin: 34px auto 0; }
+.zgrid div { padding: 12px 10px; border: 1px solid var(--line); border-radius: 6px; background: rgba(34,38,47,0.85); text-align: center; }
+.zgrid b { display: block; font-size: 22px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.zgrid span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--ink); }
+@media (max-width: 640px) {
+    .countdown .in { flex-direction: column; gap: 8px; padding: 12px 16px 14px; }
+    .cd-label { font-size: 11px; } .cd-unit { min-width: 44px; } .cd-unit b { font-size: 28px; } .cd-colon { font-size: 24px; }
+    .when { flex-direction: column; gap: 26px; text-align: center; }
+    .cal { width: 264px; } .when-date { font-size: 32px; } .when-time { justify-content: center; font-size: 17px; }
+    .zgrid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .zgrid b { font-size: 20px; } .zgrid span { font-size: 12px; }
+}
 .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 0 rgba(255,107,53,0.6); animation: pulse 1.8s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.55); } 70% { box-shadow: 0 0 0 10px rgba(255,107,53,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
@@ -328,7 +410,19 @@ h1 .h1b {
 
 `;
 
-const bodyHtml = `<header class="bar">
+const bodyHtml = `<div class="countdown" id="countdown" role="timer" aria-live="off">
+    <div class="in">
+        <div class="cd-label" id="cdLabel">La masterclass gratuita empieza en</div>
+        <div class="cd-units">
+            <div class="cd-unit"><b id="cdD">--</b><span>Días</span></div><div class="cd-colon">:</div>
+            <div class="cd-unit"><b id="cdH">--</b><span>Horas</span></div><div class="cd-colon">:</div>
+            <div class="cd-unit"><b id="cdM">--</b><span>Min</span></div><div class="cd-colon">:</div>
+            <div class="cd-unit"><b id="cdS">--</b><span>Seg</span></div>
+        </div>
+    </div>
+</div>
+
+<header class="bar">
     <img src="/waitlist/assets/logo-alegria-white-59.47b95d50.webp" srcset="/waitlist/assets/logo-alegria-white-59.47b95d50.webp 1x, /waitlist/assets/logo-alegria-white-118.2fd43538.webp 2x" width="59" height="60" alt="Alegría">
     <span>Víctor Álvarez Alegría</span>
 </header>
@@ -341,17 +435,21 @@ const bodyHtml = `<header class="bar">
         <span class="h1b">Sin añadir ni una sola hora de estudio.</span>
     </h1>
     <div class="rule rise d3"></div>
-    <div class="when rise d3">
-        <div class="day"><span class="live-dot" aria-hidden="true"></span>Martes <b>5 de enero</b> · EN DIRECTO</div>
-        <div class="local" data-local-time></div>
-        <div class="zones">
-            <span>España <b>16:00</b></span>
-            <span>México <b>09:00</b></span>
-            <span>Colombia · Perú <b>10:00</b></span>
-            <span>Venezuela <b>11:00</b></span>
-            <span>Argentina · Chile <b>12:00</b></span>
+    <div class="when">
+        <div class="cal" aria-hidden="true">
+            <div class="cal-rings"><i></i><i></i></div>
+            <div class="cal-head"><span>Enero</span><span>2027</span></div>
+            <div class="cal-dow"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:4">1</span><span class="d past" style="--i:5">2</span><span class="d past" style="--i:6">3</span><span class="d past" style="--i:7">4</span><span class="d on" style="--i:8"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>5</b></span><span class="d" style="--i:9">6</span><span class="d" style="--i:10">7</span><span class="d" style="--i:11">8</span><span class="d" style="--i:12">9</span><span class="d" style="--i:13">10</span><span class="d" style="--i:14">11</span><span class="d" style="--i:15">12</span><span class="d" style="--i:16">13</span><span class="d" style="--i:17">14</span><span class="d" style="--i:18">15</span><span class="d" style="--i:19">16</span><span class="d" style="--i:20">17</span><span class="d" style="--i:21">18</span><span class="d" style="--i:22">19</span><span class="d" style="--i:23">20</span><span class="d" style="--i:24">21</span><span class="d" style="--i:25">22</span><span class="d" style="--i:26">23</span><span class="d" style="--i:27">24</span><span class="d" style="--i:28">25</span><span class="d" style="--i:29">26</span><span class="d" style="--i:30">27</span><span class="d" style="--i:31">28</span><span class="d" style="--i:32">29</span><span class="d" style="--i:33">30</span><span class="d" style="--i:34">31</span></div>
+        </div>
+        <div class="when-text">
+            <div class="when-date">Martes, 5 de enero</div>
+            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>16:00 España &middot; 09:00 México</div>
+            <div class="when-local" data-local-time></div>
+            <p class="when-live"><b>Cupos limitados.</b> La clase es en directo y no va a haber repetición.</p>
         </div>
     </div>
+    <div class="zgrid" aria-label="Hora en cada país"><div><b>16:00</b><span>🇪🇸 España</span></div><div><b>09:00</b><span>🇲🇽 México · 🇬🇹 🇸🇻 🇭🇳 🇳🇮 🇨🇷 Centroamérica</span></div><div><b>10:00</b><span>🇨🇴 Colombia · 🇵🇪 Perú · 🇪🇨 Ecuador · 🇵🇦 Panamá · 🇺🇸 Nueva York</span></div><div><b>11:00</b><span>🇻🇪 Venezuela · 🇧🇴 Bolivia · 🇵🇷 Puerto Rico · 🇩🇴 R. Dominicana</span></div><div><b>12:00</b><span>🇦🇷 Argentina · 🇨🇱 Chile · 🇺🇾 Uruguay · 🇵🇾 Paraguay</span></div><div><b>07:00</b><span>🇺🇸 Los Ángeles</span></div></div>
     <div class="scarce rise d4">
         <div class="big">⚠️ Cupos limitados</div>
         <div class="small">Si te quedas sin tu cupo, no vas a poder acceder.<br><b>No va a haber repetición.</b></div>
@@ -477,7 +575,22 @@ const bodyHtml = `<header class="bar">
 </section>
 
 <section class="close-cta">
-        <div class="fire">&#128293; Martes 5 de enero · 16:00 España · 09:00 México &#128293;</div>
+        <div class="fire">&#128293; Una sola clase en directo. &#128293;</div>
+        <div class="when">
+        <div class="cal" aria-hidden="true">
+            <div class="cal-rings"><i></i><i></i></div>
+            <div class="cal-head"><span>Enero</span><span>2027</span></div>
+            <div class="cal-dow"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal-grid"><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d past" style="--i:4">1</span><span class="d past" style="--i:5">2</span><span class="d past" style="--i:6">3</span><span class="d past" style="--i:7">4</span><span class="d on" style="--i:8"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/></svg><b>5</b></span><span class="d" style="--i:9">6</span><span class="d" style="--i:10">7</span><span class="d" style="--i:11">8</span><span class="d" style="--i:12">9</span><span class="d" style="--i:13">10</span><span class="d" style="--i:14">11</span><span class="d" style="--i:15">12</span><span class="d" style="--i:16">13</span><span class="d" style="--i:17">14</span><span class="d" style="--i:18">15</span><span class="d" style="--i:19">16</span><span class="d" style="--i:20">17</span><span class="d" style="--i:21">18</span><span class="d" style="--i:22">19</span><span class="d" style="--i:23">20</span><span class="d" style="--i:24">21</span><span class="d" style="--i:25">22</span><span class="d" style="--i:26">23</span><span class="d" style="--i:27">24</span><span class="d" style="--i:28">25</span><span class="d" style="--i:29">26</span><span class="d" style="--i:30">27</span><span class="d" style="--i:31">28</span><span class="d" style="--i:32">29</span><span class="d" style="--i:33">30</span><span class="d" style="--i:34">31</span></div>
+        </div>
+        <div class="when-text">
+            <div class="when-date">Martes, 5 de enero</div>
+            <div class="when-time"><span class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i></span>16:00 España &middot; 09:00 México</div>
+            <div class="when-local" data-local-time></div>
+            <p class="when-live"><b>Cupos limitados.</b> La clase es en directo y no va a haber repetición.</p>
+        </div>
+    </div>
+    <div class="zgrid" aria-label="Hora en cada país"><div><b>16:00</b><span>🇪🇸 España</span></div><div><b>09:00</b><span>🇲🇽 México · 🇬🇹 🇸🇻 🇭🇳 🇳🇮 🇨🇷 Centroamérica</span></div><div><b>10:00</b><span>🇨🇴 Colombia · 🇵🇪 Perú · 🇪🇨 Ecuador · 🇵🇦 Panamá · 🇺🇸 Nueva York</span></div><div><b>11:00</b><span>🇻🇪 Venezuela · 🇧🇴 Bolivia · 🇵🇷 Puerto Rico · 🇩🇴 R. Dominicana</span></div><div><b>12:00</b><span>🇦🇷 Argentina · 🇨🇱 Chile · 🇺🇾 Uruguay · 🇵🇾 Paraguay</span></div><div><b>07:00</b><span>🇺🇸 Los Ángeles</span></div></div>
 
         <div class="ctawrap">
             <div class="scarce">
@@ -539,6 +652,41 @@ const bodyHtml = `<header class="bar">
 </div>`;
 
 const bodyScript0 = `
+/* Countdown to the live class: Tuesday 5 January 2027, 16:00 Spain = 15:00 UTC.
+   Keep in sync with /musicos-del-1/registrado. */
+(function () {
+    var START = Date.UTC(2027, 0, 5, 15, 0, 0), END = Date.UTC(2027, 0, 5, 16, 30, 0);
+    var band = document.getElementById('countdown');
+    var label = document.getElementById('cdLabel');
+    var el = { d: document.getElementById('cdD'), h: document.getElementById('cdH'), m: document.getElementById('cdM'), s: document.getElementById('cdS') };
+    var bar = document.querySelector('.bar');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function fit() { if (bar) bar.style.top = band.offsetHeight + 'px'; }
+    function tick() {
+        var now = Date.now();
+        if (now >= END) { band.classList.add('done'); label.textContent = 'Esta masterclass ya ha terminado'; fit(); return; }
+        if (now >= START) { band.classList.add('done'); label.textContent = 'Estamos en directo ahora mismo'; fit(); setTimeout(tick, 30000); return; }
+        var t = Math.floor((START - now) / 1000);
+        el.d.textContent = pad(Math.floor(t / 86400));
+        el.h.textContent = pad(Math.floor(t % 86400 / 3600));
+        el.m.textContent = pad(Math.floor(t % 3600 / 60));
+        el.s.textContent = pad(t % 60);
+        setTimeout(tick, 1000 - (now % 1000));
+    }
+    tick(); fit();
+    window.addEventListener('resize', fit);
+})();
+/* Calendar build: plays once per block as it scrolls into view. */
+document.documentElement.classList.add('js');
+(function () {
+    var blocks = document.querySelectorAll('.when');
+    function play(el) { el.classList.add('in'); }
+    if (!('IntersectionObserver' in window)) { blocks.forEach(play); return; }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    blocks.forEach(function (b) { io.observe(b); });
+})();
 /* Posts to our own serverless function, which holds the ActiveCampaign key.
    The key is NEVER in this file: page source is public to every visitor. */
 var REGISTRATION_ENDPOINT = "/api/subscribe";
@@ -632,12 +780,12 @@ form.addEventListener('submit', function (ev) {
 /* The visitor's own local time for the class (Tue 5 Jan 2027, 15:00 UTC),
    shown under the date so nobody has to convert time zones. */
 (function () {
-    var el = document.querySelector('[data-local-time]');
-    if (!el || !window.Intl) return;
+    var els = document.querySelectorAll('[data-local-time]');
+    if (!els.length || !window.Intl) return;
     try {
         var d = new Date(Date.UTC(2027, 0, 5, 15, 0));
         var s = new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
-        el.textContent = 'En tu hora local: ' + s;
+        els.forEach(function (el) { el.textContent = 'En tu hora local: ' + s; });
     } catch (_) {}
 })();
 `;
