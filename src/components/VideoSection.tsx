@@ -4,28 +4,29 @@ import { useEffect, useRef, useState } from "react";
 
 // Background video: his masterclasses around the world, no sound.
 // Source and edit script: ~/Desktop/Portada web masterclasses/_render/hero.py
-// Every shot lasts SHOT seconds, in this order. City names stay the same in every language.
+// Label of every shot, in order. The first shot lasts FIRST seconds, the others SHOT. City names stay the same in every language.
 const SHOT = 80 / 30;
-const PLACES = [
-  "Cali",
-  "Hong Kong",
-  "Valencia",
-  "Medellín",
-  "Żywiec",
-  "Mazatlán",
-  "Povoletto",
-  "Santa Fe",
-  "Cali",
-  "Ciudad de México",
-  "Valencia",
-  "Medellín",
-  "Mazatlán",
-  "Povoletto",
+const FIRST = 46 / 30;
+const LABELS = [
+  "Masterclass · Cali",
+  "Masterclass · Hong Kong",
+  "Masterclass · Valencia",
+  "Masterclass · Medellín",
+  "Masterclass · Żywiec",
+  "Masterclass · Mazatlán",
+  "Soloist with orchestra",
+  "Masterclass · Santa Fe",
+  "Masterclass · Cali",
+  "Masterclass · Povoletto",
+  "Masterclass · Mazatlán",
+  "Masterclass · Valencia",
+  "Masterclass · Medellín",
+  "Masterclass · Povoletto",
 ];
 
 export default function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [place, setPlace] = useState(PLACES[0]);
+  const [label, setLabel] = useState(LABELS[0]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -40,8 +41,8 @@ export default function VideoSection() {
 
     let frame = 0;
     const tick = () => {
-      const shot = Math.floor((video.currentTime + 0.02) / SHOT);
-      setPlace(PLACES[Math.min(shot, PLACES.length - 1)]);
+      const shot = Math.max(0, 1 + Math.floor((video.currentTime + 0.02 - FIRST) / SHOT));
+      setLabel(LABELS[Math.min(shot, LABELS.length - 1)]);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -57,7 +58,7 @@ export default function VideoSection() {
       <video
         ref={videoRef}
         className="hero-video absolute inset-0 w-full h-full object-cover"
-        poster="/videos/hero/masterclasses-hero-v2.jpg"
+        poster="/videos/hero/masterclasses-hero-v3.jpg"
         autoPlay
         muted
         loop
@@ -66,8 +67,8 @@ export default function VideoSection() {
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src="/videos/hero/masterclasses-hero-v2-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero/masterclasses-hero-v2.mp4" type="video/mp4" />
+        <source src="/videos/hero/masterclasses-hero-v3-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero/masterclasses-hero-v3.mp4" type="video/mp4" />
       </video>
 
       {/* Only behind the menu, so it stays readable on bright shots */}
@@ -94,7 +95,7 @@ export default function VideoSection() {
         className="absolute z-20 bottom-3 left-0 right-0 text-center md:text-left md:right-auto md:bottom-8 md:left-10 text-[11px] md:text-sm tracking-[0.3em] uppercase text-white"
         style={{ fontFamily: "var(--font-body)", textShadow: "0 1px 10px rgba(0,0,0,0.9)" }}
       >
-        Masterclass · {place}
+        {label}
       </p>
 
       <style>{`
