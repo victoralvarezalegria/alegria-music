@@ -11,18 +11,16 @@ const PLACES = [
   "Hong Kong",
   "Valencia",
   "Medellín",
-  "Santa Fe",
+  "Żywiec",
   "Mazatlán",
   "Povoletto",
-  "Żywiec",
+  "Santa Fe",
   "Cali",
   "Ciudad de México",
   "Valencia",
-  "Santa Fe",
   "Medellín",
   "Mazatlán",
   "Povoletto",
-  "Żywiec",
 ];
 
 export default function VideoSection() {
@@ -55,7 +53,7 @@ export default function VideoSection() {
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
-        poster="/videos/hero/masterclasses-hero.jpg"
+        poster="/videos/hero/masterclasses-hero-v2.jpg"
         autoPlay
         muted
         loop
@@ -64,23 +62,26 @@ export default function VideoSection() {
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src="/videos/hero/masterclasses-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero/masterclasses-hero.mp4" type="video/mp4" />
+        <source src="/videos/hero/masterclasses-hero-v2-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero/masterclasses-hero-v2.mp4" type="video/mp4" />
       </video>
 
       {/* Only behind the menu, so it stays readable on bright shots */}
       <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-black/80 via-black/45 to-transparent" />
 
-      {/* Short fade into the next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-background to-transparent" />
+      {/* Light veil: the video stays bright, the white logo stays readable */}
+      <div className="absolute inset-0 bg-black/25" />
 
-      {/* Logo intro: shows over a dark veil, then leaves the video clean */}
-      <div className="hero-intro absolute inset-0 flex items-center justify-center bg-black/55 pointer-events-none">
+      {/* Long fade, so the video melts into the color of the next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-48 md:h-80 bg-gradient-to-t from-background via-background/70 to-transparent" />
+
+      {/* Logo centered, always visible; fades in after 1s over 2s */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/victor-protrait-blanco.jpg"
           alt="Víctor Álvarez Alegría"
-          className="w-[260px] md:w-[400px] lg:w-[460px] max-w-[70vw] object-contain"
+          className="hero-logo drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] w-[320px] md:w-[480px] lg:w-[600px] max-w-[80vw] object-contain"
         />
       </div>
 
@@ -92,11 +93,8 @@ export default function VideoSection() {
       </p>
 
       <style>{`
-        .hero-intro { animation: heroIntro 4s ease-in-out forwards; }
-        @keyframes heroIntro {
-          0%, 65% { opacity: 1; }
-          100%    { opacity: 0; visibility: hidden; }
-        }
+        .hero-logo { opacity: 0; animation: heroLogo 2s ease-in 1s forwards; }
+        @keyframes heroLogo { from { opacity: 0; } to { opacity: 1; } }
       `}</style>
     </section>
   );
