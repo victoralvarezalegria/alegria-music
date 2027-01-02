@@ -72,7 +72,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="nav-link text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+              className="nav-link text-xs tracking-widest uppercase text-foreground hover:text-primary transition-colors"
             >
               {link.label}
             </Link>

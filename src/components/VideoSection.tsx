@@ -1,56 +1,101 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+// Background video: his masterclasses around the world, no sound.
+// Source and edit script: ~/Desktop/Portada web masterclasses/_render/hero.py
+// Every shot lasts SHOT seconds, in this order. City names stay the same in every language.
+const SHOT = 80 / 30;
+const PLACES = [
+  "Cali",
+  "Hong Kong",
+  "Valencia",
+  "Medellín",
+  "Santa Fe",
+  "Mazatlán",
+  "Povoletto",
+  "Żywiec",
+  "Cali",
+  "Ciudad de México",
+  "Valencia",
+  "Santa Fe",
+  "Medellín",
+  "Mazatlán",
+  "Povoletto",
+  "Żywiec",
+];
+
 export default function VideoSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [place, setPlace] = useState(PLACES[0]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // React does not write the muted attribute, and browsers only autoplay muted video.
+    video.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
+    video.play().catch(() => {});
+
+    let frame = 0;
+    const tick = () => {
+      const shot = Math.floor((video.currentTime + 0.02) / SHOT);
+      setPlace(PLACES[Math.min(shot, PLACES.length - 1)]);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
-    <section className="relative w-full h-[65vh] md:h-screen overflow-hidden">
-      {/* YouTube video background */}
-      <div className="absolute inset-0 w-full h-full">
-        <iframe
-          title="Background performance video"
-          aria-hidden="true"
-          tabIndex={-1}
-          src="https://www.youtube-nocookie.com/embed/l4FJULCFhbU?autoplay=1&mute=1&loop=1&playlist=l4FJULCFhbU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0"
-          allow="autoplay; fullscreen"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{
-            width: "calc(100vw + 400px)",
-            height: "calc(100vh + 400px)",
-            minWidth: "177.78vh",
-            minHeight: "56.25vw",
-            pointerEvents: "none",
-            border: "none",
-          }}
-        />
-      </div>
+    <section className="relative w-full h-[65vh] md:h-screen overflow-hidden bg-background">
+      <video
+        ref={videoRef}
+        className="absolute inset-0 w-full h-full object-cover"
+        poster="/videos/hero/masterclasses-hero.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src="/videos/hero/masterclasses-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero/masterclasses-hero.mp4" type="video/mp4" />
+      </video>
 
-      {/* Transparent interaction blocker — prevents YouTube controls from appearing on tap/click */}
-      <div className="absolute inset-0" style={{ zIndex: 1 }} />
+      {/* Only behind the menu, so it stays readable on bright shots */}
+      <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-black/80 via-black/45 to-transparent" />
 
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/80" style={{ zIndex: 2 }} />
-      {/* Extra left-side block to cover any residual YouTube chapter/nav controls */}
-      <div className="absolute top-0 left-0 bottom-0 w-24 bg-black/60" style={{ zIndex: 3 }} />
+      {/* Short fade into the next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-background to-transparent" />
 
-      {/* Bottom fade into next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 md:h-64 bg-gradient-to-t from-background via-background/80 to-transparent" style={{ zIndex: 3 }} />
-
-      {/* Logo centered — fades in after 1s over 2s */}
-      <div className="absolute inset-0 flex items-center justify-center" style={{ zIndex: 4 }}>
+      {/* Logo intro: shows over a dark veil, then leaves the video clean */}
+      <div className="hero-intro absolute inset-0 flex items-center justify-center bg-black/55 pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/victor-protrait-blanco.jpg"
           alt="Víctor Álvarez Alegría"
-          className="w-[320px] md:w-[480px] lg:w-[600px] max-w-[80vw] object-contain"
-          style={{
-            mixBlendMode: "screen",
-            opacity: 0,
-            animation: "fadeIn 2s ease-in 1s forwards",
-          }}
+          className="w-[260px] md:w-[400px] lg:w-[460px] max-w-[70vw] object-contain"
         />
       </div>
 
+      <p
+        className="absolute bottom-8 left-6 md:left-10 text-xs md:text-sm tracking-[0.3em] uppercase text-white"
+        style={{ fontFamily: "var(--font-body)", textShadow: "0 1px 10px rgba(0,0,0,0.9)" }}
+      >
+        Masterclass · {place}
+      </p>
+
       <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to   { opacity: 1; }
+        .hero-intro { animation: heroIntro 4s ease-in-out forwards; }
+        @keyframes heroIntro {
+          0%, 65% { opacity: 1; }
+          100%    { opacity: 0; visibility: hidden; }
         }
       `}</style>
     </section>
