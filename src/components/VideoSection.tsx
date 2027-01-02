@@ -50,8 +50,9 @@ export default function VideoSection() {
 
   return (
     // Phone: the whole 16:9 picture under the menu, darker, its edges melting into the
-    // background color. From md up: full screen.
-    <section className="relative w-full overflow-hidden bg-background pt-20 pb-12 md:p-0 md:h-screen">
+    // background color; the photo below (Hero) rises over that fade, so there is no gap.
+    // From md up: full screen.
+    <section className="relative w-full overflow-hidden bg-background pt-14 md:p-0 md:h-screen">
       <div className="relative w-full aspect-video md:aspect-auto md:h-full">
       <video
         ref={videoRef}
@@ -90,7 +91,7 @@ export default function VideoSection() {
       </div>
 
       <p
-        className="absolute bottom-4 left-0 right-0 text-center md:text-left md:right-auto md:bottom-8 md:left-10 text-[11px] md:text-sm tracking-[0.3em] uppercase text-white"
+        className="absolute z-20 bottom-3 left-0 right-0 text-center md:text-left md:right-auto md:bottom-8 md:left-10 text-[11px] md:text-sm tracking-[0.3em] uppercase text-white"
         style={{ fontFamily: "var(--font-body)", textShadow: "0 1px 10px rgba(0,0,0,0.9)" }}
       >
         Masterclass · {place}
@@ -100,8 +101,8 @@ export default function VideoSection() {
         @media (max-width: 767px) {
           .hero-video {
             filter: brightness(0.62);
-            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 62%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 62%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 58%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 58%, transparent);
           }
         }
         .hero-logo { opacity: 0; animation: heroLogo 2s ease-in 1s forwards; }

@@ -8,17 +8,30 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative h-[72svh] min-h-[540px] md:h-screen md:min-h-[600px] flex items-end overflow-hidden">
-      <Image
-        src="/images/victor-hero.jpg"
-        alt="Víctor Álvarez Alegría performing"
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
-      <div className="hero-overlay absolute inset-0" />
-      <div className="absolute top-0 left-0 right-0 h-[38%] md:h-64 bg-gradient-to-b from-background via-background/60 to-transparent z-10" />
+    <section className="relative z-10 -mt-20 h-[70svh] min-h-[540px] md:z-auto md:mt-0 md:h-screen md:min-h-[600px] flex items-end overflow-hidden">
+      {/* Phone: the empty dark top of the photo is cropped and its edge melts into the video above */}
+      <div className="hero-photo absolute inset-0">
+        <div className="absolute inset-x-0 bottom-0 -top-[20%] md:top-0">
+          <Image
+            src="/images/victor-hero.jpg"
+            alt="Víctor Álvarez Alegría performing"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        </div>
+        <div className="hero-overlay absolute inset-0" />
+      </div>
+      <div className="hidden md:block absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-background via-background/60 to-transparent z-10" />
+      <style>{`
+        @media (max-width: 767px) {
+          .hero-photo {
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 130px);
+            mask-image: linear-gradient(to bottom, transparent, #000 130px);
+          }
+        }
+      `}</style>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
         <p
